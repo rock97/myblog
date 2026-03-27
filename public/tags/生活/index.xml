@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>生活 on 我的个人博客</title>
+    <link>http://localhost:1313/tags/%E7%94%9F%E6%B4%BB/</link>
+    <description>Recent content in 生活 on 我的个人博客</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Fri, 27 Mar 2026 23:14:57 +0800</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/%E7%94%9F%E6%B4%BB/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>我的第一篇博客</title>
+      <link>http://localhost:1313/posts/hello/</link>
+      <pubDate>Fri, 27 Mar 2026 23:14:57 +0800</pubDate>
+      <guid>http://localhost:1313/posts/hello/</guid>
+      <description>&lt;h2 id=&#34;欢迎来到我的博客&#34;&gt;欢迎来到我的博客&lt;/h2&gt;&#xA;&lt;p&gt;这是我的第一篇博客文章！&lt;/p&gt;&#xA;&lt;h3 id=&#34;关于这个博客&#34;&gt;关于这个博客&lt;/h3&gt;&#xA;&lt;p&gt;这个博客使用 &lt;a href=&#34;https://gohugo.io/&#34;&gt;Hugo&lt;/a&gt; 构建，部署在 GitHub Pages 上。&lt;/p&gt;&#xA;&lt;h3 id=&#34;我会分享什么&#34;&gt;我会分享什么&lt;/h3&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;技术学习笔记&lt;/li&gt;&#xA;&lt;li&gt;生活感悟&lt;/li&gt;&#xA;&lt;li&gt;项目经验&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h3 id=&#34;联系方式&#34;&gt;联系方式&lt;/h3&gt;&#xA;&lt;p&gt;欢迎交流！&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;print(&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;Hello, World!&amp;#34;&lt;/span&gt;)&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;感谢你的访问！&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

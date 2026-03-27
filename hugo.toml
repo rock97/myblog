@@ -1,0 +1,84 @@
+baseURL = 'https://zhihuali.github.io'
+languageCode = 'zh-CN'
+defaultContentLanguage = 'zh'
+title = '程序员技术博客'
+theme = 'ananke'
+
+[params]
+  author = 'zhihuali'
+  description = '分享程序员技术知识，包括电商、供应链等领域'
+  featured_image = '/images/gohugo-default-sample-hero-image.jpg'
+  
+  # 代码高亮配置
+  [params.highlight]
+    enable = true
+    style = 'github'
+    lineNos = true
+    codeFences = true
+    guessSyntax = true
+  
+  # Mermaid 流程图
+  [params.mermaid]
+    enable = true
+    theme = 'default'
+
+[menu]
+  [[menu.main]]
+    name = '首页'
+    url = '/'
+    weight = 10
+  
+  [[menu.main]]
+    name = '电商技术'
+    url = '/categories/电商/'
+    weight = 20
+  
+  [[menu.main]]
+    name = '供应链'
+    url = '/categories/供应链/'
+    weight = 30
+  
+  [[menu.main]]
+    name = '架构设计'
+    url = '/categories/架构/'
+    weight = 40
+  
+  [[menu.main]]
+    name = '技术文章'
+    url = '/posts/'
+    weight = 50
+  
+  [[menu.main]]
+    name = '关于'
+    url = '/about/'
+    weight = 60
+
+[languages]
+  [languages.zh]
+    languageName = '中文'
+    weight = 1
+
+# 代码高亮配置
+[markup]
+  [markup.highlight]
+    anchorLineNos = false
+    codeFences = true
+    guessSyntax = true
+    hl_Lines = ''
+    hl_inline = false
+    lineAnchors = ''
+    lineNoStart = 1
+    lineNos = true
+    lineNumbersInTable = true
+    noClasses = true
+    noHl = false
+    style = 'github'
+    tabWidth = 4
+  
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+    [markup.goldmark.extensions]
+      [markup.goldmark.extensions.passthrough]
+        enable = true
+        delimiters = { block = [['$$', '$$']], inline = [['$', '$']] }
