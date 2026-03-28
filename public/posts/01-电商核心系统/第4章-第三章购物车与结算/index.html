@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    
+    <title>第三章：购物车与结算 | 程序员技术博客</title>
+    <meta name="viewport" content="width=device-width,minimum-scale=1">
+    <meta name="description" content="第三章：购物车与结算 - 电商订单系统核心技术详解">
+    <meta name="generator" content="Hugo 0.159.1">
+    
+    
+    
+      <meta name="robots" content="noindex, nofollow">
+    
+    <meta name="author" content="zhihuali">
+    
+
+    
+<link rel="stylesheet" href="/ananke/css/main.min.css" >
+
+
+
+
+    
+
+
+    
+      
+
+    
+
+    
+
+    
+      <link rel="canonical" href="http://localhost:1313/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC4%E7%AB%A0-%E7%AC%AC%E4%B8%89%E7%AB%A0%E8%B4%AD%E7%89%A9%E8%BD%A6%E4%B8%8E%E7%BB%93%E7%AE%97/">
+    
+
+    
+    
+    <meta property="og:url" content="http://localhost:1313/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC4%E7%AB%A0-%E7%AC%AC%E4%B8%89%E7%AB%A0%E8%B4%AD%E7%89%A9%E8%BD%A6%E4%B8%8E%E7%BB%93%E7%AE%97/">
+  <meta property="og:site_name" content="程序员技术博客">
+  <meta property="og:title" content="第三章：购物车与结算">
+  <meta property="og:description" content="第三章：购物车与结算 - 电商订单系统核心技术详解">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-03-28T08:37:53+08:00">
+    <meta property="article:modified_time" content="2026-03-28T08:37:53+08:00">
+    <meta property="article:tag" content="电商">
+    <meta property="article:tag" content="购物车">
+    <meta property="article:tag" content="结算系统">
+
+  <meta itemprop="name" content="第三章：购物车与结算">
+  <meta itemprop="description" content="第三章：购物车与结算 - 电商订单系统核心技术详解">
+  <meta itemprop="datePublished" content="2026-03-28T08:37:53+08:00">
+  <meta itemprop="dateModified" content="2026-03-28T08:37:53+08:00">
+  <meta itemprop="wordCount" content="370">
+  <meta itemprop="keywords" content="电商,购物车,结算系统">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="第三章：购物车与结算">
+  <meta name="twitter:description" content="第三章：购物车与结算 - 电商订单系统核心技术详解">
+
+	
+<link rel="stylesheet" href="/css/custom-dark.css">
+
+  </head><body class="ma0 avenir bg-white development is-page is-page page-第4章-第三章购物车与结算">
+    
+  
+
+  <header>
+    <div class="bg-white">
+      <nav class="pv3 ph3 ph4-ns" role="navigation">
+  <div class="flex-l center items-center justify-between">
+    <a href="/" class="f3 fw2 hover-white white-90 dib no-underline">
+      
+        程序员技术博客
+      
+    </a>
+    <div class="flex-l items-center">
+      
+
+      
+        <ul class="pl0 mr3">
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/" title="首页 页">
+              首页
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/" title="电商核心系统 页">
+              电商核心系统
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/posts/02-%E4%BE%9B%E5%BA%94%E9%93%BE%E7%B3%BB%E7%BB%9F/" title="供应链系统 页">
+              供应链系统
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/posts/03-%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/" title="架构设计 页">
+              架构设计
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/posts/04-%E5%85%B3%E4%BA%8E/" title="关于 页">
+              关于
+            </a>
+          </li>
+          
+        </ul>
+      
+      <div class="ananke-socials"></div>
+
+    </div>
+  </div>
+</nav>
+
+    </div>
+  </header>
+
+
+
+    <main class="pb7" role="main">
+      
+  
+  <article class="flex-l mw8 center ph3 flex-wrap justify-between">
+    <header class="mt4 w-100">
+      <aside class="instapaper_ignoref b helvetica tracked ttu">
+        Posts
+      </aside><div id="sharing" class="mt3 ananke-socials"></div>
+<h1 class="f1 athelas mt3 mb1">第三章：购物车与结算</h1>
+      
+      <p class="tracked">
+        <strong>
+        zhihuali</strong>
+      </p>
+      
+      
+      <time class="f6 mv4 dib tracked" datetime="2026-03-28T08:37:53&#43;08:00">三月 28, 2026</time>
+      
+
+      
+    </header>
+
+    
+    <link rel="stylesheet" href="/css/ebook-style.css">
+
+    <div class="nested-copy-line-height lh-copy serif f4 nested-links mid-gray w-two-thirds-l">
+      
+      <!-- 章节内容保持原始 HTML 结构以保留样式 -->
+<h1 id="第三章-购物车与结算">第三章：购物车与结算</h1>
+<hr>
+<h2 id="3-1-购物车的业务价值">3.1 购物车的业务价值</h2>
+<p>购物车是用户"收集心仪商品"的容器，也是电商转化漏斗中至关重要的环节。用户将商品加入购物车，不代表立即购买，但这个行为本身就是强烈的购买意图信号。</p>
+<p>从技术角度看，购物车面临的核心挑战是：</p>
+<li style="margin-left:0px"><strong>状态同步</strong>：用户在手机加入购物车，在 PC 结账时需要看到相同的购物车</li>
+<li style="margin-left:0px"><strong>商品变化</strong>：购物车中的商品可能下架、涨价、缺货，需要实时或准实时感知</li>
+<li style="margin-left:0px"><strong>性能</strong>：购物车的读取频率极高（用户每次打开 App 都会刷新），写入频率也不低</li>
+<li style="margin-left:0px"><strong>未登录状态</strong>：用户未登录时如何保存购物车，登录后如何合并</li>
+<hr>
+<h2 id="3-2-购物车的数据模型">3.2 购物车的数据模型</h2>
+<h3 id="3-2-1-购物车的核心字段">3.2.1 购物车的核心字段</h3>
+<p>购物车本质上是一个"用户意向购买列表"，每条记录代表用户想买某个 SKU 的某个数量：</p>
+<pre><code class="language-sql">CREATE TABLE cart_item (
+    id              BIGINT      NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    user_id         BIGINT      NOT NULL COMMENT '用户ID，未登录时为0',
+    device_id       VARCHAR(64) COMMENT '设备ID，用于未登录场景',
+    sku_id          BIGINT      NOT NULL COMMENT 'SKU ID',
+    merchant_id     BIGINT      NOT NULL COMMENT '商家ID（冗余，方便查询）',
+    quantity        INT         NOT NULL DEFAULT 1 COMMENT '加购数量',
+    selected        TINYINT     NOT NULL DEFAULT 1 COMMENT '是否选中（结算时使用）',
+    source          VARCHAR(32) COMMENT '加购来源：detail/recommend/search',
+    created_at      DATETIME    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at      DATETIME    NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    UNIQUE KEY uk_user_sku (user_id, sku_id),
+    INDEX idx_user_id (user_id)
+) COMMENT='购物车表';</code></pre>
+<p><strong>几个关键设计点</strong>：</p>
+<p>1. <code>UNIQUE KEY (user_id, sku_id)</code>：同一用户的同一 SKU 只有一条记录，重复加购只增加数量</p>
+<p>2. <code>selected</code> 字段：用户可以只勾选部分商品结算，未勾选的商品留在购物车</p>
+<p>3. <code>source</code> 字段：记录加购来源，用于数据分析（哪个入口的加购转化率更高）</p>
+<p>4. 购物车表<strong>不存储价格</strong>，结算时实时查询最新价格</p>
+<h3 id="3-2-2-购物车不存价格的原因">3.2.2 购物车不存价格的原因</h3>
+<p>很多新手会把价格存在购物车里，认为这样结算时不用再查 SKU 表，性能更好。这是错误的：</p>
+<li style="margin-left:0px">商品价格随时变化（活动开始/结束、商家调价）</li>
+<li style="margin-left:0px">购物车中的商品可能几天甚至几周后才结算</li>
+<li style="margin-left:0px">如果存了旧价格，结算时展示的价格与实际成交价不符，用户会疑惑甚至投诉</li>
+<p>正确做法：<strong>购物车只存用户意图（买什么、买多少），价格在结算时实时计算</strong>。</p>
+<hr>
+<h2 id="3-3-购物车的存储方案">3.3 购物车的存储方案</h2>
+<h3 id="3-3-1-三种存储方案对比">3.3.1 三种存储方案对比</h3>
+<p><strong>方案A：纯 MySQL</strong></p>
+<pre><code class="language-">优点：数据持久化，不丢失；可以做复杂查询（购物车商品数量统计等）
+缺点：QPS 上限低，购物车读取频率高，会有性能瓶颈
+适用：用户量 < 百万级，对购物车数据安全性要求高</code></pre>
+<p><strong>方案B：纯 Redis</strong></p>
+<pre><code class="language-">优点：读写性能极高
+缺点：数据可能丢失（Redis 重启或 OOM）；单个 Redis 实例内存有限
+适用：对性能要求极高，可接受偶尔数据丢失的场景</code></pre>
+<p><strong>方案C：Redis + MySQL 双层存储</strong>（推荐，大厂标准方案）</p>
+<pre><code class="language-">读：优先读 Redis，Redis 不存在则读 MySQL 并回填 Redis
+写：同时写 Redis 和 MySQL（异步写 MySQL）
+优点：兼顾性能和可靠性
+缺点：实现复杂，需要处理 Redis 与 MySQL 的数据一致性</code></pre>
+<h3 id="3-3-2-Redis-购物车的数据结构">3.3.2 Redis 购物车的数据结构</h3>
+<p>推荐使用 <strong>Redis Hash</strong> 存储：</p>
+<pre><code class="language-">Key:    cart:{user_id}
+Field:  {sku_id}
+Value:  {"quantity": 2, "selected": 1, "addedAt": 1704067200}
+
+示例：
+HSET cart:10001  101 '{"quantity":2,"selected":1}'
+HSET cart:10001  102 '{"quantity":1,"selected":0}'
+HGET cart:10001  101   → '{"quantity":2,"selected":1}'
+HGETALL cart:10001     → 所有购物车商品
+HDEL cart:10001  101   → 删除某个商品</code></pre>
+<p>操作示意：</p>
+<pre><code class="language-java">// 加购（如果已存在则增加数量）
+String cartKey = "cart:" + userId;
+String skuField = String.valueOf(skuId);
+String existing = redis.hget(cartKey, skuField);
+if (existing != null) {
+    CartItem item = JSON.parseObject(existing, CartItem.class);
+    item.setQuantity(item.getQuantity() + addQuantity);
+    redis.hset(cartKey, skuField, JSON.toJSONString(item));
+} else {
+    CartItem item = new CartItem(skuId, addQuantity, true);
+    redis.hset(cartKey, skuField, JSON.toJSONString(item));
+}
+redis.expire(cartKey, 30, TimeUnit.DAYS);</code></pre>
+<h3 id="3-3-3-购物车数量上限">3.3.3 购物车数量上限</h3>
+<p>购物车不能无限添加，需要设置上限（通常 99 件或 200 件）。超出上限时提示用户"购物车已满，请先结算"。</p>
+<hr>
+<h2 id="3-4-未登录购物车与登录合并">3.4 未登录购物车与登录合并</h2>
+<h3 id="3-4-1-未登录购物车">3.4.1 未登录购物车</h3>
+<p>用户未登录时，购物车保存在<strong>本地（App 本地存储或 Cookie）</strong>。这样无需调用服务端接口，体验流畅。</p>
+<p>但如果用户卸载 App 或清除浏览器数据，未登录购物车就会丢失。</p>
+<p>部分平台（如京东）会为未登录用户分配一个<strong>匿名 ID（设备 ID）</strong>，将购物车数据也保存在服务端，这样换设备后依然可以看到购物车——但这会增加大量匿名用户的存储成本。</p>
+<h3 id="3-4-2-登录后合并策略">3.4.2 登录后合并策略</h3>
+<p>用户登录后，需要将未登录购物车与已登录账号的购物车合并：</p>
+<p><strong>策略1：以登录账号购物车为准，清空本地购物车</strong></p>
+<p>简单粗暴，但用户未登录时加入的商品会丢失，体验差。</p>
+<p><strong>策略2：合并，本地购物车优先（推荐）</strong></p>
+<pre><code class="language-">对每个本地购物车的 SKU：
+  - 如果账号购物车中没有该 SKU：直接加入
+  - 如果账号购物车中已有该 SKU：取两者中较大的数量（不是相加）
+
+原因：用户可能在另一个设备已经加购了同款，两个数量相加会超出预期</code></pre>
+<pre><code class="language-java">public void mergeCart(long userId, List<CartItem> localItems) {
+    Map<Long, CartItem> accountCart = getCartFromRedis(userId);
+    for (CartItem localItem : localItems) {
+        Long skuId = localItem.getSkuId();
+        if (accountCart.containsKey(skuId)) {
+            CartItem accountItem = accountCart.get(skuId);
+            int mergedQty = Math.max(accountItem.getQuantity(), localItem.getQuantity());
+            accountItem.setQuantity(mergedQty);
+        } else {
+            accountCart.put(skuId, localItem);
+        }
+    }
+    saveCartToRedis(userId, accountCart);
+}</code></pre>
+<hr>
+<h2 id="3-5-结算页设计">3.5 结算页设计</h2>
+<h3 id="3-5-1-结算页需要聚合哪些数据">3.5.1 结算页需要聚合哪些数据</h3>
+<p>用户点击"去结算"后，结算页（也叫"确认订单页"）需要展示和计算大量信息：</p>
+<pre><code class="language-">结算页数据来源：
+  ├── 购物车服务     → 用户选中的商品列表
+  ├── SKU 服务       → 各商品最新价格、库存状态
+  ├── 用户服务       → 收货地址列表
+  ├── 营销服务       → 可用优惠券、满减活动、用户可用积分
+  ├── 物流服务       → 运费计算（根据收货地址+商品重量）
+  └── 风控服务       → 是否触发风控拦截</code></pre>
+<p>这么多数据如果串行查询，结算页加载会非常慢。实践中通常<strong>并行查询</strong>：</p>
+<pre><code class="language-java">CompletableFuture<List<SkuInfo>> skuFuture =
+        CompletableFuture.supplyAsync(() -> skuService.batchGetSkuInfo(skuIds));
+
+CompletableFuture<List<Address>> addressFuture =
+        CompletableFuture.supplyAsync(() -> userService.getAddresses(userId));
+
+CompletableFuture<List<Coupon>> couponFuture =
+        CompletableFuture.supplyAsync(() -> marketingService.getAvailableCoupons(userId, skuIds));
+
+CompletableFuture<Long> freightFuture =
+        CompletableFuture.supplyAsync(() -> logisticsService.calcFreight(addressId, skuIds));
+
+CompletableFuture.allOf(skuFuture, addressFuture, couponFuture, freightFuture).join();</code></pre>
+<h3 id="3-5-2-库存实时检查">3.5.2 库存实时检查</h3>
+<p>结算页必须实时检查库存，不能依赖购物车里的旧数据：</p>
+<li style="margin-left:0px">商品是否还在售（未下架）</li>
+<li style="margin-left:0px">库存是否充足（用户加购后可能被其他人买完）</li>
+<p>检查结果展示：</p>
+<table>
+<tr>
+<th>状态</th>
+<th>展示方式</th>
+</tr>
+<tr>
+<td>---</td>
+<td>---</td>
+</tr>
+<tr>
+<td>正常</td>
+<td>可正常结算</td>
+</tr>
+<tr>
+<td>库存不足</td>
+<td>"库存不足，仅剩 X 件"，数量自动调整为最大可购数量</td>
+</tr>
+<tr>
+<td>已售罄</td>
+<td>"该商品已售罄"，自动取消勾选，不能参与结算</td>
+</tr>
+<tr>
+<td>已下架</td>
+<td>"该商品已下架"，自动取消勾选</td>
+</tr>
+</table>
+<h3 id="3-5-3-价格保护">3.5.3 价格保护</h3>
+<p><strong>场景</strong>：用户在结算页看到商品价格 99 元，停留了 5 分钟（犹豫要不要买），此时商家将价格改为 129 元，用户点击"提交订单"——应该按哪个价格下单？</p>
+<p>这是<strong>价格保护</strong>问题。主流做法：</p>
+<p>1. 结算页生成时，记录当时的价格和时间戳</p>
+<p>2. 提交订单时，检查 SKU 当前价格与结算时价格是否一致</p>
+<p>3. 若价格上涨，提示用户"价格已变更，请重新确认"，不允许按旧价格下单</p>
+<p>4. 若价格下降，按新价格下单（对用户有利）</p>
+<pre><code class="language-java">public void submitOrder(SubmitOrderRequest request) {
+    for (CartItem item : request.getItems()) {
+        Sku sku = skuService.getSku(item.getSkuId());
+        if (sku.getPrice() > item.getExpectedPrice()) {
+            throw new BusinessException(PRICE_CHANGED, "商品价格已变更，请重新确认");
+        }
+        // 如果价格下降，使用新价格（对用户有利）
+        long actualPrice = Math.min(sku.getPrice(), item.getExpectedPrice());
+    }
+}</code></pre>
+<hr>
+<h2 id="3-6-运费计算">3.6 运费计算</h2>
+<h3 id="3-6-1-运费模板">3.6.1 运费模板</h3>
+<p>商家可以为商品配置运费模板，支持多种计费规则：</p>
+<pre><code class="language-sql">CREATE TABLE freight_template (
+    id              BIGINT      NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    merchant_id     BIGINT      NOT NULL COMMENT '商家ID',
+    name            VARCHAR(64) NOT NULL COMMENT '模板名称',
+    charge_type     TINYINT     NOT NULL COMMENT '计费方式：1按件数 2按重量 3按体积',
+    free_threshold  BIGINT      COMMENT '免邮门槛金额，单位分，NULL表示不支持包邮',
+    created_at      DATETIME    NOT NULL DEFAULT CURRENT_TIMESTAMP
+) COMMENT='运费模板';
+
+CREATE TABLE freight_rule (
+    id                  BIGINT  NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    template_id         BIGINT  NOT NULL COMMENT '所属运费模板',
+    region_codes        TEXT    NOT NULL COMMENT '适用地区编码列表（JSON数组）',
+    first_unit          INT     NOT NULL COMMENT '首件/首重',
+    first_price         BIGINT  NOT NULL COMMENT '首件/首重运费，单位分',
+    additional_unit     INT     NOT NULL COMMENT '续件/续重',
+    additional_price    BIGINT  NOT NULL COMMENT '续件/续重运费，单位分',
+    INDEX idx_template_id (template_id)
+) COMMENT='运费规则表';</code></pre>
+<p><strong>运费计算逻辑</strong>（按件数）：</p>
+<pre><code class="language-">假设：首件运费 10 元，续件 2 元/件，购买 5 件
+运费 = 首件运费 + (购买数量 - 1) × 续件运费
+     = 10 + (5-1) × 2
+     = 18 元</code></pre>
+<h3 id="3-6-2-多商家订单的运费计算">3.6.2 多商家订单的运费计算</h3>
+<p>当购物车中有来自不同商家的商品时，每个商家独立计算运费：</p>
+<pre><code class="language-">购物车：
+  商家A的商品：3件 → 运费 6 元（首件4元 + 续件2件×1元）
+  商家B的商品：1件 → 运费 8 元（首件8元）
+  商家C的商品：2件 → 免邮（订单金额超过 99 元免邮）
+
+总运费 = 6 + 8 + 0 = 14 元</code></pre>
+<h3 id="3-6-3-包邮规则">3.6.3 包邮规则</h3>
+<p>包邮条件通常是：</p>
+<p>1. <strong>金额满包邮</strong>：单个商家的商品金额满 X 元免运费</p>
+<p>2. <strong>指定商品包邮</strong>：特定 SKU 标记为"包邮"</p>
+<p>3. <strong>会员包邮</strong>：VIP 会员免运费</p>
+<p>4. <strong>活动包邮</strong>：大促期间全场包邮</p>
+<p>这些规则可能叠加，需要优先级处理：</p>
+<pre><code class="language-java">public long calcFreight(CartGroup cartGroup, User user) {
+    // 1. 检查 SKU 是否标记包邮
+    if (cartGroup.hasAllFreeShippingSku()) return 0;
+    // 2. 检查会员是否包邮
+    if (user.isVip() && merchant.isVipFreeShipping()) return 0;
+    // 3. 检查是否满额包邮
+    if (cartGroup.getTotalAmount() >= merchant.getFreeThreshold()) return 0;
+    // 4. 按运费模板计算
+    return calcByTemplate(cartGroup, merchant.getFreightTemplate());
+}</code></pre>
+<hr>
+<h2 id="3-7-优惠计算引擎">3.7 优惠计算引擎</h2>
+<h3 id="3-7-1-电商优惠的分类">3.7.1 电商优惠的分类</h3>
+<table>
+<tr>
+<th>优惠类型</th>
+<th>说明</th>
+<th>触发条件</th>
+</tr>
+<tr>
+<td>---</td>
+<td>---</td>
+<td>---</td>
+</tr>
+<tr>
+<td>商品折扣</td>
+<td>直接降价，如 8 折</td>
+<td>无需满足条件</td>
+</tr>
+<tr>
+<td>满减</td>
+<td>满 200 减 30</td>
+<td>订单金额 >= 200</td>
+</tr>
+<tr>
+<td>满折</td>
+<td>满 300 打 9 折</td>
+<td>订单金额 >= 300</td>
+</tr>
+<tr>
+<td>优惠券</td>
+<td>面额券/折扣券/免邮券</td>
+<td>有效期内且满足门槛</td>
+</tr>
+<tr>
+<td>积分抵扣</td>
+<td>100 积分 = 1 元</td>
+<td>账户有可用积分</td>
+</tr>
+<tr>
+<td>平台补贴</td>
+<td>平台直接补贴部分金额</td>
+<td>特定活动期间</td>
+</tr>
+</table>
+<h3 id="3-7-2-优惠互斥规则">3.7.2 优惠互斥规则</h3>
+<p>不是所有优惠都可以叠加，平台需要明确互斥规则：</p>
+<pre><code class="language-">叠加规则示例（各平台不同）：
+  ✅ 满减 + 优惠券（可叠加）
+  ✅ 满减 + 积分抵扣（可叠加）
+  ❌ A活动优惠券 + B活动优惠券（同类互斥，只能用一张）
+  ❌ 秒杀价 + 优惠券（秒杀商品不可用券）
+  ❌ 满折 + 优惠券（折扣活动不可叠加）</code></pre>
+<p><strong>实现方式</strong>：给每个促销活动打标签，同一标签的活动互斥：</p>
+<pre><code class="language-java">public enum PromotionGroup {
+    FULL_DISCOUNT,   // 满减类
+    COUPON,          // 优惠券类
+    FLASH_SALE,      // 秒杀类（与所有其他优惠互斥）
+    PLATFORM_SUBSIDY // 平台补贴（可与其他叠加）
+}</code></pre>
+<h3 id="3-7-3-优惠计算顺序">3.7.3 优惠计算顺序</h3>
+<p>当多个优惠可以叠加时，计算顺序会影响最终结果：</p>
+<p><strong>场景</strong>：商品原价 300 元，满 200 减 30，再使用 50 元优惠券</p>
+<li style="margin-left:0px"><strong>先满减后用券</strong>：300 - 30 = 270，270 - 50 = 220 元</li>
+<li style="margin-left:0px"><strong>先用券后满减</strong>：300 - 50 = 250，250 - 30 = 220 元（结果相同，因为满减门槛用优惠后金额判断）</li>
+<p>但如果满减门槛用<strong>原始金额</strong>判断：</p>
+<li style="margin-left:0px"><strong>先满减后用券</strong>：原价 300 >= 200，满减 -30，再用券 -50，最终 220 元</li>
+<li style="margin-left:0px"><strong>先用券后满减</strong>：用券后 250，250 < 300（如果门槛是 300）可能不满足满减条件</li>
+<p>结论：<strong>优惠计算顺序有业务意义</strong>，需要明确规则并写入文档。业界通用顺序：</p>
+<pre><code class="language-">原始金额
+  → 商品折扣（直接降价）
+  → 平台补贴
+  → 满减/满折
+  → 优惠券（最后使用，金额门槛用前面计算后的金额判断）
+  → 积分抵扣
+  = 最终实付金额</code></pre>
+<h3 id="3-7-4-优惠分摊到子单">3.7.4 优惠分摊到子单</h3>
+<p>下单时需要将主单层面的优惠（满减、优惠券）按比例分摊到各子单，用于：</p>
+<p>1. 售后退款时计算退款金额（退一件商品，要退多少优惠？）</p>
+<p>2. 商家结算时计算实际收款（平台承担的补贴不计入商家收入）</p>
+<p>分摊方法：按各子单原价占总原价的比例分摊：</p>
+<pre><code class="language-java">public Map<Long, Long> allocateDiscount(List<SubOrder> subOrders, long totalDiscount) {
+    long totalOriginal = subOrders.stream()
+            .mapToLong(sub -> sub.getOriginalAmount())
+            .sum();
+    Map<Long, Long> result = new HashMap<>();
+    long allocated = 0;
+    for (int i = 0; i < subOrders.size() - 1; i++) {
+        SubOrder sub = subOrders.get(i);
+        long subDiscount = totalDiscount * sub.getOriginalAmount() / totalOriginal;
+        result.put(sub.getSubOrderId(), subDiscount);
+        allocated += subDiscount;
+    }
+    // 最后一个子单兜底，避免精度损失
+    SubOrder last = subOrders.get(subOrders.size() - 1);
+    result.put(last.getSubOrderId(), totalDiscount - allocated);
+    return result;
+}</code></pre>
+<hr>
+<h2 id="3-8-预下单模式-Pre-Order">3.8 预下单模式（Pre-Order）</h2>
+<h3 id="3-8-1-什么是预下单">3.8.1 什么是预下单</h3>
+<p>传统下单流程是"用户提交订单 → 服务器创建订单"，用户需要等待服务器响应才知道是否成功。</p>
+<p><strong>预下单</strong>模式在用户<strong>点击结算时</strong>就提前创建一个"待确认订单"，完成所有校验（库存、优惠、地址），用户在结算页看到的价格就是最终价格，点击"提交"后直接进入支付。</p>
+<p>优点：</p>
+<li style="margin-left:0px">结算页加载速度更快（已预先完成计算）</li>
+<li style="margin-left:0px">提交订单后立即进入支付，减少用户等待</li>
+<li style="margin-left:0px">在用户结算页展示时就完成了库存预占，减少"提交后发现没货"的尴尬</li>
+<p>缺点：</p>
+<li style="margin-left:0px">用户在结算页放弃时，需要释放预占的库存（需要超时机制）</li>
+<li style="margin-left:0px">增加服务器压力（用户结算 ≠ 真实下单，大量预下单可能占用大量资源）</li>
+<pre><code class="language-">用户点击"去结算"
+    ↓
+服务器：
+  1. 校验库存
+  2. 计算优惠
+  3. 计算运费
+  4. 锁定库存（预占）
+  5. 生成预下单 token
+    ↓
+返回结算页（展示最终价格）
+    ↓
+用户点击"提交订单"
+    ↓
+服务器：验证 token，正式创建订单，进入支付流程</code></pre>
+<hr>
+<h2 id="3-9-大厂方案对比">3.9 大厂方案对比</h2>
+<h3 id="3-9-1-淘宝-天猫-购物车的流量入口化">3.9.1 淘宝/天猫：购物车的流量入口化</h3>
+<p>淘宝的购物车已经不只是"等待结算的商品列表"，而是一个<strong>内容流量入口</strong>：</p>
+<li style="margin-left:0px">购物车中的商品会展示价格变动提醒（"该商品降价了！"）</li>
+<li style="margin-left:0px">购物车底部会推荐相似商品（"猜你喜欢"）</li>
+<li style="margin-left:0px">平台会在购物车中插入优惠活动信息</li>
+<p>这意味着淘宝的购物车接口承担了远超"增删查改"的功能，每次打开购物车都会触发推荐引擎和价格监控系统。</p>
+<h3 id="3-9-2-京东-购物车与-凑单-联动">3.9.2 京东：购物车与"凑单"联动</h3>
+<p>京东的"满减"活动（如满 299 减 50）与购物车深度联动：</p>
+<li style="margin-left:0px">购物车实时显示"再买 X 元即可享受满减"</li>
+<li style="margin-left:0px">点击"凑单"后，系统推荐与购物车商品互补、且来自同一商家的商品</li>
+<li style="margin-left:0px">凑单推荐需要考虑：同商家（运费合并）、能凑够满减门槛、用户历史偏好</li>
+<p>这个功能看似简单，实际上涉及实时的商品推荐 + 满减计算 + 运费合并计算，技术复杂度较高。</p>
+<h3 id="3-9-3-拼多多-无购物车的极简模式">3.9.3 拼多多：无购物车的极简模式</h3>
+<p>早期的拼多多<strong>没有购物车</strong>，只有"立即购买"——这是刻意的设计决策：</p>
+<li style="margin-left:0px">减少用户决策路径，促使冲动购买</li>
+<li style="margin-left:0px">拼多多的主要用户群体（下沉市场）购物习惯倾向于直接购买</li>
+<li style="margin-left:0px">简化技术架构，加快迭代速度</li>
+<p>后来拼多多逐渐引入了购物车，但仍然保持极简风格，不做太多复杂功能。</p>
+<h3 id="3-9-4-抖音-边看边买-购物车即时性">3.9.4 抖音：边看边买，购物车即时性</h3>
+<p>抖音的购物车有其特殊性：用户在<strong>直播中</strong>看到商品，可以点击加入购物车，直播结束后再结算。</p>
+<p>挑战：</p>
+<li style="margin-left:0px">直播间商品库存实时变化（主播口播"最后 100 件"）</li>
+<li style="margin-left:0px">加购→结算可能间隔较长（先看完直播再买）</li>
+<li style="margin-left:0px">购物车中的商品价格可能是直播专属价，直播结束后价格恢复</li>
+<p>解决方案：</p>
+<li style="margin-left:0px">购物车中的直播专属价格有时效性标记，过期后提醒用户</li>
+<li style="margin-left:0px">购物车展示时重新拉取库存，直播结束后实时更新商品状态</li>
+<hr>
+<h2 id="3-10-踩坑经验">3.10 踩坑经验</h2>
+<h3 id="3-10-1-购物车商品数量超限">3.10.1 购物车商品数量超限</h3>
+<p><strong>问题</strong>：用户将同一商品加购 9999 件，超出商家库存上限，导致结算页计算异常。</p>
+<p><strong>解决方案</strong>：</p>
+<p>1. 前端限制数量输入范围（1-99）</p>
+<p>2. 后端双重校验：加购时校验，结算时再次校验</p>
+<p>3. 单次购买上限以 SKU 为单位设置（通常每次最多购买 X 件）</p>
+<h3 id="3-10-2-结算页价格与订单价格不一致">3.10.2 结算页价格与订单价格不一致</h3>
+<p><strong>问题</strong>：用户结算页显示总价 199 元，点击提交后订单金额变成了 209 元。</p>
+<p><strong>原因</strong>：</p>
+<li style="margin-left:0px">结算页未做价格保护，用户在结算页停留期间商家提价</li>
+<li style="margin-left:0px">结算页计算的运费与下单时重新计算的运费不一致（收货地址变更）</li>
+<p><strong>解决方案</strong>：</p>
+<li style="margin-left:0px">结算页生成时创建带时间戳的"结算快照"</li>
+<li style="margin-left:0px">提交订单时验证快照中的价格与当前价格差异，差异超过阈值则提示用户重新确认</li>
+<li style="margin-left:0px">运费以提交时实际选择的地址重新计算，避免缓存</li>
+<h3 id="3-10-3-优惠券被重复使用">3.10.3 优惠券被重复使用</h3>
+<p><strong>问题</strong>：并发场景下，同一张优惠券被两笔订单同时使用。</p>
+<p><strong>根本原因</strong>：使用优惠券时没有做原子性操作，先查后改有并发窗口。</p>
+<p><strong>解决方案</strong>：</p>
+<pre><code class="language-java">// 使用数据库乐观锁
+int updated = couponMapper.updateStatus(
+    couponId, userId, CouponStatus.UNUSED, CouponStatus.USED
+);
+if (updated == 0) {
+    throw new BusinessException("优惠券已被使用");
+}</code></pre>
+<p>或使用 Redis SETNX 做分布式锁：</p>
+<pre><code class="language-java">String lockKey = "coupon:use:" + couponId;
+boolean locked = redis.setIfAbsent(lockKey, "1", 30, TimeUnit.SECONDS);
+if (!locked) {
+    throw new BusinessException("优惠券处理中，请稍后重试");
+}</code></pre>
+<h3 id="3-10-4-满减计算时机问题">3.10.4 满减计算时机问题</h3>
+<p><strong>问题</strong>：用户购物车有 A 商品（200 元）和 B 商品（100 元），满 200 减 30。用户只勾选 A 商品结算，满减应该生效。但用户取消勾选 A，只勾选 B，满减不生效。</p>
+<p><strong>问题出现在</strong>：用户在结算页快速切换勾选状态，前端计算与后端计算不同步，导致展示的满减金额与实际下单金额不一致。</p>
+<p><strong>解决方案</strong>：</p>
+<li style="margin-left:0px">结算页的满减计算全部由后端完成，前端每次勾选变更都触发后端重新计算</li>
+<li style="margin-left:0px">提交订单时再次验算，与结算时的结果对比，不一致则拒绝下单并提示用户</li>
+<hr>
+<h2 id="章节小结">章节小结</h2>
+<p>本章覆盖了购物车与结算的核心技术：</p>
+<li style="margin-left:0px"><strong>购物车存储</strong>：推荐 Redis + MySQL 双层，Redis 存结构化数据，MySQL 做持久化兜底</li>
+<li style="margin-left:0px"><strong>未登录合并</strong>：登录时以账号购物车为主，取两端相同 SKU 的较大数量</li>
+<li style="margin-left:0px"><strong>结算页</strong>：并行查询多个服务，实时检查库存和价格，做好价格保护</li>
+<li style="margin-left:0px"><strong>运费计算</strong>：运费模板支持多种计费方式，多商家独立计算</li>
+<li style="margin-left:0px"><strong>优惠计算</strong>：明确互斥规则和计算顺序，优惠需要分摊到子单</li>
+<li style="margin-left:0px"><strong>预下单</strong>：在结算页时预占库存，提升提交速度，但需要超时释放机制</li>
+<p>大厂差异：淘宝将购物车流量入口化；京东与凑单深度联动；拼多多早期无购物车极简设计；抖音购物车有直播时效性问题。</p>
+<p><strong>下一章</strong>：订单创建与幂等——用户点击"提交订单"后，服务器那 0.5 秒内究竟发生了什么？</p>
+<hr>
+<p><em>第三章完</em></p>
+<hr>
+<ul class="pa0">
+  
+   <li class="list di">
+     <a href="/tags/%E7%94%B5%E5%95%86/" class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">电商</a>
+   </li>
+  
+   <li class="list di">
+     <a href="/tags/%E8%B4%AD%E7%89%A9%E8%BD%A6/" class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">购物车</a>
+   </li>
+  
+   <li class="list di">
+     <a href="/tags/%E7%BB%93%E7%AE%97%E7%B3%BB%E7%BB%9F/" class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">结算系统</a>
+   </li>
+  
+</ul>
+
+
+      
+    </div><aside class="w-30-l mt6-l"><div class="bg-light-gray pa3 nested-list-reset nested-copy-line-height nested-links">
+    <p class="f5 b mb3">这个posts中有</p>
+      <nav id="TableOfContents"></nav>
+  </div>
+
+
+
+
+  <div class="bg-light-gray pa3 nested-list-reset nested-copy-line-height nested-links">
+    <p class="f5 b mb3">相关內容</p>
+    <ul class="pa0 list">
+	   
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC13%E7%AB%A0-%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%E5%AF%B9%E8%B4%A6%E4%B8%8E%E8%B5%84%E9%87%91%E6%B8%85%E7%BB%93%E7%AE%97/">第十二章：对账与资金清结算</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC1%E7%AB%A0-%E7%94%B5%E5%95%86%E8%AE%A2%E5%8D%95%E7%B3%BB%E7%BB%9F/">电商订单系统</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC2%E7%AB%A0-%E7%AC%AC%E4%B8%80%E7%AB%A0%E7%94%B5%E5%95%86%E8%AE%A2%E5%8D%95%E7%B3%BB%E7%BB%9F%E6%A6%82%E8%AE%BA/">第一章：电商订单系统概论</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC8%E7%AB%A0-%E7%AC%AC%E4%B8%83%E7%AB%A0%E7%89%A9%E6%B5%81%E4%B8%8E%E5%B1%A5%E7%BA%A6/">第七章：物流与履约</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC10%E7%AB%A0-%E7%AC%AC%E4%B9%9D%E7%AB%A0%E4%BF%83%E9%94%80%E4%B8%8E%E8%90%A5%E9%94%80%E7%B3%BB%E7%BB%9F/">第九章：促销与营销系统</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC3%E7%AB%A0-%E7%AC%AC%E4%BA%8C%E7%AB%A0%E5%95%86%E5%93%81%E4%B8%8E-sku-%E4%BD%93%E7%B3%BB/">第二章：商品与 SKU 体系</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC6%E7%AB%A0-%E7%AC%AC%E4%BA%94%E7%AB%A0%E6%94%AF%E4%BB%98%E7%B3%BB%E7%BB%9F%E4%B8%8E%E5%AF%B9%E8%B4%A6/">第五章：支付系统与对账</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC9%E7%AB%A0-%E7%AC%AC%E5%85%AB%E7%AB%A0%E5%94%AE%E5%90%8E%E4%B8%8E%E9%80%86%E5%90%91%E6%B5%81%E7%A8%8B/">第八章：售后与逆向流程</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC7%E7%AB%A0-%E7%AC%AC%E5%85%AD%E7%AB%A0%E5%BA%93%E5%AD%98%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1/">第六章：库存系统设计</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC12%E7%AB%A0-%E7%AC%AC%E5%8D%81%E4%B8%80%E7%AB%A0%E5%88%86%E5%BA%93%E5%88%86%E8%A1%A8%E4%B8%8E%E9%AB%98%E5%B9%B6%E5%8F%91/">第十一章：分库分表与高并发</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC11%E7%AB%A0-%E7%AC%AC%E5%8D%81%E7%AB%A0%E8%AE%A2%E5%8D%95%E7%8A%B6%E6%80%81%E6%9C%BA%E8%AE%BE%E8%AE%A1/">第十章：订单状态机设计</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC5%E7%AB%A0-%E7%AC%AC%E5%9B%9B%E7%AB%A0%E8%AE%A2%E5%8D%95%E5%88%9B%E5%BB%BA%E4%B8%8E%E5%B9%82%E7%AD%89/">第四章：订单创建与幂等</a>
+        </li>
+	    
+    </ul>
+</div>
+
+</aside></article>
+
+    </main>
+    <footer class="bg-white bottom-0 w-100 pa3" role="contentinfo">
+  <div class="flex justify-between">
+  <a class="f4 fw4 hover-white white-70 dn dib-ns pv2 ph3 no-underline" href="http://localhost:1313/" >
+    &copy;  程序员技术博客 2026 
+  </a>
+    <div><div class="ananke-socials"></div>
+</div>
+  </div>
+</footer>
+
+  </body>
+</html>

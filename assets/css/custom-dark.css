@@ -1,0 +1,266 @@
+/* 白底黑字主题 - 简洁清晰 */
+
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f6f8fa;
+  --bg-card: #ffffff;
+  --bg-code: #f6f8fa;
+  --text-primary: #24292f;
+  --text-secondary: #57606a;
+  --text-heading: #1f2328;
+  --border-color: #d0d7de;
+  --accent-color: #0969da;
+  --accent-hover: #0550ae;
+}
+
+/* 全局背景 */
+body {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 主容器 */
+.bg-near-white,
+.bg-white,
+.bg-black {
+  background-color: var(--bg-primary) !important;
+}
+
+/* 文章卡片 */
+article {
+  background-color: var(--bg-card) !important;
+  border-radius: 12px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* 标题样式 */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-heading) !important;
+  font-weight: 600;
+}
+
+h1 {
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+h2 {
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  font-size: 1.75rem;
+}
+
+h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.4rem;
+  color: var(--accent-color) !important;
+}
+
+/* 段落和文本 */
+p, li, td {
+  color: var(--text-primary) !important;
+  line-height: 1.8;
+}
+
+/* 链接样式 */
+a {
+  color: var(--accent-color) !important;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: var(--accent-hover) !important;
+  text-decoration: underline;
+}
+
+/* 代码块样式 */
+pre {
+  background-color: var(--bg-code) !important;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1.5rem;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+}
+
+code {
+  background-color: var(--bg-code) !important;
+  color: var(--text-primary) !important;
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 0.9em;
+}
+
+pre code {
+  background-color: transparent !important;
+  padding: 0;
+  border-radius: 0;
+}
+
+/* 代码高亮 */
+.hljs {
+  background-color: var(--bg-code) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 列表样式 */
+ul, ol {
+  padding-left: 1.5rem;
+  margin: 1rem 0;
+}
+
+li {
+  margin: 0.5rem 0;
+}
+
+/* 强调文字 */
+strong, b {
+  color: var(--text-heading) !important;
+  font-weight: 600;
+}
+
+/* 引用块 */
+blockquote {
+  background-color: var(--bg-secondary);
+  border-left: 4px solid var(--accent-color);
+  padding: 1rem 1.5rem;
+  margin: 1.5rem 0;
+  border-radius: 0 8px 8px 0;
+  color: var(--text-secondary) !important;
+}
+
+/* 表格样式 */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  background-color: var(--bg-card);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+th {
+  background-color: var(--bg-code);
+  color: var(--text-heading) !important;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 2px solid var(--border-color);
+}
+
+td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-primary) !important;
+}
+
+tr:hover {
+  background-color: var(--bg-secondary);
+}
+
+/* 分隔线 */
+hr {
+  border: none;
+  border-top: 1px solid var(--border-color);
+  margin: 2rem 0;
+}
+
+/* 导航栏 */
+header nav {
+  background-color: var(--bg-secondary) !important;
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* 侧边栏目录 */
+aside {
+  background-color: var(--bg-card) !important;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+aside p {
+  color: var(--text-heading) !important;
+  font-weight: 600;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+aside ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+aside li {
+  margin: 0.5rem 0;
+}
+
+aside a {
+  color: var(--text-secondary) !important;
+  font-size: 0.9rem;
+}
+
+aside a:hover {
+  color: var(--accent-color) !important;
+}
+
+/* 标签样式 */
+.tag, .tags a {
+  background-color: var(--bg-code);
+  color: var(--accent-color) !important;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  border: 1px solid var(--border-color);
+  transition: all 0.2s;
+}
+
+.tag:hover, .tags a:hover {
+  background-color: var(--accent-color);
+  color: #ffffff !important;
+  text-decoration: none;
+}
+
+/* 文章元信息 */
+.post-meta {
+  color: var(--text-secondary) !important;
+  font-size: 0.9rem;
+}
+
+/* 阅读时间 */
+.reading-time {
+  color: var(--text-secondary) !important;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  article {
+    padding: 1rem;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+  
+  pre {
+    padding: 1rem;
+    border-radius: 4px;
+  }
+}
+
+/* Mermaid 图表容器 */
+.mermaid {
+  background-color: var(--bg-card);
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  margin: 1.5rem 0;
+}

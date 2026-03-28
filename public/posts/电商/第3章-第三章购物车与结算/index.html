@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    
+    <title>第三章：购物车与结算 | 程序员技术博客</title>
+    <meta name="viewport" content="width=device-width,minimum-scale=1">
+    <meta name="description" content="第三章：购物车与结算 - 电商订单系统核心技术详解">
+    <meta name="generator" content="Hugo 0.159.1">
+    
+    
+    
+      <meta name="robots" content="noindex, nofollow">
+    
+    <meta name="author" content="zhihuali">
+    
+
+    
+<link rel="stylesheet" href="/ananke/css/main.min.css" >
+
+
+
+
+    
+
+
+    
+      
+
+    
+
+    
+
+    
+      <link rel="canonical" href="http://localhost:1313/posts/%E7%94%B5%E5%95%86/%E7%AC%AC3%E7%AB%A0-%E7%AC%AC%E4%B8%89%E7%AB%A0%E8%B4%AD%E7%89%A9%E8%BD%A6%E4%B8%8E%E7%BB%93%E7%AE%97/">
+    
+
+    
+    
+    <meta property="og:url" content="http://localhost:1313/posts/%E7%94%B5%E5%95%86/%E7%AC%AC3%E7%AB%A0-%E7%AC%AC%E4%B8%89%E7%AB%A0%E8%B4%AD%E7%89%A9%E8%BD%A6%E4%B8%8E%E7%BB%93%E7%AE%97/">
+  <meta property="og:site_name" content="程序员技术博客">
+  <meta property="og:title" content="第三章：购物车与结算">
+  <meta property="og:description" content="第三章：购物车与结算 - 电商订单系统核心技术详解">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-03-28T08:17:00+08:00">
+    <meta property="article:modified_time" content="2026-03-28T08:17:00+08:00">
+    <meta property="article:tag" content="电商">
+    <meta property="article:tag" content="购物车">
+    <meta property="article:tag" content="结算系统">
+
+  <meta itemprop="name" content="第三章：购物车与结算">
+  <meta itemprop="description" content="第三章：购物车与结算 - 电商订单系统核心技术详解">
+  <meta itemprop="datePublished" content="2026-03-28T08:17:00+08:00">
+  <meta itemprop="dateModified" content="2026-03-28T08:17:00+08:00">
+  <meta itemprop="wordCount" content="1295">
+  <meta itemprop="keywords" content="电商,购物车,结算系统">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="第三章：购物车与结算">
+  <meta name="twitter:description" content="第三章：购物车与结算 - 电商订单系统核心技术详解">
+
+	
+<link rel="stylesheet" href="/css/custom-dark.css">
+
+  </head><body class="ma0 avenir bg-white development is-page is-page page-第3章-第三章购物车与结算">
+    
+   
+  
+
+  <header>
+    <div class="bg-white">
+      <nav class="pv3 ph3 ph4-ns" role="navigation">
+  <div class="flex-l center items-center justify-between">
+    <a href="/" class="f3 fw2 hover-white white-90 dib no-underline">
+      
+        程序员技术博客
+      
+    </a>
+    <div class="flex-l items-center">
+      
+
+      
+        <ul class="pl0 mr3">
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/" title="首页 页">
+              首页
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/categories/%E7%94%B5%E5%95%86/" title="电商技术 页">
+              电商技术
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/categories/%E4%BE%9B%E5%BA%94%E9%93%BE/" title="供应链 页">
+              供应链
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/categories/%E6%9E%B6%E6%9E%84/" title="架构设计 页">
+              架构设计
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/posts/" title="技术文章 页">
+              技术文章
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/about/" title="关于 页">
+              关于
+            </a>
+          </li>
+          
+        </ul>
+      
+      <div class="ananke-socials"></div>
+
+    </div>
+  </div>
+</nav>
+
+    </div>
+  </header>
+
+
+
+    <main class="pb7" role="main">
+      
+  
+
+  <article class="page-第3章-第三章购物车与结算 flex-l mw8 center ph3 flex-wrap justify-between">
+    <header class="mt4 w-100">
+      <aside class="instapaper_ignoref b helvetica tracked ttu">
+          
+        Posts
+      </aside><div id="sharing" class="mt3 ananke-socials"></div>
+<h1 class="f1 athelas mt3 mb1">第三章：购物车与结算</h1>
+      
+      <p class="tracked"><strong>zhihuali</strong>
+      </p>
+      
+      
+      
+      <time class="f6 mv4 dib tracked" datetime="2026-03-28T08:17:00+08:00">三月 28, 2026</time>
+      
+
+      
+      
+    </header>
+    <div class="nested-copy-line-height lh-copy serif f4 nested-links dark-gray pr4-l w-two-thirds-l"><h2 id="第三章购物车与结算">第三章：购物车与结算</h2>
+<hr>
+<h3 id="31-购物车的业务价值">3.1 购物车的业务价值</h3>
+<p>购物车是用户&quot;收集心仪商品&quot;的容器，也是电商转化漏斗中至关重要的环节。用户将商品加入购物车，不代表立即购买，但这个行为本身就是强烈的购买意图信号。</p>
+<p>从技术角度看，购物车面临的核心挑战是：</p>
+<p><strong>状态同步</strong>：用户在手机加入购物车，在 PC 结账时需要看到相同的购物车
+<strong>商品变化</strong>：购物车中的商品可能下架、涨价、缺货，需要实时或准实时感知
+<strong>性能</strong>：购物车的读取频率极高（用户每次打开 App 都会刷新），写入频率也不低
+<strong>未登录状态</strong>：用户未登录时如何保存购物车，登录后如何合并</p>
+<hr>
+<h3 id="32-购物车的数据模型">3.2 购物车的数据模型</h3>
+<h4 id="321-购物车的核心字段">3.2.1 购物车的核心字段</h4>
+<p>购物车本质上是一个&quot;用户意向购买列表&quot;，每条记录代表用户想买某个 SKU 的某个数量：</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#cf222e">CREATE</span><span style="color:#fff"> </span><span style="color:#cf222e">TABLE</span><span style="color:#fff"> </span>cart_item<span style="color:#fff"> </span><span style="color:#1f2328">(</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>id<span style="color:#fff">              </span><span style="color:#6639ba">BIGINT</span><span style="color:#fff">      </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span>AUTO_INCREMENT<span style="color:#fff"> </span><span style="color:#cf222e">PRIMARY</span><span style="color:#fff"> </span><span style="color:#cf222e">KEY</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>user_id<span style="color:#fff">         </span><span style="color:#6639ba">BIGINT</span><span style="color:#fff">      </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;用户ID，未登录时为0&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>device_id<span style="color:#fff">       </span><span style="color:#6639ba">VARCHAR</span><span style="color:#1f2328">(</span><span style="color:#0550ae">64</span><span style="color:#1f2328">)</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;设备ID，用于未登录场景&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>sku_id<span style="color:#fff">          </span><span style="color:#6639ba">BIGINT</span><span style="color:#fff">      </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;SKU ID&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>merchant_id<span style="color:#fff">     </span><span style="color:#6639ba">BIGINT</span><span style="color:#fff">      </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;商家ID（冗余，方便查询）&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>quantity<span style="color:#fff">        </span><span style="color:#6639ba">INT</span><span style="color:#fff">         </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">DEFAULT</span><span style="color:#fff"> </span><span style="color:#0550ae">1</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;加购数量&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>selected<span style="color:#fff">        </span>TINYINT<span style="color:#fff">     </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">DEFAULT</span><span style="color:#fff"> </span><span style="color:#0550ae">1</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;是否选中（结算时使用）&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#cf222e">source</span><span style="color:#fff">          </span><span style="color:#6639ba">VARCHAR</span><span style="color:#1f2328">(</span><span style="color:#0550ae">32</span><span style="color:#1f2328">)</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;加购来源：detail/recommend/search&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>created_at<span style="color:#fff">      </span>DATETIME<span style="color:#fff">    </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">DEFAULT</span><span style="color:#fff"> </span><span style="color:#cf222e">CURRENT_TIMESTAMP</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>updated_at<span style="color:#fff">      </span>DATETIME<span style="color:#fff">    </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">DEFAULT</span><span style="color:#fff"> </span><span style="color:#cf222e">CURRENT_TIMESTAMP</span><span style="color:#fff"> </span><span style="color:#cf222e">ON</span><span style="color:#fff"> </span><span style="color:#cf222e">UPDATE</span><span style="color:#fff"> </span><span style="color:#cf222e">CURRENT_TIMESTAMP</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#cf222e">UNIQUE</span><span style="color:#fff"> </span><span style="color:#cf222e">KEY</span><span style="color:#fff"> </span>uk_user_sku<span style="color:#fff"> </span><span style="color:#1f2328">(</span>user_id<span style="color:#1f2328">,</span><span style="color:#fff"> </span>sku_id<span style="color:#1f2328">),</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#cf222e">INDEX</span><span style="color:#fff"> </span>idx_user_id<span style="color:#fff"> </span><span style="color:#1f2328">(</span>user_id<span style="color:#1f2328">)</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#1f2328">)</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#0550ae">=</span><span style="color:#0a3069">&#39;购物车表&#39;</span><span style="color:#1f2328">;</span><span style="color:#fff">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><p><strong>几个关键设计点</strong>：</p>
+<ol>
+<li>
+<p><code>UNIQUE KEY (user_id, sku_id)</code>：同一用户的同一 SKU 只有一条记录，重复加购只增加数量</p>
+</li>
+<li>
+<p><code>selected</code> 字段：用户可以只勾选部分商品结算，未勾选的商品留在购物车</p>
+</li>
+<li>
+<p><code>source</code> 字段：记录加购来源，用于数据分析（哪个入口的加购转化率更高）</p>
+</li>
+<li>
+<p>购物车表<strong>不存储价格</strong>，结算时实时查询最新价格</p>
+</li>
+</ol>
+<h4 id="322-购物车不存价格的原因">3.2.2 购物车不存价格的原因</h4>
+<p>很多新手会把价格存在购物车里，认为这样结算时不用再查 SKU 表，性能更好。这是错误的：</p>
+<p>商品价格随时变化（活动开始/结束、商家调价）
+购物车中的商品可能几天甚至几周后才结算
+如果存了旧价格，结算时展示的价格与实际成交价不符，用户会疑惑甚至投诉</p>
+<p>正确做法：<strong>购物车只存用户意图（买什么、买多少），价格在结算时实时计算</strong>。</p>
+<hr>
+<h3 id="33-购物车的存储方案">3.3 购物车的存储方案</h3>
+<h4 id="331-三种存储方案对比">3.3.1 三种存储方案对比</h4>
+<p><strong>方案A：纯 MySQL</strong></p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>优点：数据持久化，不丢失；可以做复杂查询（购物车商品数量统计等）
+</span></span><span style="display:flex;"><span>缺点：QPS 上限低，购物车读取频率高，会有性能瓶颈
+</span></span><span style="display:flex;"><span>适用：用户量 &lt; 百万级，对购物车数据安全性要求高
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><strong>方案B：纯 Redis</strong></p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>优点：读写性能极高
+</span></span><span style="display:flex;"><span>缺点：数据可能丢失（Redis 重启或 OOM）；单个 Redis 实例内存有限
+</span></span><span style="display:flex;"><span>适用：对性能要求极高，可接受偶尔数据丢失的场景
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><strong>方案C：Redis + MySQL 双层存储</strong>（推荐，大厂标准方案）</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>读：优先读 Redis，Redis 不存在则读 MySQL 并回填 Redis
+</span></span><span style="display:flex;"><span>写：同时写 Redis 和 MySQL（异步写 MySQL）
+</span></span><span style="display:flex;"><span>优点：兼顾性能和可靠性
+</span></span><span style="display:flex;"><span>缺点：实现复杂，需要处理 Redis 与 MySQL 的数据一致性
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h4 id="332-redis-购物车的数据结构">3.3.2 Redis 购物车的数据结构</h4>
+<p>推荐使用 <strong>Redis Hash</strong> 存储：</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#cf222e">Key</span><span style="color:#1f2328">:</span><span style="color:#fff">    </span>cart<span style="color:#1f2328">:</span><span style="color:#f6f8fa;background-color:#82071e">{</span>user_id<span style="color:#f6f8fa;background-color:#82071e">}</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span>Field<span style="color:#1f2328">:</span><span style="color:#fff">  </span><span style="color:#f6f8fa;background-color:#82071e">{</span>sku_id<span style="color:#f6f8fa;background-color:#82071e">}</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span>Value<span style="color:#1f2328">:</span><span style="color:#fff">  </span><span style="color:#f6f8fa;background-color:#82071e">{</span><span style="color:#0a3069">&#34;quantity&#34;</span><span style="color:#1f2328">:</span><span style="color:#fff"> </span><span style="color:#0550ae">2</span><span style="color:#1f2328">,</span><span style="color:#fff"> </span><span style="color:#0a3069">&#34;selected&#34;</span><span style="color:#1f2328">:</span><span style="color:#fff"> </span><span style="color:#0550ae">1</span><span style="color:#1f2328">,</span><span style="color:#fff"> </span><span style="color:#0a3069">&#34;addedAt&#34;</span><span style="color:#1f2328">:</span><span style="color:#fff"> </span><span style="color:#0550ae">1704067200</span><span style="color:#f6f8fa;background-color:#82071e">}</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#f6f8fa;background-color:#82071e">示例：</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span>HSET<span style="color:#fff"> </span>cart<span style="color:#1f2328">:</span><span style="color:#0550ae">10001</span><span style="color:#fff">  </span><span style="color:#0550ae">101</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;{&#34;quantity&#34;:2,&#34;selected&#34;:1}&#39;</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span>HSET<span style="color:#fff"> </span>cart<span style="color:#1f2328">:</span><span style="color:#0550ae">10001</span><span style="color:#fff">  </span><span style="color:#0550ae">102</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;{&#34;quantity&#34;:1,&#34;selected&#34;:0}&#39;</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span>HGET<span style="color:#fff"> </span>cart<span style="color:#1f2328">:</span><span style="color:#0550ae">10001</span><span style="color:#fff">  </span><span style="color:#0550ae">101</span><span style="color:#fff">   </span><span style="color:#f6f8fa;background-color:#82071e">→</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;{&#34;quantity&#34;:2,&#34;selected&#34;:1}&#39;</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span>HGETALL<span style="color:#fff"> </span>cart<span style="color:#1f2328">:</span><span style="color:#0550ae">10001</span><span style="color:#fff">     </span><span style="color:#f6f8fa;background-color:#82071e">→</span><span style="color:#fff"> </span><span style="color:#f6f8fa;background-color:#82071e">所有购物车商品</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span>HDEL<span style="color:#fff"> </span>cart<span style="color:#1f2328">:</span><span style="color:#0550ae">10001</span><span style="color:#fff">  </span><span style="color:#0550ae">101</span><span style="color:#fff">   </span><span style="color:#f6f8fa;background-color:#82071e">→</span><span style="color:#fff"> </span><span style="color:#f6f8fa;background-color:#82071e">删除某个商品</span><span style="color:#fff">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><p>操作示意：</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span><span style="color:#57606a">// 加购（如果已存在则增加数量）
+</span></span></span><span style="display:flex;"><span><span style="color:#f6f8fa;background-color:#82071e">String</span> <span style="color:#f6f8fa;background-color:#82071e">cartKey</span> <span style="color:#f6f8fa;background-color:#82071e">=</span> <span style="color:#0a3069">&#34;cart:&#34;</span> <span style="color:#f6f8fa;background-color:#82071e">+</span> <span style="color:#f6f8fa;background-color:#82071e">userId;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f6f8fa;background-color:#82071e">String</span> <span style="color:#f6f8fa;background-color:#82071e">skuField</span> <span style="color:#f6f8fa;background-color:#82071e">=</span> <span style="color:#f6f8fa;background-color:#82071e">String.valueOf(skuId);</span>
+</span></span><span style="display:flex;"><span><span style="color:#f6f8fa;background-color:#82071e">String</span> <span style="color:#f6f8fa;background-color:#82071e">existing</span> <span style="color:#f6f8fa;background-color:#82071e">=</span> <span style="color:#f6f8fa;background-color:#82071e">redis.hget(cartKey,</span> <span style="color:#f6f8fa;background-color:#82071e">skuField);</span>
+</span></span><span style="display:flex;"><span><span style="color:#f6f8fa;background-color:#82071e">if</span> <span style="color:#f6f8fa;background-color:#82071e">(existing</span> <span style="color:#f6f8fa;background-color:#82071e">!=</span> <span style="color:#cf222e">null</span><span style="color:#f6f8fa;background-color:#82071e">)</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f6f8fa;background-color:#82071e">CartItem</span> <span style="color:#f6f8fa;background-color:#82071e">item</span> <span style="color:#f6f8fa;background-color:#82071e">=</span> <span style="color:#f6f8fa;background-color:#82071e">JSON.parseObject(existing,</span> <span style="color:#f6f8fa;background-color:#82071e">CartItem.class);</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f6f8fa;background-color:#82071e">item.setQuantity(item.getQuantity()</span> <span style="color:#f6f8fa;background-color:#82071e">+</span> <span style="color:#f6f8fa;background-color:#82071e">addQuantity);</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f6f8fa;background-color:#82071e">redis.hset(cartKey,</span> <span style="color:#f6f8fa;background-color:#82071e">skuField,</span> <span style="color:#f6f8fa;background-color:#82071e">JSON.toJSONString(item));</span>
+</span></span><span style="display:flex;"><span><span style="color:#1f2328">}</span> <span style="color:#f6f8fa;background-color:#82071e">else</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f6f8fa;background-color:#82071e">CartItem</span> <span style="color:#f6f8fa;background-color:#82071e">item</span> <span style="color:#f6f8fa;background-color:#82071e">=</span> <span style="color:#f6f8fa;background-color:#82071e">new</span> <span style="color:#f6f8fa;background-color:#82071e">CartItem(skuId,</span> <span style="color:#f6f8fa;background-color:#82071e">addQuantity,</span> <span style="color:#f6f8fa;background-color:#82071e">true);</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f6f8fa;background-color:#82071e">redis.hset(cartKey,</span> <span style="color:#f6f8fa;background-color:#82071e">skuField,</span> <span style="color:#f6f8fa;background-color:#82071e">JSON.toJSONString(item));</span>
+</span></span><span style="display:flex;"><span><span style="color:#1f2328">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#f6f8fa;background-color:#82071e">redis.expire(cartKey,</span> <span style="color:#0550ae">30</span><span style="color:#f6f8fa;background-color:#82071e">,</span> <span style="color:#f6f8fa;background-color:#82071e">TimeUnit.DAYS);</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h4 id="333-购物车数量上限">3.3.3 购物车数量上限</h4>
+<p>购物车不能无限添加，需要设置上限（通常 99 件或 200 件）。超出上限时提示用户&quot;购物车已满，请先结算&quot;。</p>
+<hr>
+<h3 id="34-未登录购物车与登录合并">3.4 未登录购物车与登录合并</h3>
+<h4 id="341-未登录购物车">3.4.1 未登录购物车</h4>
+<p>用户未登录时，购物车保存在<strong>本地（App 本地存储或 Cookie）</strong>。这样无需调用服务端接口，体验流畅。</p>
+<p>但如果用户卸载 App 或清除浏览器数据，未登录购物车就会丢失。</p>
+<p>部分平台（如京东）会为未登录用户分配一个<strong>匿名 ID（设备 ID）</strong>，将购物车数据也保存在服务端，这样换设备后依然可以看到购物车——但这会增加大量匿名用户的存储成本。</p>
+<h4 id="342-登录后合并策略">3.4.2 登录后合并策略</h4>
+<p>用户登录后，需要将未登录购物车与已登录账号的购物车合并：</p>
+<p><strong>策略1：以登录账号购物车为准，清空本地购物车</strong></p>
+<p>简单粗暴，但用户未登录时加入的商品会丢失，体验差。</p>
+<p><strong>策略2：合并，本地购物车优先（推荐）</strong></p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>对每个本地购物车的 SKU：
+</span></span><span style="display:flex;"><span>  - 如果账号购物车中没有该 SKU：直接加入
+</span></span><span style="display:flex;"><span>  - 如果账号购物车中已有该 SKU：取两者中较大的数量（不是相加）
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>原因：用户可能在另一个设备已经加购了同款，两个数量相加会超出预期
+</span></span></code></pre></td></tr></table>
+</div>
+</div><div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span><span style="color:#f6f8fa;background-color:#82071e">public</span> <span style="color:#f6f8fa;background-color:#82071e">void</span> <span style="color:#f6f8fa;background-color:#82071e">mergeCart(long</span> <span style="color:#f6f8fa;background-color:#82071e">userId,</span> <span style="color:#f6f8fa;background-color:#82071e">List&lt;CartItem&gt;</span> <span style="color:#f6f8fa;background-color:#82071e">localItems)</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f6f8fa;background-color:#82071e">Map&lt;Long,</span> <span style="color:#f6f8fa;background-color:#82071e">CartItem&gt;</span> <span style="color:#f6f8fa;background-color:#82071e">accountCart</span> <span style="color:#f6f8fa;background-color:#82071e">=</span> <span style="color:#f6f8fa;background-color:#82071e">getCartFromRedis(userId);</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f6f8fa;background-color:#82071e">for</span> <span style="color:#f6f8fa;background-color:#82071e">(CartItem</span> <span style="color:#f6f8fa;background-color:#82071e">localItem</span> <span style="color:#f6f8fa;background-color:#82071e">:</span> <span style="color:#f6f8fa;background-color:#82071e">localItems)</span> <span style="color:#f6f8fa;background-color:#82071e">{</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f6f8fa;background-color:#82071e">Long</span> <span style="color:#f6f8fa;background-color:#82071e">skuId</span> <span style="color:#f6f8fa;background-color:#82071e">=</span> <span style="color:#f6f8fa;background-color:#82071e">localItem.getSkuId();</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f6f8fa;background-color:#82071e">if</span> <span style="color:#f6f8fa;background-color:#82071e">(accountCart.containsKey(skuId))</span> <span style="color:#f6f8fa;background-color:#82071e">{</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#f6f8fa;background-color:#82071e">CartItem</span> <span style="color:#f6f8fa;background-color:#82071e">accountItem</span> <span style="color:#f6f8fa;background-color:#82071e">=</span> <span style="color:#f6f8fa;background-color:#82071e">accountCart.get(skuId);</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#f6f8fa;background-color:#82071e">int</span> <span style="color:#f6f8fa;background-color:#82071e">mergedQty</span> <span style="color:#f6f8fa;background-color:#82071e">=</span> <span style="color:#f6f8fa;background-color:#82071e">Math.max(accountItem.getQuantity(),</span> <span style="color:#f6f8fa;background-color:#82071e">localItem.getQuantity());</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#f6f8fa;background-color:#82071e">accountItem.setQuantity(mergedQty);</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#1f2328">}</span> <span style="color:#f6f8fa;background-color:#82071e">else</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#f6f8fa;background-color:#82071e">accountCart.put(skuId,</span> <span style="color:#f6f8fa;background-color:#82071e">localItem);</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#1f2328">}</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f6f8fa;background-color:#82071e">}</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f6f8fa;background-color:#82071e">saveCartToRedis(userId,</span> <span style="color:#f6f8fa;background-color:#82071e">accountCart);</span>
+</span></span><span style="display:flex;"><span><span style="color:#f6f8fa;background-color:#82071e">}</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><hr>
+<h3 id="35-结算页设计">3.5 结算页设计</h3>
+<h4 id="351-结算页需要聚合哪些数据">3.5.1 结算页需要聚合哪些数据</h4>
+<p>用户点击&quot;去结算&quot;后，结算页（也叫&quot;确认订单页&quot;）需要展示和计算大量信息：</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">7
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>结算页数据来源：
+</span></span><span style="display:flex;"><span>  ├── 购物车服务     → 用户选中的商品列表
+</span></span><span style="display:flex;"><span>  ├── SKU 服务       → 各商品最新价格、库存状态
+</span></span><span style="display:flex;"><span>  ├── 用户服务       → 收货地址列表
+</span></span><span style="display:flex;"><span>  ├── 营销服务       → 可用优惠券、满减活动、用户可用积分
+</span></span><span style="display:flex;"><span>  ├── 物流服务       → 运费计算（根据收货地址+商品重量）
+</span></span><span style="display:flex;"><span>  └── 风控服务       → 是否触发风控拦截
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>这么多数据如果串行查询，结算页加载会非常慢。实践中通常<strong>并行查询</strong>：</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>CompletableFuture&lt;List&lt;SkuInfo&gt;&gt; skuFuture =
+</span></span><span style="display:flex;"><span>        CompletableFuture.supplyAsync(() -&gt; skuService.batchGetSkuInfo(skuIds));
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>CompletableFuture&lt;List&lt;Address&gt;&gt; addressFuture =
+</span></span><span style="display:flex;"><span>        CompletableFuture.supplyAsync(() -&gt; userService.getAddresses(userId));
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>CompletableFuture&lt;List&lt;Coupon&gt;&gt; couponFuture =
+</span></span><span style="display:flex;"><span>        CompletableFuture.supplyAsync(() -&gt; marketingService.getAvailableCoupons(userId, skuIds));
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>CompletableFuture&lt;Long&gt; freightFuture =
+</span></span><span style="display:flex;"><span>        CompletableFuture.supplyAsync(() -&gt; logisticsService.calcFreight(addressId, skuIds));
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>CompletableFuture.allOf(skuFuture, addressFuture, couponFuture, freightFuture).join();
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h4 id="352-库存实时检查">3.5.2 库存实时检查</h4>
+<p>结算页必须实时检查库存，不能依赖购物车里的旧数据：</p>
+<p>商品是否还在售（未下架）
+库存是否充足（用户加购后可能被其他人买完）</p>
+<p>检查结果展示：</p>
+<table>
+  <thead>
+      <tr>
+          <th>状态</th>
+          <th>展示方式</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>&mdash;</td>
+          <td>&mdash;</td>
+      </tr>
+      <tr>
+          <td>正常</td>
+          <td>可正常结算</td>
+      </tr>
+      <tr>
+          <td>库存不足</td>
+          <td>&ldquo;库存不足，仅剩 X 件&rdquo;，数量自动调整为最大可购数量</td>
+      </tr>
+      <tr>
+          <td>已售罄</td>
+          <td>&ldquo;该商品已售罄&rdquo;，自动取消勾选，不能参与结算</td>
+      </tr>
+      <tr>
+          <td>已下架</td>
+          <td>&ldquo;该商品已下架&rdquo;，自动取消勾选</td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="353-价格保护">3.5.3 价格保护</h4>
+<p><strong>场景</strong>：用户在结算页看到商品价格 99 元，停留了 5 分钟（犹豫要不要买），此时商家将价格改为 129 元，用户点击&quot;提交订单&quot;——应该按哪个价格下单？</p>
+<p>这是<strong>价格保护</strong>问题。主流做法：</p>
+<ol>
+<li>
+<p>结算页生成时，记录当时的价格和时间戳</p>
+</li>
+<li>
+<p>提交订单时，检查 SKU 当前价格与结算时价格是否一致</p>
+</li>
+<li>
+<p>若价格上涨，提示用户&quot;价格已变更，请重新确认&quot;，不允许按旧价格下单</p>
+</li>
+<li>
+<p>若价格下降，按新价格下单（对用户有利）</p>
+</li>
+</ol>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span><span style="color:#f6f8fa;background-color:#82071e">public</span> <span style="color:#f6f8fa;background-color:#82071e">void</span> <span style="color:#f6f8fa;background-color:#82071e">submitOrder(SubmitOrderRequest</span> <span style="color:#f6f8fa;background-color:#82071e">request)</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f6f8fa;background-color:#82071e">for</span> <span style="color:#f6f8fa;background-color:#82071e">(CartItem</span> <span style="color:#f6f8fa;background-color:#82071e">item</span> <span style="color:#f6f8fa;background-color:#82071e">:</span> <span style="color:#f6f8fa;background-color:#82071e">request.getItems())</span> <span style="color:#f6f8fa;background-color:#82071e">{</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f6f8fa;background-color:#82071e">Sku</span> <span style="color:#f6f8fa;background-color:#82071e">sku</span> <span style="color:#f6f8fa;background-color:#82071e">=</span> <span style="color:#f6f8fa;background-color:#82071e">skuService.getSku(item.getSkuId());</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f6f8fa;background-color:#82071e">if</span> <span style="color:#f6f8fa;background-color:#82071e">(sku.getPrice()</span> <span style="color:#f6f8fa;background-color:#82071e">&gt;</span> <span style="color:#f6f8fa;background-color:#82071e">item.getExpectedPrice())</span> <span style="color:#f6f8fa;background-color:#82071e">{</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#f6f8fa;background-color:#82071e">throw</span> <span style="color:#f6f8fa;background-color:#82071e">new</span> <span style="color:#f6f8fa;background-color:#82071e">BusinessException(PRICE_CHANGED,</span> <span style="color:#0550ae">&#34;商品价格已变更，请重新确认&#34;</span><span style="color:#f6f8fa;background-color:#82071e">);</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#1f2328">}</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#57606a">// 如果价格下降，使用新价格（对用户有利）
+</span></span></span><span style="display:flex;"><span>        <span style="color:#f6f8fa;background-color:#82071e">long</span> <span style="color:#f6f8fa;background-color:#82071e">actualPrice</span> <span style="color:#f6f8fa;background-color:#82071e">=</span> <span style="color:#f6f8fa;background-color:#82071e">Math.min(sku.getPrice(),</span> <span style="color:#f6f8fa;background-color:#82071e">item.getExpectedPrice());</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f6f8fa;background-color:#82071e">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#f6f8fa;background-color:#82071e">}</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><hr>
+<h3 id="36-运费计算">3.6 运费计算</h3>
+<h4 id="361-运费模板">3.6.1 运费模板</h4>
+<p>商家可以为商品配置运费模板，支持多种计费规则：</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#cf222e">CREATE</span><span style="color:#fff"> </span><span style="color:#cf222e">TABLE</span><span style="color:#fff"> </span>freight_template<span style="color:#fff"> </span><span style="color:#1f2328">(</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>id<span style="color:#fff">              </span><span style="color:#6639ba">BIGINT</span><span style="color:#fff">      </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span>AUTO_INCREMENT<span style="color:#fff"> </span><span style="color:#cf222e">PRIMARY</span><span style="color:#fff"> </span><span style="color:#cf222e">KEY</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>merchant_id<span style="color:#fff">     </span><span style="color:#6639ba">BIGINT</span><span style="color:#fff">      </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;商家ID&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>name<span style="color:#fff">            </span><span style="color:#6639ba">VARCHAR</span><span style="color:#1f2328">(</span><span style="color:#0550ae">64</span><span style="color:#1f2328">)</span><span style="color:#fff"> </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;模板名称&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>charge_type<span style="color:#fff">     </span>TINYINT<span style="color:#fff">     </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;计费方式：1按件数 2按重量 3按体积&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>free_threshold<span style="color:#fff">  </span><span style="color:#6639ba">BIGINT</span><span style="color:#fff">      </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;免邮门槛金额，单位分，NULL表示不支持包邮&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>created_at<span style="color:#fff">      </span>DATETIME<span style="color:#fff">    </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">DEFAULT</span><span style="color:#fff"> </span><span style="color:#cf222e">CURRENT_TIMESTAMP</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#1f2328">)</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#0550ae">=</span><span style="color:#0a3069">&#39;运费模板&#39;</span><span style="color:#1f2328">;</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#cf222e">CREATE</span><span style="color:#fff"> </span><span style="color:#cf222e">TABLE</span><span style="color:#fff"> </span>freight_rule<span style="color:#fff"> </span><span style="color:#1f2328">(</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>id<span style="color:#fff">                  </span><span style="color:#6639ba">BIGINT</span><span style="color:#fff">  </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span>AUTO_INCREMENT<span style="color:#fff"> </span><span style="color:#cf222e">PRIMARY</span><span style="color:#fff"> </span><span style="color:#cf222e">KEY</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>template_id<span style="color:#fff">         </span><span style="color:#6639ba">BIGINT</span><span style="color:#fff">  </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;所属运费模板&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>region_codes<span style="color:#fff">        </span><span style="color:#6639ba">TEXT</span><span style="color:#fff">    </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;适用地区编码列表（JSON数组）&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>first_unit<span style="color:#fff">          </span><span style="color:#6639ba">INT</span><span style="color:#fff">     </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;首件/首重&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>first_price<span style="color:#fff">         </span><span style="color:#6639ba">BIGINT</span><span style="color:#fff">  </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;首件/首重运费，单位分&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>additional_unit<span style="color:#fff">     </span><span style="color:#6639ba">INT</span><span style="color:#fff">     </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;续件/续重&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>additional_price<span style="color:#fff">    </span><span style="color:#6639ba">BIGINT</span><span style="color:#fff">  </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;续件/续重运费，单位分&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#cf222e">INDEX</span><span style="color:#fff"> </span>idx_template_id<span style="color:#fff"> </span><span style="color:#1f2328">(</span>template_id<span style="color:#1f2328">)</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#1f2328">)</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#0550ae">=</span><span style="color:#0a3069">&#39;运费规则表&#39;</span><span style="color:#1f2328">;</span><span style="color:#fff">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><p><strong>运费计算逻辑</strong>（按件数）：</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>假设：首件运费 10 元，续件 2 元/件，购买 5 件
+</span></span><span style="display:flex;"><span>运费 = 首件运费 + (购买数量 - 1) × 续件运费
+</span></span><span style="display:flex;"><span>     = 10 + (5-1) × 2
+</span></span><span style="display:flex;"><span>     = 18 元
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h4 id="362-多商家订单的运费计算">3.6.2 多商家订单的运费计算</h4>
+<p>当购物车中有来自不同商家的商品时，每个商家独立计算运费：</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>购物车：
+</span></span><span style="display:flex;"><span>  商家A的商品：3件 → 运费 6 元（首件4元 + 续件2件×1元）
+</span></span><span style="display:flex;"><span>  商家B的商品：1件 → 运费 8 元（首件8元）
+</span></span><span style="display:flex;"><span>  商家C的商品：2件 → 免邮（订单金额超过 99 元免邮）
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>总运费 = 6 + 8 + 0 = 14 元
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h4 id="363-包邮规则">3.6.3 包邮规则</h4>
+<p>包邮条件通常是：</p>
+<ol>
+<li>
+<p><strong>金额满包邮</strong>：单个商家的商品金额满 X 元免运费</p>
+</li>
+<li>
+<p><strong>指定商品包邮</strong>：特定 SKU 标记为&quot;包邮&quot;</p>
+</li>
+<li>
+<p><strong>会员包邮</strong>：VIP 会员免运费</p>
+</li>
+<li>
+<p><strong>活动包邮</strong>：大促期间全场包邮</p>
+</li>
+</ol>
+<p>这些规则可能叠加，需要优先级处理：</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>public long calcFreight(CartGroup cartGroup, User user) {
+</span></span><span style="display:flex;"><span>    // 1. 检查 SKU 是否标记包邮
+</span></span><span style="display:flex;"><span>    if (cartGroup.hasAllFreeShippingSku()) return 0;
+</span></span><span style="display:flex;"><span>    // 2. 检查会员是否包邮
+</span></span><span style="display:flex;"><span>    if (user.isVip() &amp;&amp; merchant.isVipFreeShipping()) return 0;
+</span></span><span style="display:flex;"><span>    // 3. 检查是否满额包邮
+</span></span><span style="display:flex;"><span>    if (cartGroup.getTotalAmount() &gt;= merchant.getFreeThreshold()) return 0;
+</span></span><span style="display:flex;"><span>    // 4. 按运费模板计算
+</span></span><span style="display:flex;"><span>    return calcByTemplate(cartGroup, merchant.getFreightTemplate());
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></td></tr></table>
+</div>
+</div><hr>
+<h3 id="37-优惠计算引擎">3.7 优惠计算引擎</h3>
+<h4 id="371-电商优惠的分类">3.7.1 电商优惠的分类</h4>
+<table>
+  <thead>
+      <tr>
+          <th>优惠类型</th>
+          <th>说明</th>
+          <th>触发条件</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>&mdash;</td>
+          <td>&mdash;</td>
+          <td>&mdash;</td>
+      </tr>
+      <tr>
+          <td>商品折扣</td>
+          <td>直接降价，如 8 折</td>
+          <td>无需满足条件</td>
+      </tr>
+      <tr>
+          <td>满减</td>
+          <td>满 200 减 30</td>
+          <td>订单金额 &gt;= 200</td>
+      </tr>
+      <tr>
+          <td>满折</td>
+          <td>满 300 打 9 折</td>
+          <td>订单金额 &gt;= 300</td>
+      </tr>
+      <tr>
+          <td>优惠券</td>
+          <td>面额券/折扣券/免邮券</td>
+          <td>有效期内且满足门槛</td>
+      </tr>
+      <tr>
+          <td>积分抵扣</td>
+          <td>100 积分 = 1 元</td>
+          <td>账户有可用积分</td>
+      </tr>
+      <tr>
+          <td>平台补贴</td>
+          <td>平台直接补贴部分金额</td>
+          <td>特定活动期间</td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="372-优惠互斥规则">3.7.2 优惠互斥规则</h4>
+<p>不是所有优惠都可以叠加，平台需要明确互斥规则：</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>叠加规则示例（各平台不同）：
+</span></span><span style="display:flex;"><span>  ✅ 满减 + 优惠券（可叠加）
+</span></span><span style="display:flex;"><span>  ✅ 满减 + 积分抵扣（可叠加）
+</span></span><span style="display:flex;"><span>  ❌ A活动优惠券 + B活动优惠券（同类互斥，只能用一张）
+</span></span><span style="display:flex;"><span>  ❌ 秒杀价 + 优惠券（秒杀商品不可用券）
+</span></span><span style="display:flex;"><span>  ❌ 满折 + 优惠券（折扣活动不可叠加）
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><strong>实现方式</strong>：给每个促销活动打标签，同一标签的活动互斥：</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-gdscript3" data-lang="gdscript3"><span style="display:flex;"><span>public <span style="color:#cf222e">enum</span> PromotionGroup <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>    FULL_DISCOUNT<span style="color:#1f2328">,</span>   <span style="color:#0550ae">//</span> <span style="color:#f6f8fa;background-color:#82071e">满减类</span>
+</span></span><span style="display:flex;"><span>    COUPON<span style="color:#1f2328">,</span>          <span style="color:#0550ae">//</span> <span style="color:#f6f8fa;background-color:#82071e">优惠券类</span>
+</span></span><span style="display:flex;"><span>    FLASH_SALE<span style="color:#1f2328">,</span>      <span style="color:#0550ae">//</span> <span style="color:#f6f8fa;background-color:#82071e">秒杀类（与所有其他优惠互斥）</span>
+</span></span><span style="display:flex;"><span>    PLATFORM_SUBSIDY <span style="color:#0550ae">//</span> <span style="color:#f6f8fa;background-color:#82071e">平台补贴（可与其他叠加）</span>
+</span></span><span style="display:flex;"><span><span style="color:#1f2328">}</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h4 id="373-优惠计算顺序">3.7.3 优惠计算顺序</h4>
+<p>当多个优惠可以叠加时，计算顺序会影响最终结果：</p>
+<p><strong>场景</strong>：商品原价 300 元，满 200 减 30，再使用 50 元优惠券</p>
+<p><strong>先满减后用券</strong>：300 - 30 = 270，270 - 50 = 220 元
+<strong>先用券后满减</strong>：300 - 50 = 250，250 - 30 = 220 元（结果相同，因为满减门槛用优惠后金额判断）</p>
+<p>但如果满减门槛用<strong>原始金额</strong>判断：</p>
+<p><strong>先满减后用券</strong>：原价 300 &gt;= 200，满减 -30，再用券 -50，最终 220 元
+<strong>先用券后满减</strong>：用券后 250，250</p>
+<p>结论：<strong>优惠计算顺序有业务意义</strong>，需要明确规则并写入文档。业界通用顺序：</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">7
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>原始金额
+</span></span><span style="display:flex;"><span>  → 商品折扣（直接降价）
+</span></span><span style="display:flex;"><span>  → 平台补贴
+</span></span><span style="display:flex;"><span>  → 满减/满折
+</span></span><span style="display:flex;"><span>  → 优惠券（最后使用，金额门槛用前面计算后的金额判断）
+</span></span><span style="display:flex;"><span>  → 积分抵扣
+</span></span><span style="display:flex;"><span>  = 最终实付金额
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h4 id="374-优惠分摊到子单">3.7.4 优惠分摊到子单</h4>
+<p>下单时需要将主单层面的优惠（满减、优惠券）按比例分摊到各子单，用于：</p>
+<ol>
+<li>
+<p>售后退款时计算退款金额（退一件商品，要退多少优惠？）</p>
+</li>
+<li>
+<p>商家结算时计算实际收款（平台承担的补贴不计入商家收入）</p>
+</li>
+</ol>
+<p>分摊方法：按各子单原价占总原价的比例分摊：</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>public Map&lt;Long, Long&gt; allocateDiscount(List&lt;SubOrder&gt; subOrders, long totalDiscount) {
+</span></span><span style="display:flex;"><span>    long totalOriginal = subOrders.stream()
+</span></span><span style="display:flex;"><span>            .mapToLong(sub -&gt; sub.getOriginalAmount())
+</span></span><span style="display:flex;"><span>            .sum();
+</span></span><span style="display:flex;"><span>    Map&lt;Long, Long&gt; result = new HashMap&lt;&gt;();
+</span></span><span style="display:flex;"><span>    long allocated = 0;
+</span></span><span style="display:flex;"><span>    for (int i = 0; i &lt; subOrders.size() - 1; i++) {
+</span></span><span style="display:flex;"><span>        SubOrder sub = subOrders.get(i);
+</span></span><span style="display:flex;"><span>        long subDiscount = totalDiscount * sub.getOriginalAmount() / totalOriginal;
+</span></span><span style="display:flex;"><span>        result.put(sub.getSubOrderId(), subDiscount);
+</span></span><span style="display:flex;"><span>        allocated += subDiscount;
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    // 最后一个子单兜底，避免精度损失
+</span></span><span style="display:flex;"><span>    SubOrder last = subOrders.get(subOrders.size() - 1);
+</span></span><span style="display:flex;"><span>    result.put(last.getSubOrderId(), totalDiscount - allocated);
+</span></span><span style="display:flex;"><span>    return result;
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></td></tr></table>
+</div>
+</div><hr>
+<h3 id="38-预下单模式pre-order">3.8 预下单模式（Pre-Order）</h3>
+<h4 id="381-什么是预下单">3.8.1 什么是预下单</h4>
+<p>传统下单流程是&quot;用户提交订单 → 服务器创建订单&quot;，用户需要等待服务器响应才知道是否成功。</p>
+<p><strong>预下单</strong>模式在用户<strong>点击结算时</strong>就提前创建一个&quot;待确认订单&quot;，完成所有校验（库存、优惠、地址），用户在结算页看到的价格就是最终价格，点击&quot;提交&quot;后直接进入支付。</p>
+<p>优点：</p>
+<p>结算页加载速度更快（已预先完成计算）
+提交订单后立即进入支付，减少用户等待
+在用户结算页展示时就完成了库存预占，减少&quot;提交后发现没货&quot;的尴尬</p>
+<p>缺点：</p>
+<p>用户在结算页放弃时，需要释放预占的库存（需要超时机制）
+增加服务器压力（用户结算 ≠ 真实下单，大量预下单可能占用大量资源）</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>用户点击&#34;去结算&#34;
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>服务器：
+</span></span><span style="display:flex;"><span>  1. 校验库存
+</span></span><span style="display:flex;"><span>  2. 计算优惠
+</span></span><span style="display:flex;"><span>  3. 计算运费
+</span></span><span style="display:flex;"><span>  4. 锁定库存（预占）
+</span></span><span style="display:flex;"><span>  5. 生成预下单 token
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>返回结算页（展示最终价格）
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>用户点击&#34;提交订单&#34;
+</span></span><span style="display:flex;"><span>    ↓
+</span></span><span style="display:flex;"><span>服务器：验证 token，正式创建订单，进入支付流程
+</span></span></code></pre></td></tr></table>
+</div>
+</div><hr>
+<h3 id="39-大厂方案对比">3.9 大厂方案对比</h3>
+<h4 id="391-淘宝天猫购物车的流量入口化">3.9.1 淘宝/天猫：购物车的流量入口化</h4>
+<p>淘宝的购物车已经不只是&quot;等待结算的商品列表&quot;，而是一个<strong>内容流量入口</strong>：</p>
+<p>购物车中的商品会展示价格变动提醒（&ldquo;该商品降价了！&quot;）
+购物车底部会推荐相似商品（&ldquo;猜你喜欢&rdquo;）
+平台会在购物车中插入优惠活动信息</p>
+<p>这意味着淘宝的购物车接口承担了远超&quot;增删查改&quot;的功能，每次打开购物车都会触发推荐引擎和价格监控系统。</p>
+<h4 id="392-京东购物车与凑单联动">3.9.2 京东：购物车与&quot;凑单&quot;联动</h4>
+<p>京东的&quot;满减&quot;活动（如满 299 减 50）与购物车深度联动：</p>
+<p>购物车实时显示&quot;再买 X 元即可享受满减&rdquo;
+点击&quot;凑单&quot;后，系统推荐与购物车商品互补、且来自同一商家的商品
+凑单推荐需要考虑：同商家（运费合并）、能凑够满减门槛、用户历史偏好</p>
+<p>这个功能看似简单，实际上涉及实时的商品推荐 + 满减计算 + 运费合并计算，技术复杂度较高。</p>
+<h4 id="393-拼多多无购物车的极简模式">3.9.3 拼多多：无购物车的极简模式</h4>
+<p>早期的拼多多<strong>没有购物车</strong>，只有&quot;立即购买&quot;——这是刻意的设计决策：</p>
+<p>减少用户决策路径，促使冲动购买
+拼多多的主要用户群体（下沉市场）购物习惯倾向于直接购买
+简化技术架构，加快迭代速度</p>
+<p>后来拼多多逐渐引入了购物车，但仍然保持极简风格，不做太多复杂功能。</p>
+<h4 id="394-抖音边看边买购物车即时性">3.9.4 抖音：边看边买，购物车即时性</h4>
+<p>抖音的购物车有其特殊性：用户在<strong>直播中</strong>看到商品，可以点击加入购物车，直播结束后再结算。</p>
+<p>挑战：</p>
+<p>直播间商品库存实时变化（主播口播&quot;最后 100 件&quot;）
+加购→结算可能间隔较长（先看完直播再买）
+购物车中的商品价格可能是直播专属价，直播结束后价格恢复</p>
+<p>解决方案：</p>
+<p>购物车中的直播专属价格有时效性标记，过期后提醒用户
+购物车展示时重新拉取库存，直播结束后实时更新商品状态</p>
+<hr>
+<h3 id="310-踩坑经验">3.10 踩坑经验</h3>
+<h4 id="3101-购物车商品数量超限">3.10.1 购物车商品数量超限</h4>
+<p><strong>问题</strong>：用户将同一商品加购 9999 件，超出商家库存上限，导致结算页计算异常。</p>
+<p><strong>解决方案</strong>：</p>
+<ol>
+<li>
+<p>前端限制数量输入范围（1-99）</p>
+</li>
+<li>
+<p>后端双重校验：加购时校验，结算时再次校验</p>
+</li>
+<li>
+<p>单次购买上限以 SKU 为单位设置（通常每次最多购买 X 件）</p>
+</li>
+</ol>
+<h4 id="3102-结算页价格与订单价格不一致">3.10.2 结算页价格与订单价格不一致</h4>
+<p><strong>问题</strong>：用户结算页显示总价 199 元，点击提交后订单金额变成了 209 元。</p>
+<p><strong>原因</strong>：</p>
+<p>结算页未做价格保护，用户在结算页停留期间商家提价
+结算页计算的运费与下单时重新计算的运费不一致（收货地址变更）</p>
+<p><strong>解决方案</strong>：</p>
+<p>结算页生成时创建带时间戳的&quot;结算快照&quot;
+提交订单时验证快照中的价格与当前价格差异，差异超过阈值则提示用户重新确认
+运费以提交时实际选择的地址重新计算，避免缓存</p>
+<h4 id="3103-优惠券被重复使用">3.10.3 优惠券被重复使用</h4>
+<p><strong>问题</strong>：并发场景下，同一张优惠券被两笔订单同时使用。</p>
+<p><strong>根本原因</strong>：使用优惠券时没有做原子性操作，先查后改有并发窗口。</p>
+<p><strong>解决方案</strong>：</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">7
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>// 使用数据库乐观锁
+</span></span><span style="display:flex;"><span>int updated = couponMapper.updateStatus(
+</span></span><span style="display:flex;"><span>    couponId, userId, CouponStatus.UNUSED, CouponStatus.USED
+</span></span><span style="display:flex;"><span>);
+</span></span><span style="display:flex;"><span>if (updated == 0) {
+</span></span><span style="display:flex;"><span>    throw new BusinessException(&#34;优惠券已被使用&#34;);
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>或使用 Redis SETNX 做分布式锁：</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span><span style="color:#f6f8fa;background-color:#82071e">String</span> <span style="color:#f6f8fa;background-color:#82071e">lockKey</span> <span style="color:#f6f8fa;background-color:#82071e">=</span> <span style="color:#0a3069">&#34;coupon:use:&#34;</span> <span style="color:#f6f8fa;background-color:#82071e">+</span> <span style="color:#f6f8fa;background-color:#82071e">couponId;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f6f8fa;background-color:#82071e">boolean</span> <span style="color:#f6f8fa;background-color:#82071e">locked</span> <span style="color:#f6f8fa;background-color:#82071e">=</span> <span style="color:#f6f8fa;background-color:#82071e">redis.setIfAbsent(lockKey,</span> <span style="color:#0a3069">&#34;1&#34;</span><span style="color:#f6f8fa;background-color:#82071e">,</span> <span style="color:#0550ae">30</span><span style="color:#f6f8fa;background-color:#82071e">,</span> <span style="color:#f6f8fa;background-color:#82071e">TimeUnit.SECONDS);</span>
+</span></span><span style="display:flex;"><span><span style="color:#f6f8fa;background-color:#82071e">if</span> <span style="color:#f6f8fa;background-color:#82071e">(!locked)</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f6f8fa;background-color:#82071e">throw</span> <span style="color:#f6f8fa;background-color:#82071e">new</span> <span style="color:#f6f8fa;background-color:#82071e">BusinessException(</span><span style="color:#0550ae">&#34;优惠券处理中，请稍后重试&#34;</span><span style="color:#f6f8fa;background-color:#82071e">);</span>
+</span></span><span style="display:flex;"><span><span style="color:#1f2328">}</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h4 id="3104-满减计算时机问题">3.10.4 满减计算时机问题</h4>
+<p><strong>问题</strong>：用户购物车有 A 商品（200 元）和 B 商品（100 元），满 200 减 30。用户只勾选 A 商品结算，满减应该生效。但用户取消勾选 A，只勾选 B，满减不生效。</p>
+<p><strong>问题出现在</strong>：用户在结算页快速切换勾选状态，前端计算与后端计算不同步，导致展示的满减金额与实际下单金额不一致。</p>
+<p><strong>解决方案</strong>：</p>
+<p>结算页的满减计算全部由后端完成，前端每次勾选变更都触发后端重新计算
+提交订单时再次验算，与结算时的结果对比，不一致则拒绝下单并提示用户</p>
+<hr>
+<h3 id="章节小结">章节小结</h3>
+<p>本章覆盖了购物车与结算的核心技术：</p>
+<p><strong>购物车存储</strong>：推荐 Redis + MySQL 双层，Redis 存结构化数据，MySQL 做持久化兜底
+<strong>未登录合并</strong>：登录时以账号购物车为主，取两端相同 SKU 的较大数量
+<strong>结算页</strong>：并行查询多个服务，实时检查库存和价格，做好价格保护
+<strong>运费计算</strong>：运费模板支持多种计费方式，多商家独立计算
+<strong>优惠计算</strong>：明确互斥规则和计算顺序，优惠需要分摊到子单
+<strong>预下单</strong>：在结算页时预占库存，提升提交速度，但需要超时释放机制</p>
+<p>大厂差异：淘宝将购物车流量入口化；京东与凑单深度联动；拼多多早期无购物车极简设计；抖音购物车有直播时效性问题。</p>
+<p><strong>下一章</strong>：订单创建与幂等——用户点击&quot;提交订单&quot;后，服务器那 0.5 秒内究竟发生了什么？</p>
+<hr>
+<p><em>第三章完</em></p>
+<hr>
+<ul class="pa0">
+  
+   <li class="list di">
+     <a href="/tags/%E7%94%B5%E5%95%86/" class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">电商</a>
+   </li>
+  
+   <li class="list di">
+     <a href="/tags/%E8%B4%AD%E7%89%A9%E8%BD%A6/" class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">购物车</a>
+   </li>
+  
+   <li class="list di">
+     <a href="/tags/%E7%BB%93%E7%AE%97%E7%B3%BB%E7%BB%9F/" class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">结算系统</a>
+   </li>
+  
+</ul>
+
+      
+    </div><aside class="w-30-l mt6-l"><div class="bg-light-gray pa3 nested-list-reset nested-copy-line-height nested-links">
+    <p class="f5 b mb3">这个posts中有</p>
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#第三章购物车与结算">第三章：购物车与结算</a>
+      <ul>
+        <li><a href="#31-购物车的业务价值">3.1 购物车的业务价值</a></li>
+        <li><a href="#32-购物车的数据模型">3.2 购物车的数据模型</a></li>
+        <li><a href="#33-购物车的存储方案">3.3 购物车的存储方案</a></li>
+        <li><a href="#34-未登录购物车与登录合并">3.4 未登录购物车与登录合并</a></li>
+        <li><a href="#35-结算页设计">3.5 结算页设计</a></li>
+        <li><a href="#36-运费计算">3.6 运费计算</a></li>
+        <li><a href="#37-优惠计算引擎">3.7 优惠计算引擎</a></li>
+        <li><a href="#38-预下单模式pre-order">3.8 预下单模式（Pre-Order）</a></li>
+        <li><a href="#39-大厂方案对比">3.9 大厂方案对比</a></li>
+        <li><a href="#310-踩坑经验">3.10 踩坑经验</a></li>
+        <li><a href="#章节小结">章节小结</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+
+
+
+
+  <div class="bg-light-gray pa3 nested-list-reset nested-copy-line-height nested-links">
+    <p class="f5 b mb3">相关內容</p>
+    <ul class="pa0 list">
+	   
+	     <li  class="mb2">
+          <a href="/posts/%E7%94%B5%E5%95%86/%E7%AC%AC12%E7%AB%A0-%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%E5%AF%B9%E8%B4%A6%E4%B8%8E%E8%B5%84%E9%87%91%E6%B8%85%E7%BB%93%E7%AE%97/">第十二章：对账与资金清结算</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/%E7%94%B5%E5%95%86/%E7%AC%AC1%E7%AB%A0-%E7%AC%AC%E4%B8%80%E7%AB%A0%E7%94%B5%E5%95%86%E8%AE%A2%E5%8D%95%E7%B3%BB%E7%BB%9F%E6%A6%82%E8%AE%BA/">第一章：电商订单系统概论</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/%E7%94%B5%E5%95%86/%E7%AC%AC7%E7%AB%A0-%E7%AC%AC%E4%B8%83%E7%AB%A0%E7%89%A9%E6%B5%81%E4%B8%8E%E5%B1%A5%E7%BA%A6/">第七章：物流与履约</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/%E7%94%B5%E5%95%86/%E7%AC%AC9%E7%AB%A0-%E7%AC%AC%E4%B9%9D%E7%AB%A0%E4%BF%83%E9%94%80%E4%B8%8E%E8%90%A5%E9%94%80%E7%B3%BB%E7%BB%9F/">第九章：促销与营销系统</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/%E7%94%B5%E5%95%86/%E7%AC%AC2%E7%AB%A0-%E7%AC%AC%E4%BA%8C%E7%AB%A0%E5%95%86%E5%93%81%E4%B8%8E-sku-%E4%BD%93%E7%B3%BB/">第二章：商品与 SKU 体系</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/%E7%94%B5%E5%95%86/%E7%AC%AC5%E7%AB%A0-%E7%AC%AC%E4%BA%94%E7%AB%A0%E6%94%AF%E4%BB%98%E7%B3%BB%E7%BB%9F%E4%B8%8E%E5%AF%B9%E8%B4%A6/">第五章：支付系统与对账</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/%E7%94%B5%E5%95%86/%E7%AC%AC8%E7%AB%A0-%E7%AC%AC%E5%85%AB%E7%AB%A0%E5%94%AE%E5%90%8E%E4%B8%8E%E9%80%86%E5%90%91%E6%B5%81%E7%A8%8B/">第八章：售后与逆向流程</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/%E7%94%B5%E5%95%86/%E7%AC%AC6%E7%AB%A0-%E7%AC%AC%E5%85%AD%E7%AB%A0%E5%BA%93%E5%AD%98%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1/">第六章：库存系统设计</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/%E7%94%B5%E5%95%86/%E7%AC%AC11%E7%AB%A0-%E7%AC%AC%E5%8D%81%E4%B8%80%E7%AB%A0%E5%88%86%E5%BA%93%E5%88%86%E8%A1%A8%E4%B8%8E%E9%AB%98%E5%B9%B6%E5%8F%91/">第十一章：分库分表与高并发</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/%E7%94%B5%E5%95%86/%E7%AC%AC10%E7%AB%A0-%E7%AC%AC%E5%8D%81%E7%AB%A0%E8%AE%A2%E5%8D%95%E7%8A%B6%E6%80%81%E6%9C%BA%E8%AE%BE%E8%AE%A1/">第十章：订单状态机设计</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/%E7%94%B5%E5%95%86/%E7%AC%AC4%E7%AB%A0-%E7%AC%AC%E5%9B%9B%E7%AB%A0%E8%AE%A2%E5%8D%95%E5%88%9B%E5%BB%BA%E4%B8%8E%E5%B9%82%E7%AD%89/">第四章：订单创建与幂等</a>
+        </li>
+	    
+    </ul>
+</div>
+
+</aside></article>
+
+    </main>
+    <footer class="bg-white bottom-0 w-100 pa3" role="contentinfo">
+  <div class="flex justify-between">
+  <a class="f4 fw4 hover-white white-70 dn dib-ns pv2 ph3 no-underline" href="http://localhost:1313/" >
+    &copy;  程序员技术博客 2026 
+  </a>
+    <div><div class="ananke-socials"></div>
+</div>
+  </div>
+</footer>
+
+  </body>
+</html>

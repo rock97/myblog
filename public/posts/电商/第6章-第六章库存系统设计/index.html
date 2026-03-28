@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    
+    <title>第六章：库存系统设计 | 程序员技术博客</title>
+    <meta name="viewport" content="width=device-width,minimum-scale=1">
+    <meta name="description" content="第六章：库存系统设计 - 电商订单系统核心技术详解">
+    <meta name="generator" content="Hugo 0.159.1">
+    
+    
+    
+      <meta name="robots" content="noindex, nofollow">
+    
+    <meta name="author" content="zhihuali">
+    
+
+    
+<link rel="stylesheet" href="/ananke/css/main.min.css" >
+
+
+
+
+    
+
+
+    
+      
+
+    
+
+    
+
+    
+      <link rel="canonical" href="http://localhost:1313/posts/%E7%94%B5%E5%95%86/%E7%AC%AC6%E7%AB%A0-%E7%AC%AC%E5%85%AD%E7%AB%A0%E5%BA%93%E5%AD%98%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1/">
+    
+
+    
+    
+    <meta property="og:url" content="http://localhost:1313/posts/%E7%94%B5%E5%95%86/%E7%AC%AC6%E7%AB%A0-%E7%AC%AC%E5%85%AD%E7%AB%A0%E5%BA%93%E5%AD%98%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1/">
+  <meta property="og:site_name" content="程序员技术博客">
+  <meta property="og:title" content="第六章：库存系统设计">
+  <meta property="og:description" content="第六章：库存系统设计 - 电商订单系统核心技术详解">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-03-28T08:17:00+08:00">
+    <meta property="article:modified_time" content="2026-03-28T08:17:00+08:00">
+    <meta property="article:tag" content="电商">
+    <meta property="article:tag" content="库存系统">
+
+  <meta itemprop="name" content="第六章：库存系统设计">
+  <meta itemprop="description" content="第六章：库存系统设计 - 电商订单系统核心技术详解">
+  <meta itemprop="datePublished" content="2026-03-28T08:17:00+08:00">
+  <meta itemprop="dateModified" content="2026-03-28T08:17:00+08:00">
+  <meta itemprop="wordCount" content="1475">
+  <meta itemprop="keywords" content="电商,库存系统">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="第六章：库存系统设计">
+  <meta name="twitter:description" content="第六章：库存系统设计 - 电商订单系统核心技术详解">
+
+	
+<link rel="stylesheet" href="/css/custom-dark.css">
+
+  </head><body class="ma0 avenir bg-white development is-page is-page page-第6章-第六章库存系统设计">
+    
+   
+  
+
+  <header>
+    <div class="bg-white">
+      <nav class="pv3 ph3 ph4-ns" role="navigation">
+  <div class="flex-l center items-center justify-between">
+    <a href="/" class="f3 fw2 hover-white white-90 dib no-underline">
+      
+        程序员技术博客
+      
+    </a>
+    <div class="flex-l items-center">
+      
+
+      
+        <ul class="pl0 mr3">
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/" title="首页 页">
+              首页
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/categories/%E7%94%B5%E5%95%86/" title="电商技术 页">
+              电商技术
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/categories/%E4%BE%9B%E5%BA%94%E9%93%BE/" title="供应链 页">
+              供应链
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/categories/%E6%9E%B6%E6%9E%84/" title="架构设计 页">
+              架构设计
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/posts/" title="技术文章 页">
+              技术文章
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/about/" title="关于 页">
+              关于
+            </a>
+          </li>
+          
+        </ul>
+      
+      <div class="ananke-socials"></div>
+
+    </div>
+  </div>
+</nav>
+
+    </div>
+  </header>
+
+
+
+    <main class="pb7" role="main">
+      
+  
+
+  <article class="page-第6章-第六章库存系统设计 flex-l mw8 center ph3 flex-wrap justify-between">
+    <header class="mt4 w-100">
+      <aside class="instapaper_ignoref b helvetica tracked ttu">
+          
+        Posts
+      </aside><div id="sharing" class="mt3 ananke-socials"></div>
+<h1 class="f1 athelas mt3 mb1">第六章：库存系统设计</h1>
+      
+      <p class="tracked"><strong>zhihuali</strong>
+      </p>
+      
+      
+      
+      <time class="f6 mv4 dib tracked" datetime="2026-03-28T08:17:00+08:00">三月 28, 2026</time>
+      
+
+      
+      
+    </header>
+    <div class="nested-copy-line-height lh-copy serif f4 nested-links dark-gray pr4-l w-two-thirds-l"><h2 id="第六章库存系统设计">第六章：库存系统设计</h2>
+<hr>
+<h3 id="61-库存系统的核心矛盾">6.1 库存系统的核心矛盾</h3>
+<p>库存系统面临一个根本矛盾：<strong>准确性 vs 性能</strong>。</p>
+<p><strong>准确性</strong>要求：库存数字必须精确，不能超卖（卖出去的商品实际没货），不能少卖（有货却显示无货）
+<strong>性能要求</strong>：库存查询是电商最高频的操作之一（每次商品详情页加载都要查库存），大促期间每秒数十万次读取，数千次扣减</p>
+<p>这两个目标天然冲突：越精确的库存，并发控制的开销越大，性能越差。</p>
+<p>业界的解法不是找到两者的完美平衡点，而是<strong>分层设计</strong>：用不同精度的库存数据应对不同场景的需求。</p>
+<hr>
+<h3 id="62-库存的分层模型">6.2 库存的分层模型</h3>
+<h4 id="621-三层库存">6.2.1 三层库存</h4>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>┌──────────────────────────────────────────────────┐
+</span></span><span style="display:flex;"><span>│             展示库存（Display Stock）              │
+</span></span><span style="display:flex;"><span>│  来源：缓存，5-30秒延迟，用于商品列表/详情页展示     │
+</span></span><span style="display:flex;"><span>│  特点：高性能，允许轻微不准确（&#34;仅剩XX件&#34;）          │
+</span></span><span style="display:flex;"><span>└──────────────────────────────────────────────────┘
+</span></span><span style="display:flex;"><span>                        ↑ 定期同步
+</span></span><span style="display:flex;"><span>┌──────────────────────────────────────────────────┐
+</span></span><span style="display:flex;"><span>│            可售库存（Available Stock）             │
+</span></span><span style="display:flex;"><span>│  来源：Redis，实时，用于下单时扣减                   │
+</span></span><span style="display:flex;"><span>│  特点：原子操作，高并发，是下单的第一道防线           │
+</span></span><span style="display:flex;"><span>└──────────────────────────────────────────────────┘
+</span></span><span style="display:flex;"><span>                        ↑ 异步同步
+</span></span><span style="display:flex;"><span>┌──────────────────────────────────────────────────┐
+</span></span><span style="display:flex;"><span>│             实物库存（Physical Stock）             │
+</span></span><span style="display:flex;"><span>│  来源：MySQL，最终权威，用于对账和补货决策            │
+</span></span><span style="display:flex;"><span>│  特点：强一致，与仓储系统对齐                        │
+</span></span><span style="display:flex;"><span>└──────────────────────────────────────────────────┘
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h4 id="622-库存的细分状态">6.2.2 库存的细分状态</h4>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">8
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>总库存 = 在途库存 + 仓库库存
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>仓库库存 = 可售库存 + 锁定库存 + 损耗库存
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>可售库存：用户可以下单购买的数量
+</span></span><span style="display:flex;"><span>锁定库存：用户已下单但未支付，被预占的数量
+</span></span><span style="display:flex;"><span>损耗库存：破损、质检不通过等无法销售的数量
+</span></span><span style="display:flex;"><span>在途库存：已从供应商发货、尚未入库的数量
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>状态流转：</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">8
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>商家备货（入库） → 可售库存 +N
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>用户下单 → 可售库存 -1，锁定库存 +1
+</span></span><span style="display:flex;"><span>用户支付成功 → 锁定库存 -1（已售出，不再计入仓库库存）
+</span></span><span style="display:flex;"><span>用户超时取消 → 锁定库存 -1，可售库存 +1
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>退货完成（商品质检通过） → 可售库存 +1
+</span></span><span style="display:flex;"><span>退货完成（商品损坏） → 损耗库存 +1
+</span></span></code></pre></td></tr></table>
+</div>
+</div><hr>
+<h3 id="63-库存数据模型">6.3 库存数据模型</h3>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#cf222e">CREATE</span><span style="color:#fff"> </span><span style="color:#cf222e">TABLE</span><span style="color:#fff"> </span>inventory<span style="color:#fff"> </span><span style="color:#1f2328">(</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>id<span style="color:#fff">              </span><span style="color:#6639ba">BIGINT</span><span style="color:#fff">  </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span>AUTO_INCREMENT<span style="color:#fff"> </span><span style="color:#cf222e">PRIMARY</span><span style="color:#fff"> </span><span style="color:#cf222e">KEY</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>sku_id<span style="color:#fff">          </span><span style="color:#6639ba">BIGINT</span><span style="color:#fff">  </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">UNIQUE</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;SKU ID&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>warehouse_id<span style="color:#fff">    </span><span style="color:#6639ba">BIGINT</span><span style="color:#fff">  </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;仓库ID&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>total_stock<span style="color:#fff">     </span><span style="color:#6639ba">INT</span><span style="color:#fff">     </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">DEFAULT</span><span style="color:#fff"> </span><span style="color:#0550ae">0</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;总库存&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>available_stock<span style="color:#fff"> </span><span style="color:#6639ba">INT</span><span style="color:#fff">     </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">DEFAULT</span><span style="color:#fff"> </span><span style="color:#0550ae">0</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;可售库存&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>locked_stock<span style="color:#fff">    </span><span style="color:#6639ba">INT</span><span style="color:#fff">     </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">DEFAULT</span><span style="color:#fff"> </span><span style="color:#0550ae">0</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;锁定库存（已下单未支付）&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>sold_stock<span style="color:#fff">      </span><span style="color:#6639ba">INT</span><span style="color:#fff">     </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">DEFAULT</span><span style="color:#fff"> </span><span style="color:#0550ae">0</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;已售库存&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>damaged_stock<span style="color:#fff">   </span><span style="color:#6639ba">INT</span><span style="color:#fff">     </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">DEFAULT</span><span style="color:#fff"> </span><span style="color:#0550ae">0</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;损耗库存&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>safety_stock<span style="color:#fff">    </span><span style="color:#6639ba">INT</span><span style="color:#fff">     </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">DEFAULT</span><span style="color:#fff"> </span><span style="color:#0550ae">0</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;安全库存预警线&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#cf222e">version</span><span style="color:#fff">         </span><span style="color:#6639ba">INT</span><span style="color:#fff">     </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">DEFAULT</span><span style="color:#fff"> </span><span style="color:#0550ae">0</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;乐观锁版本号&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>updated_at<span style="color:#fff">      </span>DATETIME<span style="color:#fff"> </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">DEFAULT</span><span style="color:#fff"> </span><span style="color:#cf222e">CURRENT_TIMESTAMP</span><span style="color:#fff"> </span><span style="color:#cf222e">ON</span><span style="color:#fff"> </span><span style="color:#cf222e">UPDATE</span><span style="color:#fff"> </span><span style="color:#cf222e">CURRENT_TIMESTAMP</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#cf222e">INDEX</span><span style="color:#fff"> </span>idx_sku_id<span style="color:#fff"> </span><span style="color:#1f2328">(</span>sku_id<span style="color:#1f2328">),</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#cf222e">INDEX</span><span style="color:#fff"> </span>idx_warehouse_id<span style="color:#fff"> </span><span style="color:#1f2328">(</span>warehouse_id<span style="color:#1f2328">),</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#57606a">-- 约束：各状态库存之和不超过总库存
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#cf222e">CHECK</span><span style="color:#fff"> </span><span style="color:#1f2328">(</span>available_stock<span style="color:#fff"> </span><span style="color:#0550ae">+</span><span style="color:#fff"> </span>locked_stock<span style="color:#fff"> </span><span style="color:#0550ae">+</span><span style="color:#fff"> </span>damaged_stock<span style="color:#fff"> </span><span style="color:#0550ae">&lt;=</span><span style="color:#fff"> </span>total_stock<span style="color:#1f2328">)</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#1f2328">)</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#0550ae">=</span><span style="color:#0a3069">&#39;库存表&#39;</span><span style="color:#1f2328">;</span><span style="color:#fff">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><p>库存流水（用于追溯）：</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#cf222e">CREATE</span><span style="color:#fff"> </span><span style="color:#cf222e">TABLE</span><span style="color:#fff"> </span>inventory_log<span style="color:#fff"> </span><span style="color:#1f2328">(</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>id<span style="color:#fff">              </span><span style="color:#6639ba">BIGINT</span><span style="color:#fff">      </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span>AUTO_INCREMENT<span style="color:#fff"> </span><span style="color:#cf222e">PRIMARY</span><span style="color:#fff"> </span><span style="color:#cf222e">KEY</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>sku_id<span style="color:#fff">          </span><span style="color:#6639ba">BIGINT</span><span style="color:#fff">      </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>change_type<span style="color:#fff">     </span><span style="color:#6639ba">VARCHAR</span><span style="color:#1f2328">(</span><span style="color:#0550ae">32</span><span style="color:#1f2328">)</span><span style="color:#fff"> </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;变更类型：ORDER/CANCEL/REFUND/RESTOCK&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>quantity_delta<span style="color:#fff">  </span><span style="color:#6639ba">INT</span><span style="color:#fff">         </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;变更数量，负数为减少&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>before_stock<span style="color:#fff">    </span><span style="color:#6639ba">INT</span><span style="color:#fff">         </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;变更前可售库存&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>after_stock<span style="color:#fff">     </span><span style="color:#6639ba">INT</span><span style="color:#fff">         </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;变更后可售库存&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>order_id<span style="color:#fff">        </span><span style="color:#6639ba">VARCHAR</span><span style="color:#1f2328">(</span><span style="color:#0550ae">32</span><span style="color:#1f2328">)</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;关联订单号&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#cf222e">operator</span><span style="color:#fff">        </span><span style="color:#6639ba">VARCHAR</span><span style="color:#1f2328">(</span><span style="color:#0550ae">64</span><span style="color:#1f2328">)</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;操作人/系统&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>created_at<span style="color:#fff">      </span>DATETIME<span style="color:#fff">    </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">DEFAULT</span><span style="color:#fff"> </span><span style="color:#cf222e">CURRENT_TIMESTAMP</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#cf222e">INDEX</span><span style="color:#fff"> </span>idx_sku_id_created<span style="color:#fff"> </span><span style="color:#1f2328">(</span>sku_id<span style="color:#1f2328">,</span><span style="color:#fff"> </span>created_at<span style="color:#1f2328">)</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#1f2328">)</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#0550ae">=</span><span style="color:#0a3069">&#39;库存流水表&#39;</span><span style="color:#1f2328">;</span><span style="color:#fff">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><hr>
+<h3 id="64-库存扣减方案">6.4 库存扣减方案</h3>
+<h4 id="641-方案对比">6.4.1 方案对比</h4>
+<h5 id="方案a数据库悲观锁">方案A：数据库悲观锁</h5>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">7
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#cf222e">BEGIN</span><span style="color:#1f2328">;</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#cf222e">SELECT</span><span style="color:#fff"> </span>available_stock<span style="color:#fff"> </span><span style="color:#cf222e">FROM</span><span style="color:#fff"> </span>inventory<span style="color:#fff"> </span><span style="color:#cf222e">WHERE</span><span style="color:#fff"> </span>sku_id<span style="color:#fff"> </span><span style="color:#0550ae">=</span><span style="color:#fff"> </span><span style="color:#0550ae">?</span><span style="color:#fff"> </span><span style="color:#cf222e">FOR</span><span style="color:#fff"> </span><span style="color:#cf222e">UPDATE</span><span style="color:#1f2328">;</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#57606a">-- 判断库存是否充足
+</span></span></span><span style="display:flex;"><span><span style="color:#cf222e">UPDATE</span><span style="color:#fff"> </span>inventory<span style="color:#fff"> </span><span style="color:#cf222e">SET</span><span style="color:#fff"> </span>available_stock<span style="color:#fff"> </span><span style="color:#0550ae">=</span><span style="color:#fff"> </span>available_stock<span style="color:#fff"> </span><span style="color:#0550ae">-</span><span style="color:#fff"> </span><span style="color:#0550ae">1</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">                     </span>locked_stock<span style="color:#fff"> </span><span style="color:#0550ae">=</span><span style="color:#fff"> </span>locked_stock<span style="color:#fff"> </span><span style="color:#0550ae">+</span><span style="color:#fff"> </span><span style="color:#0550ae">1</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#cf222e">WHERE</span><span style="color:#fff"> </span>sku_id<span style="color:#fff"> </span><span style="color:#0550ae">=</span><span style="color:#fff"> </span><span style="color:#0550ae">?</span><span style="color:#1f2328">;</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#cf222e">COMMIT</span><span style="color:#1f2328">;</span><span style="color:#fff">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><p><strong>优点</strong>：强一致，实现简单
+<strong>缺点</strong>：<code>FOR UPDATE</code> 加行锁，高并发下锁等待严重，QPS 上限约 1000
+<strong>适用</strong>：低并发场景，或对一致性要求极高的金融场景</p>
+<h5 id="方案b数据库乐观锁">方案B：数据库乐观锁</h5>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#57606a">-- 不加锁，读取版本号
+</span></span></span><span style="display:flex;"><span><span style="color:#cf222e">SELECT</span><span style="color:#fff"> </span>available_stock<span style="color:#1f2328">,</span><span style="color:#fff"> </span><span style="color:#cf222e">version</span><span style="color:#fff"> </span><span style="color:#cf222e">FROM</span><span style="color:#fff"> </span>inventory<span style="color:#fff"> </span><span style="color:#cf222e">WHERE</span><span style="color:#fff"> </span>sku_id<span style="color:#fff"> </span><span style="color:#0550ae">=</span><span style="color:#fff"> </span><span style="color:#0550ae">?</span><span style="color:#1f2328">;</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#57606a">-- 更新时校验版本号，失败则重试
+</span></span></span><span style="display:flex;"><span><span style="color:#cf222e">UPDATE</span><span style="color:#fff"> </span>inventory<span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#cf222e">SET</span><span style="color:#fff"> </span>available_stock<span style="color:#fff"> </span><span style="color:#0550ae">=</span><span style="color:#fff"> </span>available_stock<span style="color:#fff"> </span><span style="color:#0550ae">-</span><span style="color:#fff"> </span><span style="color:#0550ae">1</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>locked_stock<span style="color:#fff"> </span><span style="color:#0550ae">=</span><span style="color:#fff"> </span>locked_stock<span style="color:#fff"> </span><span style="color:#0550ae">+</span><span style="color:#fff"> </span><span style="color:#0550ae">1</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#cf222e">version</span><span style="color:#fff"> </span><span style="color:#0550ae">=</span><span style="color:#fff"> </span><span style="color:#cf222e">version</span><span style="color:#fff"> </span><span style="color:#0550ae">+</span><span style="color:#fff"> </span><span style="color:#0550ae">1</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#cf222e">WHERE</span><span style="color:#fff"> </span>sku_id<span style="color:#fff"> </span><span style="color:#0550ae">=</span><span style="color:#fff"> </span><span style="color:#0550ae">?</span><span style="color:#fff"> </span><span style="color:#cf222e">AND</span><span style="color:#fff"> </span><span style="color:#cf222e">version</span><span style="color:#fff"> </span><span style="color:#0550ae">=</span><span style="color:#fff"> </span><span style="color:#0550ae">?</span><span style="color:#fff"> </span><span style="color:#cf222e">AND</span><span style="color:#fff"> </span>available_stock<span style="color:#fff"> </span><span style="color:#0550ae">&gt;=</span><span style="color:#fff"> </span><span style="color:#0550ae">1</span><span style="color:#1f2328">;</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#57606a">-- affected rows = 0 表示并发冲突，需要重试
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><p><strong>优点</strong>：无锁，并发性好于悲观锁
+<strong>缺点</strong>：高并发时重试次数多，&ldquo;羊群效应&rdquo;（大量请求同时重试）
+<strong>适用</strong>：并发中等，单 SKU 并发</p>
+<h5 id="方案credis-原子扣减推荐">方案C：Redis 原子扣减（推荐）</h5>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>-- Lua 脚本，在 Redis 中原子执行
+</span></span><span style="display:flex;"><span>local key = KEYS[1]
+</span></span><span style="display:flex;"><span>local decrBy = tonumber(ARGV[1])
+</span></span><span style="display:flex;"><span>local current = tonumber(redis.call(&#39;GET&#39;, key))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>if current == nil then
+</span></span><span style="display:flex;"><span>    return -2  -- key 不存在，库存未预热
+</span></span><span style="display:flex;"><span>end
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>if current &lt; decrBy then
+</span></span><span style="display:flex;"><span>    return -1  -- 库存不足
+</span></span><span style="display:flex;"><span>end
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>return redis.call(&#39;DECRBY&#39;, key, decrBy)
+</span></span></code></pre></td></tr></table>
+</div>
+</div><div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span><span style="color:#f6f8fa;background-color:#82071e">public</span> <span style="color:#f6f8fa;background-color:#82071e">boolean</span> <span style="color:#f6f8fa;background-color:#82071e">deductStock(long</span> <span style="color:#f6f8fa;background-color:#82071e">skuId,</span> <span style="color:#f6f8fa;background-color:#82071e">int</span> <span style="color:#f6f8fa;background-color:#82071e">quantity)</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f6f8fa;background-color:#82071e">String</span> <span style="color:#f6f8fa;background-color:#82071e">key</span> <span style="color:#f6f8fa;background-color:#82071e">=</span> <span style="color:#0550ae">&#34;inventory:available:&#34;</span> <span style="color:#f6f8fa;background-color:#82071e">+</span> <span style="color:#f6f8fa;background-color:#82071e">skuId;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f6f8fa;background-color:#82071e">Long</span> <span style="color:#f6f8fa;background-color:#82071e">result</span> <span style="color:#f6f8fa;background-color:#82071e">=</span> <span style="color:#f6f8fa;background-color:#82071e">redisScript.execute(</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f6f8fa;background-color:#82071e">DEDUCT_STOCK_SCRIPT</span><span style="color:#1f2328">,</span> <span style="color:#f6f8fa;background-color:#82071e">Collections.singletonList(key),</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f6f8fa;background-color:#82071e">String.valueOf(quantity)</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f6f8fa;background-color:#82071e">);</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f6f8fa;background-color:#82071e">if</span> <span style="color:#f6f8fa;background-color:#82071e">(result</span> <span style="color:#f6f8fa;background-color:#82071e">==</span> <span style="color:#f6f8fa;background-color:#82071e">null</span> <span style="color:#f6f8fa;background-color:#82071e">||</span> <span style="color:#f6f8fa;background-color:#82071e">result</span> <span style="color:#f6f8fa;background-color:#82071e">==</span> <span style="color:#f6f8fa;background-color:#82071e">-2)</span> <span style="color:#f6f8fa;background-color:#82071e">{</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#57606a">// Redis 中无数据，回落到数据库扣减
+</span></span></span><span style="display:flex;"><span>        <span style="color:#f6f8fa;background-color:#82071e">return</span> <span style="color:#f6f8fa;background-color:#82071e">deductFromDatabase(skuId,</span> <span style="color:#f6f8fa;background-color:#82071e">quantity);</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">}</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f6f8fa;background-color:#82071e">if</span> <span style="color:#f6f8fa;background-color:#82071e">(result</span> <span style="color:#f6f8fa;background-color:#82071e">==</span> <span style="color:#0550ae">-1</span><span style="color:#f6f8fa;background-color:#82071e">)</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f6f8fa;background-color:#82071e">return</span> <span style="color:#f6f8fa;background-color:#82071e">false;</span> <span style="color:#57606a">// 库存不足
+</span></span></span><span style="display:flex;"><span>    <span style="color:#1f2328">}</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#57606a">// Redis 扣减成功，异步同步到 MySQL
+</span></span></span><span style="display:flex;"><span>    <span style="color:#f6f8fa;background-color:#82071e">asyncSyncToDatabase(skuId,</span> <span style="color:#f6f8fa;background-color:#82071e">quantity);</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f6f8fa;background-color:#82071e">return</span> <span style="color:#cf222e">true</span><span style="color:#f6f8fa;background-color:#82071e">;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f6f8fa;background-color:#82071e">}</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><strong>优点</strong>：QPS 可达数万，延迟
+<strong>缺点</strong>：需要库存预热，Redis 故障时需回落
+<strong>适用</strong>：大促高并发场景，绝大多数电商平台的选择</p>
+<h5 id="方案d分段库存">方案D：分段库存</h5>
+<p>将一个 SKU 的库存拆分成多个段，每个请求随机选择一个段扣减，降低单个 key 的竞争：</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">7
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>SKU_001 库存 1000 件
+</span></span><span style="display:flex;"><span>  ├── 段1：250 件  (key: inventory:001:seg1)
+</span></span><span style="display:flex;"><span>  ├── 段2：250 件  (key: inventory:001:seg2)
+</span></span><span style="display:flex;"><span>  ├── 段3：250 件  (key: inventory:001:seg3)
+</span></span><span style="display:flex;"><span>  └── 段4：250 件  (key: inventory:001:seg4)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>下单时随机选择一个段扣减，若某段库存不足则换下一段
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><strong>优点</strong>：进一步降低热点 key 竞争，QPS 可提升 N 倍（N = 分段数）
+<strong>缺点</strong>：实现复杂，库存统计需要汇总各段
+<strong>适用</strong>：超热点商品（如顶流明星周边、限量款球鞋）</p>
+<hr>
+<h3 id="65-超卖防控体系">6.5 超卖防控体系</h3>
+<p>超卖（Oversell）是库存系统最严重的故障，会导致商家无法发货，需要人工处理赔偿，损害用户体验和平台信誉。</p>
+<h4 id="651-多层防线">6.5.1 多层防线</h4>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>第一道：前端展示层
+</span></span><span style="display:flex;"><span>  - 库存 &lt;= 0 时，&#34;立即购买&#34;按钮置灰
+</span></span><span style="display:flex;"><span>  - 库存紧张时显示&#34;仅剩X件&#34;，制造紧迫感
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>第二道：加购层
+</span></span><span style="display:flex;"><span>  - 加购时校验库存（允许轻微延迟，可以用缓存数据）
+</span></span><span style="display:flex;"><span>  - 购物车中的商品库存不足时，在结算页提示
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>第三道：结算层
+</span></span><span style="display:flex;"><span>  - 结算页实时查询库存状态
+</span></span><span style="display:flex;"><span>  - 库存不足时，自动调整数量或提示用户
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>第四道：下单层（核心防线）
+</span></span><span style="display:flex;"><span>  - Redis 原子扣减，扣减失败则拒绝下单
+</span></span><span style="display:flex;"><span>  - 数据库再次校验（防止 Redis 数据不准确）
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>第五道：对账层（兜底）
+</span></span><span style="display:flex;"><span>  - 定时检查：已售数量 + 锁定数量 &lt;= 总库存
+</span></span><span style="display:flex;"><span>  - 发现超卖时触发告警，人工介入
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h4 id="652-虚拟库存">6.5.2 虚拟库存</h4>
+<p>大促活动中，商家可能不想一次性放出所有库存（避免恶意囤货或影响价格），会使用<strong>虚拟库存</strong>：</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>实际库存：10000 件
+</span></span><span style="display:flex;"><span>虚拟库存（可售库存）：500 件
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>用户只能看到并购买 500 件的额度
+</span></span><span style="display:flex;"><span>当虚拟库存售完，运营人员手动补充
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>虚拟库存与实际库存的关系由运营配置，系统不感知&quot;真实的仓库库存&quot;。</p>
+<hr>
+<h3 id="66-多仓库管理">6.6 多仓库管理</h3>
+<h4 id="661-为什么需要多仓库">6.6.1 为什么需要多仓库</h4>
+<p>大型电商平台在全国多个城市建有仓库（华北仓、华东仓、华南仓等）：</p>
+<p><strong>就近发货</strong>：用户在上海下单，从华东仓发货，减少物流时间
+<strong>风险分散</strong>：单仓故障（火灾、积压）不影响全国发货
+<strong>成本优化</strong>：根据运输成本选择最优发货仓</p>
+<h4 id="662-发货仓选择策略">6.6.2 发货仓选择策略</h4>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#cf222e">public</span><span style="color:#fff"> </span>Warehouse<span style="color:#fff"> </span><span style="color:#6639ba">selectWarehouse</span><span style="color:#1f2328">(</span><span style="color:#cf222e">long</span><span style="color:#fff"> </span>skuId<span style="color:#1f2328">,</span><span style="color:#fff"> </span><span style="color:#cf222e">int</span><span style="color:#fff"> </span>quantity<span style="color:#1f2328">,</span><span style="color:#fff"> </span>Address<span style="color:#fff"> </span>deliveryAddress<span style="color:#1f2328">)</span><span style="color:#fff"> </span><span style="color:#1f2328">{</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#57606a">// 1. 获取有库存的仓库列表</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>List<span style="color:#0550ae">&lt;</span>WarehouseStock<span style="color:#0550ae">&gt;</span><span style="color:#fff"> </span>candidates<span style="color:#fff"> </span><span style="color:#0550ae">=</span><span style="color:#fff"> </span>inventoryMapper<span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span><span style="color:#1f2328">.</span><span style="color:#1f2328">selectWarehousesWithStock</span><span style="color:#1f2328">(</span>skuId<span style="color:#1f2328">,</span><span style="color:#fff"> </span>quantity<span style="color:#1f2328">);</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#57606a">// 2. 按发货优先级评分</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#cf222e">return</span><span style="color:#fff"> </span>candidates<span style="color:#1f2328">.</span><span style="color:#1f2328">stream</span><span style="color:#1f2328">()</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span><span style="color:#1f2328">.</span><span style="color:#1f2328">max</span><span style="color:#1f2328">(</span>Comparator<span style="color:#1f2328">.</span><span style="color:#1f2328">comparingDouble</span><span style="color:#1f2328">(</span>ws<span style="color:#fff"> </span><span style="color:#0550ae">-&gt;</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">            </span>calcWarehouseScore<span style="color:#1f2328">(</span>ws<span style="color:#1f2328">.</span><span style="color:#1f2328">getWarehouse</span><span style="color:#1f2328">(),</span><span style="color:#fff"> </span>deliveryAddress<span style="color:#1f2328">)))</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span><span style="color:#1f2328">.</span><span style="color:#1f2328">map</span><span style="color:#1f2328">(</span>WarehouseStock<span style="color:#1f2328">::</span>getWarehouse<span style="color:#1f2328">)</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span><span style="color:#1f2328">.</span><span style="color:#1f2328">orElseThrow</span><span style="color:#1f2328">(()</span><span style="color:#fff"> </span><span style="color:#0550ae">-&gt;</span><span style="color:#fff"> </span><span style="color:#cf222e">new</span><span style="color:#fff"> </span>OutOfStockException<span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;所有仓库库存不足&#34;</span><span style="color:#1f2328">));</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#1f2328">}</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#cf222e">private</span><span style="color:#fff"> </span><span style="color:#cf222e">double</span><span style="color:#fff"> </span><span style="color:#6639ba">calcWarehouseScore</span><span style="color:#1f2328">(</span>Warehouse<span style="color:#fff"> </span>warehouse<span style="color:#1f2328">,</span><span style="color:#fff"> </span>Address<span style="color:#fff"> </span>address<span style="color:#1f2328">)</span><span style="color:#fff"> </span><span style="color:#1f2328">{</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#cf222e">double</span><span style="color:#fff"> </span>distanceScore<span style="color:#fff"> </span><span style="color:#0550ae">=</span><span style="color:#fff"> </span>1<span style="color:#1f2328">.</span><span style="color:#1f2328">0</span><span style="color:#fff"> </span><span style="color:#0550ae">/</span><span style="color:#fff"> </span>calcDistance<span style="color:#1f2328">(</span>warehouse<span style="color:#1f2328">,</span><span style="color:#fff"> </span>address<span style="color:#1f2328">);</span><span style="color:#fff"> </span><span style="color:#57606a">// 距离越近分越高</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#cf222e">double</span><span style="color:#fff"> </span>stockScore<span style="color:#fff"> </span><span style="color:#0550ae">=</span><span style="color:#fff"> </span>warehouse<span style="color:#1f2328">.</span><span style="color:#1f2328">getAvailableStock</span><span style="color:#1f2328">()</span><span style="color:#fff"> </span><span style="color:#0550ae">/</span><span style="color:#fff"> </span>1000<span style="color:#1f2328">.</span><span style="color:#1f2328">0</span><span style="color:#1f2328">;</span><span style="color:#fff">    </span><span style="color:#57606a">// 库存充裕度</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#cf222e">double</span><span style="color:#fff"> </span>priorityScore<span style="color:#fff"> </span><span style="color:#0550ae">=</span><span style="color:#fff"> </span>warehouse<span style="color:#1f2328">.</span><span style="color:#1f2328">getPriority</span><span style="color:#1f2328">();</span><span style="color:#fff">                 </span><span style="color:#57606a">// 仓库优先级配置</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#cf222e">return</span><span style="color:#fff"> </span>distanceScore<span style="color:#fff"> </span><span style="color:#0550ae">*</span><span style="color:#fff"> </span>0<span style="color:#1f2328">.</span><span style="color:#1f2328">5</span><span style="color:#fff"> </span><span style="color:#0550ae">+</span><span style="color:#fff"> </span>stockScore<span style="color:#fff"> </span><span style="color:#0550ae">*</span><span style="color:#fff"> </span>0<span style="color:#1f2328">.</span><span style="color:#1f2328">3</span><span style="color:#fff"> </span><span style="color:#0550ae">+</span><span style="color:#fff"> </span>priorityScore<span style="color:#fff"> </span><span style="color:#0550ae">*</span><span style="color:#fff"> </span>0<span style="color:#1f2328">.</span><span style="color:#1f2328">2</span><span style="color:#1f2328">;</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#1f2328">}</span><span style="color:#fff">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><h4 id="663-库存跨仓调拨">6.6.3 库存跨仓调拨</h4>
+<p>当某仓库库存不足时，可以从其他仓库调拨：</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">7
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>华东仓库存：0 件
+</span></span><span style="display:flex;"><span>华北仓库存：100 件
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>调拨请求：从华北调 50 件到华东
+</span></span><span style="display:flex;"><span>  1. 华北仓：在途库存 +50，可售库存 -50
+</span></span><span style="display:flex;"><span>  2. 物流运输（1-2天）
+</span></span><span style="display:flex;"><span>  3. 华东仓入库：在途库存 -50，可售库存 +50
+</span></span></code></pre></td></tr></table>
+</div>
+</div><hr>
+<h3 id="67-库存预热">6.7 库存预热</h3>
+<h4 id="671-什么是库存预热">6.7.1 什么是库存预热</h4>
+<p>大促前，将热门商品的库存数据加载到 Redis，避免大量请求穿透到 MySQL。</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#0550ae">@</span>Scheduled<span style="color:#1f2328">(</span>cron<span style="color:#fff"> </span><span style="color:#0550ae">=</span><span style="color:#fff"> </span><span style="color:#0a3069">&#34;0 0 23 * * ?&#34;</span><span style="color:#1f2328">)</span><span style="color:#fff"> </span><span style="color:#0550ae">//</span><span style="color:#fff"> </span><span style="color:#f6f8fa;background-color:#82071e">每天</span><span style="color:#0550ae">23</span><span style="color:#f6f8fa;background-color:#82071e">点预热</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#cf222e">public</span><span style="color:#fff"> </span>void<span style="color:#fff"> </span>preheatInventory<span style="color:#1f2328">()</span><span style="color:#fff"> </span><span style="color:#f6f8fa;background-color:#82071e">{</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#0550ae">//</span><span style="color:#fff"> </span><span style="color:#f6f8fa;background-color:#82071e">获取明日促销商品列表</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>List<span style="color:#0550ae">&lt;</span>Long<span style="color:#0550ae">&gt;</span><span style="color:#fff"> </span>hotSkuIds<span style="color:#fff"> </span><span style="color:#0550ae">=</span><span style="color:#fff"> </span>promotionService<span style="color:#1f2328">.</span>getTomorrowHotSkus<span style="color:#1f2328">();</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#cf222e">for</span><span style="color:#fff"> </span><span style="color:#1f2328">(</span>Long<span style="color:#fff"> </span>skuId<span style="color:#fff"> </span><span style="color:#1f2328">:</span><span style="color:#fff"> </span>hotSkuIds<span style="color:#1f2328">)</span><span style="color:#fff"> </span><span style="color:#f6f8fa;background-color:#82071e">{</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span>Inventory<span style="color:#fff"> </span>inventory<span style="color:#fff"> </span><span style="color:#0550ae">=</span><span style="color:#fff"> </span>inventoryMapper<span style="color:#1f2328">.</span>selectBySkuId<span style="color:#1f2328">(</span>skuId<span style="color:#1f2328">);</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span>String<span style="color:#fff"> </span><span style="color:#cf222e">key</span><span style="color:#fff"> </span><span style="color:#0550ae">=</span><span style="color:#fff"> </span><span style="color:#0a3069">&#34;inventory:available:&#34;</span><span style="color:#fff"> </span><span style="color:#0550ae">+</span><span style="color:#fff"> </span>skuId<span style="color:#1f2328">;</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span>redis<span style="color:#1f2328">.</span><span style="color:#cf222e">set</span><span style="color:#1f2328">(</span><span style="color:#cf222e">key</span><span style="color:#1f2328">,</span><span style="color:#fff"> </span>String<span style="color:#1f2328">.</span>valueOf<span style="color:#1f2328">(</span>inventory<span style="color:#1f2328">.</span>getAvailableStock<span style="color:#1f2328">()));</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span>redis<span style="color:#1f2328">.</span>expire<span style="color:#1f2328">(</span><span style="color:#cf222e">key</span><span style="color:#1f2328">,</span><span style="color:#fff"> </span><span style="color:#0550ae">24</span><span style="color:#1f2328">,</span><span style="color:#fff"> </span>TimeUnit<span style="color:#1f2328">.</span>HOURS<span style="color:#1f2328">);</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#f6f8fa;background-color:#82071e">}</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>log<span style="color:#1f2328">.</span>info<span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;库存预热完成，共预热 {} 个 SKU&#34;</span><span style="color:#1f2328">,</span><span style="color:#fff"> </span>hotSkuIds<span style="color:#1f2328">.</span><span style="color:#cf222e">size</span><span style="color:#1f2328">());</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#f6f8fa;background-color:#82071e">}</span><span style="color:#fff">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><h4 id="672-预热的时机选择">6.7.2 预热的时机选择</h4>
+<p><strong>活动开始前 1 小时</strong>：预热核心促销商品
+<strong>活动开始前 5 分钟</strong>：再次刷新库存数据（与数据库同步最新值）
+<strong>活动开始时</strong>：关闭 MySQL 直接访问通道，强制走 Redis</p>
+<hr>
+<h3 id="68-库存数据一致性">6.8 库存数据一致性</h3>
+<h4 id="681-redis-与-mysql-的同步">6.8.1 Redis 与 MySQL 的同步</h4>
+<p>Redis 扣减成功后，需要异步更新 MySQL：</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#57606a">// MQ 消费者：处理库存变更消息</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#0550ae">@RocketMQMessageListener</span><span style="color:#1f2328">(</span>topic<span style="color:#fff"> </span><span style="color:#0550ae">=</span><span style="color:#fff"> </span><span style="color:#0a3069">&#34;inventory.change&#34;</span><span style="color:#1f2328">,</span><span style="color:#fff"> </span>consumerGroup<span style="color:#fff"> </span><span style="color:#0550ae">=</span><span style="color:#fff"> </span><span style="color:#0a3069">&#34;inventory-sync&#34;</span><span style="color:#1f2328">)</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#cf222e">public</span><span style="color:#fff"> </span><span style="color:#cf222e">class</span> <span style="color:#1f2328">InventorySyncConsumer</span><span style="color:#fff"> </span><span style="color:#cf222e">implements</span><span style="color:#fff"> </span>RocketMQListener<span style="color:#0550ae">&lt;</span>InventoryChangeEvent<span style="color:#0550ae">&gt;</span><span style="color:#fff"> </span><span style="color:#1f2328">{</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#0550ae">@Override</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#cf222e">public</span><span style="color:#fff"> </span><span style="color:#cf222e">void</span><span style="color:#fff"> </span><span style="color:#6639ba">onMessage</span><span style="color:#1f2328">(</span>InventoryChangeEvent<span style="color:#fff"> </span>event<span style="color:#1f2328">)</span><span style="color:#fff"> </span><span style="color:#1f2328">{</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span><span style="color:#57606a">// 用 MySQL 乐观锁更新，防止乱序</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span><span style="color:#cf222e">int</span><span style="color:#fff"> </span>rows<span style="color:#fff"> </span><span style="color:#0550ae">=</span><span style="color:#fff"> </span>inventoryMapper<span style="color:#1f2328">.</span><span style="color:#1f2328">updateWithVersion</span><span style="color:#1f2328">(</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">            </span>event<span style="color:#1f2328">.</span><span style="color:#1f2328">getSkuId</span><span style="color:#1f2328">(),</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">            </span>event<span style="color:#1f2328">.</span><span style="color:#1f2328">getDelta</span><span style="color:#1f2328">(),</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">            </span>event<span style="color:#1f2328">.</span><span style="color:#1f2328">getExpectedVersion</span><span style="color:#1f2328">()</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span><span style="color:#1f2328">);</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span><span style="color:#cf222e">if</span><span style="color:#fff"> </span><span style="color:#1f2328">(</span>rows<span style="color:#fff"> </span><span style="color:#0550ae">==</span><span style="color:#fff"> </span>0<span style="color:#1f2328">)</span><span style="color:#fff"> </span><span style="color:#1f2328">{</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">            </span>log<span style="color:#1f2328">.</span><span style="color:#1f2328">warn</span><span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;库存同步版本冲突，重新计算: skuId={}&#34;</span><span style="color:#1f2328">,</span><span style="color:#fff"> </span>event<span style="color:#1f2328">.</span><span style="color:#1f2328">getSkuId</span><span style="color:#1f2328">());</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">            </span><span style="color:#57606a">// 重新从 Redis 读取最新值，覆盖 MySQL</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">            </span>Long<span style="color:#fff"> </span>redisStock<span style="color:#fff"> </span><span style="color:#0550ae">=</span><span style="color:#fff"> </span>redis<span style="color:#1f2328">.</span><span style="color:#1f2328">get</span><span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;inventory:available:&#34;</span><span style="color:#fff"> </span><span style="color:#0550ae">+</span><span style="color:#fff"> </span>event<span style="color:#1f2328">.</span><span style="color:#1f2328">getSkuId</span><span style="color:#1f2328">(),</span><span style="color:#fff"> </span>Long<span style="color:#1f2328">.</span><span style="color:#1f2328">class</span><span style="color:#1f2328">);</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">            </span>inventoryMapper<span style="color:#1f2328">.</span><span style="color:#1f2328">forceUpdate</span><span style="color:#1f2328">(</span>event<span style="color:#1f2328">.</span><span style="color:#1f2328">getSkuId</span><span style="color:#1f2328">(),</span><span style="color:#fff"> </span>redisStock<span style="color:#1f2328">);</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span><span style="color:#1f2328">}</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#1f2328">}</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#1f2328">}</span><span style="color:#fff">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><h4 id="682-库存对账">6.8.2 库存对账</h4>
+<p>定时对比 Redis 与 MySQL 的库存差异：</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#0550ae">@</span>Scheduled<span style="color:#1f2328">(</span>cron<span style="color:#fff"> </span><span style="color:#0550ae">=</span><span style="color:#fff"> </span><span style="color:#0a3069">&#34;0 */10 * * * ?&#34;</span><span style="color:#1f2328">)</span><span style="color:#fff"> </span><span style="color:#0550ae">//</span><span style="color:#fff"> </span><span style="color:#f6f8fa;background-color:#82071e">每</span><span style="color:#0550ae">10</span><span style="color:#f6f8fa;background-color:#82071e">分钟一次</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#cf222e">public</span><span style="color:#fff"> </span>void<span style="color:#fff"> </span>reconcileInventory<span style="color:#1f2328">()</span><span style="color:#fff"> </span><span style="color:#f6f8fa;background-color:#82071e">{</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>List<span style="color:#0550ae">&lt;</span>Long<span style="color:#0550ae">&gt;</span><span style="color:#fff"> </span>hotSkuIds<span style="color:#fff"> </span><span style="color:#0550ae">=</span><span style="color:#fff"> </span>getHotSkuIds<span style="color:#1f2328">();</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#cf222e">for</span><span style="color:#fff"> </span><span style="color:#1f2328">(</span>Long<span style="color:#fff"> </span>skuId<span style="color:#fff"> </span><span style="color:#1f2328">:</span><span style="color:#fff"> </span>hotSkuIds<span style="color:#1f2328">)</span><span style="color:#fff"> </span><span style="color:#f6f8fa;background-color:#82071e">{</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span>Long<span style="color:#fff"> </span>redisStock<span style="color:#fff"> </span><span style="color:#0550ae">=</span><span style="color:#fff"> </span>redis<span style="color:#1f2328">.</span><span style="color:#cf222e">get</span><span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;inventory:available:&#34;</span><span style="color:#fff"> </span><span style="color:#0550ae">+</span><span style="color:#fff"> </span>skuId<span style="color:#1f2328">,</span><span style="color:#fff"> </span>Long<span style="color:#1f2328">.</span><span style="color:#cf222e">class</span><span style="color:#1f2328">);</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span>Inventory<span style="color:#fff"> </span>dbInventory<span style="color:#fff"> </span><span style="color:#0550ae">=</span><span style="color:#fff"> </span>inventoryMapper<span style="color:#1f2328">.</span>selectBySkuId<span style="color:#1f2328">(</span>skuId<span style="color:#1f2328">);</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span><span style="color:#cf222e">if</span><span style="color:#fff"> </span><span style="color:#1f2328">(</span>redisStock<span style="color:#fff"> </span><span style="color:#0550ae">==</span><span style="color:#fff"> </span><span style="color:#cf222e">null</span><span style="color:#1f2328">)</span><span style="color:#fff"> </span><span style="color:#cf222e">continue</span><span style="color:#1f2328">;</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span>long<span style="color:#fff"> </span>diff<span style="color:#fff"> </span><span style="color:#0550ae">=</span><span style="color:#fff"> </span>Math<span style="color:#1f2328">.</span><span style="color:#cf222e">abs</span><span style="color:#1f2328">(</span>redisStock<span style="color:#fff"> </span><span style="color:#0550ae">-</span><span style="color:#fff"> </span>dbInventory<span style="color:#1f2328">.</span>getAvailableStock<span style="color:#1f2328">());</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span><span style="color:#cf222e">if</span><span style="color:#fff"> </span><span style="color:#1f2328">(</span>diff<span style="color:#fff"> </span><span style="color:#0550ae">&gt;</span><span style="color:#fff"> </span>RECONCILE_THRESHOLD<span style="color:#1f2328">)</span><span style="color:#fff"> </span><span style="color:#f6f8fa;background-color:#82071e">{</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">            </span>log<span style="color:#1f2328">.</span>error<span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;库存差异过大！skuId={}, redis={}, db={}&#34;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">                </span>skuId<span style="color:#1f2328">,</span><span style="color:#fff"> </span>redisStock<span style="color:#1f2328">,</span><span style="color:#fff"> </span>dbInventory<span style="color:#1f2328">.</span>getAvailableStock<span style="color:#1f2328">());</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">            </span>alertService<span style="color:#1f2328">.</span>sendAlert<span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;库存差异告警&#34;</span><span style="color:#1f2328">,</span><span style="color:#fff"> </span>skuId<span style="color:#1f2328">,</span><span style="color:#fff"> </span>redisStock<span style="color:#1f2328">,</span><span style="color:#fff"> </span>dbInventory<span style="color:#1f2328">.</span>getAvailableStock<span style="color:#1f2328">());</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span><span style="color:#f6f8fa;background-color:#82071e">}</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#f6f8fa;background-color:#82071e">}</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#f6f8fa;background-color:#82071e">}</span><span style="color:#fff">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><h4 id="683-库存兜底校验">6.8.3 库存兜底校验</h4>
+<p>即使 Redis 扣减成功，最终在数据库层也做一次校验（异步），确保总体不超卖：</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#0550ae">@</span>Async<span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#cf222e">public</span><span style="color:#fff"> </span>void<span style="color:#fff"> </span>validateInventoryAsync<span style="color:#1f2328">(</span>long<span style="color:#fff"> </span>skuId<span style="color:#1f2328">)</span><span style="color:#fff"> </span><span style="color:#f6f8fa;background-color:#82071e">{</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>Inventory<span style="color:#fff"> </span>inventory<span style="color:#fff"> </span><span style="color:#0550ae">=</span><span style="color:#fff"> </span>inventoryMapper<span style="color:#1f2328">.</span>selectBySkuId<span style="color:#1f2328">(</span>skuId<span style="color:#1f2328">);</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#cf222e">if</span><span style="color:#fff"> </span><span style="color:#1f2328">(</span>inventory<span style="color:#1f2328">.</span>getAvailableStock<span style="color:#1f2328">()</span><span style="color:#fff"> </span><span style="color:#0550ae">&lt;</span><span style="color:#fff"> </span><span style="color:#0550ae">0</span><span style="color:#1f2328">)</span><span style="color:#fff"> </span><span style="color:#f6f8fa;background-color:#82071e">{</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span><span style="color:#0550ae">//</span><span style="color:#fff"> </span><span style="color:#f6f8fa;background-color:#82071e">出现负库存，说明系统有</span><span style="color:#fff"> </span>Bug<span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span>log<span style="color:#1f2328">.</span>error<span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;库存出现负数！skuId={}, stock={}&#34;</span><span style="color:#1f2328">,</span><span style="color:#fff"> </span>skuId<span style="color:#1f2328">,</span><span style="color:#fff"> </span>inventory<span style="color:#1f2328">.</span>getAvailableStock<span style="color:#1f2328">());</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span>alertService<span style="color:#1f2328">.</span>sendCriticalAlert<span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;库存超卖！&#34;</span><span style="color:#1f2328">,</span><span style="color:#fff"> </span>skuId<span style="color:#1f2328">);</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span><span style="color:#0550ae">//</span><span style="color:#fff"> </span><span style="color:#f6f8fa;background-color:#82071e">立即下架商品，防止继续超卖</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span>skuService<span style="color:#1f2328">.</span>offSale<span style="color:#1f2328">(</span>skuId<span style="color:#1f2328">,</span><span style="color:#fff"> </span><span style="color:#0a3069">&#34;系统自动下架：库存超卖&#34;</span><span style="color:#1f2328">);</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#f6f8fa;background-color:#82071e">}</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#f6f8fa;background-color:#82071e">}</span><span style="color:#fff">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><hr>
+<h3 id="69-特殊场景处理">6.9 特殊场景处理</h3>
+<h4 id="691-虚拟商品库存">6.9.1 虚拟商品库存</h4>
+<p>虚拟商品（视频会员、游戏充值、电子书）不需要物理库存管理：</p>
+<p>不需要扣减库存
+但需要限制超卖（如限量版数字藏品）</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">9
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>public boolean deductStock(long skuId, int quantity, ProductType type) {
+</span></span><span style="display:flex;"><span>    if (type == ProductType.VIRTUAL_UNLIMITED) {
+</span></span><span style="display:flex;"><span>        return true; // 无限制，直接成功
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    if (type == ProductType.VIRTUAL_LIMITED) {
+</span></span><span style="display:flex;"><span>        return deductFromRedis(skuId, quantity); // 使用 Redis 限量
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    return deductPhysicalStock(skuId, quantity); // 实物商品走标准流程
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h4 id="692-组合商品库存">6.9.2 组合商品库存</h4>
+<p>组合商品（套装）由多个子商品组成，库存取决于所有子商品的最小可售数量：</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>套装A = 手机 + 手机壳 + 贴膜
+</span></span><span style="display:flex;"><span>手机库存：10 件
+</span></span><span style="display:flex;"><span>手机壳库存：5 件
+</span></span><span style="display:flex;"><span>贴膜库存：20 件
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>套装A 可售数量 = min(10, 5, 20) = 5 件
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>下单时需要同时扣减所有子商品的库存：</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span><span style="color:#f6f8fa;background-color:#82071e">@Transactional</span>
+</span></span><span style="display:flex;"><span><span style="color:#f6f8fa;background-color:#82071e">public</span> <span style="color:#f6f8fa;background-color:#82071e">boolean</span> <span style="color:#f6f8fa;background-color:#82071e">deductBundleStock(long</span> <span style="color:#f6f8fa;background-color:#82071e">bundleSkuId,</span> <span style="color:#f6f8fa;background-color:#82071e">int</span> <span style="color:#f6f8fa;background-color:#82071e">quantity)</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f6f8fa;background-color:#82071e">List&lt;BundleComponent&gt;</span> <span style="color:#f6f8fa;background-color:#82071e">components</span> <span style="color:#f6f8fa;background-color:#82071e">=</span> <span style="color:#f6f8fa;background-color:#82071e">bundleMapper.getComponents(bundleSkuId);</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f6f8fa;background-color:#82071e">for</span> <span style="color:#f6f8fa;background-color:#82071e">(BundleComponent</span> <span style="color:#f6f8fa;background-color:#82071e">comp</span> <span style="color:#f6f8fa;background-color:#82071e">:</span> <span style="color:#f6f8fa;background-color:#82071e">components)</span> <span style="color:#f6f8fa;background-color:#82071e">{</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f6f8fa;background-color:#82071e">boolean</span> <span style="color:#f6f8fa;background-color:#82071e">success</span> <span style="color:#f6f8fa;background-color:#82071e">=</span> <span style="color:#f6f8fa;background-color:#82071e">deductStock(comp.getSkuId(),</span> <span style="color:#f6f8fa;background-color:#82071e">comp.getQuantity()</span> <span style="color:#f6f8fa;background-color:#82071e">*</span> <span style="color:#f6f8fa;background-color:#82071e">quantity);</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f6f8fa;background-color:#82071e">if</span> <span style="color:#f6f8fa;background-color:#82071e">(!success)</span> <span style="color:#f6f8fa;background-color:#82071e">{</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#f6f8fa;background-color:#82071e">throw</span> <span style="color:#f6f8fa;background-color:#82071e">new</span> <span style="color:#f6f8fa;background-color:#82071e">OutOfStockException(</span><span style="color:#0550ae">&#34;套装组件库存不足: &#34;</span> <span style="color:#f6f8fa;background-color:#82071e">+</span> <span style="color:#f6f8fa;background-color:#82071e">comp.getSkuId());</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#57606a">// 事务回滚，已扣减的库存自动恢复
+</span></span></span><span style="display:flex;"><span>        <span style="color:#1f2328">}</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f6f8fa;background-color:#82071e">}</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f6f8fa;background-color:#82071e">return</span> <span style="color:#cf222e">true</span><span style="color:#f6f8fa;background-color:#82071e">;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f6f8fa;background-color:#82071e">}</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h4 id="693-预售库存">6.9.3 预售库存</h4>
+<p>预售商品在<strong>正式发货前</strong>就开始销售，库存管理方式不同：</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">9
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>预售阶段（现在）：
+</span></span><span style="display:flex;"><span>  - 接受用户下单和付款
+</span></span><span style="display:flex;"><span>  - 记录预售订单数量
+</span></span><span style="display:flex;"><span>  - 不扣减实物库存（商品还未生产/到货）
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>到货阶段（未来）：
+</span></span><span style="display:flex;"><span>  - 商家入库，更新实物库存
+</span></span><span style="display:flex;"><span>  - 校验预售订单数量 &lt;= 实物库存
+</span></span><span style="display:flex;"><span>  - 开始发货
+</span></span></code></pre></td></tr></table>
+</div>
+</div><hr>
+<h3 id="610-大厂方案对比">6.10 大厂方案对比</h3>
+<h4 id="6101-阿里库存中心的演进">6.10.1 阿里：库存中心的演进</h4>
+<p>阿里早期库存数据分散在各业务系统中，库存数据孤岛严重。2015年后，阿里建立了<strong>统一库存中心</strong>：</p>
+<ol>
+<li>
+<p><strong>库存池化</strong>：同一商品在多个业务线（淘宝、天猫、国际）共享同一库存池</p>
+</li>
+<li>
+<p><strong>库存分配</strong>：运营可以配置不同业务线的库存配额</p>
+</li>
+<li>
+<p><strong>实时库存</strong>：通过流式计算，实现库存变更的毫秒级同步</p>
+</li>
+</ol>
+<p>双十一技术挑战：峰值瞬间数十万次库存扣减/秒，阿里的解法是将库存扣减分散到各大区的独立 Redis 集群，最终汇总。</p>
+<h4 id="6102-京东仓库驱动的库存">6.10.2 京东：仓库驱动的库存</h4>
+<p>京东的库存与仓储系统（WMS）深度集成，库存不只是一个数字，而是精确到<strong>货架位置</strong>的实物管理：</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>SKU_001:
+</span></span><span style="display:flex;"><span>  华东仓-A区-3排-5架-2层: 50 件
+</span></span><span style="display:flex;"><span>  华东仓-B区-1排-2架-4层: 30 件
+</span></span><span style="display:flex;"><span>  华北仓-C区-7排-1架-1层: 100 件
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>下单时，系统不只是扣减数字，还会<strong>预分配货架位置</strong>，生成拣货指令。这使得京东可以实现极精准的&quot;X小时达&quot;承诺。</p>
+<h4 id="6103-拼多多简单但有效">6.10.3 拼多多：简单但有效</h4>
+<p>拼多多早期的库存方案非常简单：</p>
+<ol>
+<li>
+<p>库存数据存 MySQL</p>
+</li>
+<li>
+<p>下单时用行锁 <code>UPDATE ... WHERE stock &gt; 0</code></p>
+</li>
+<li>
+<p>靠分库分表分散压力</p>
+</li>
+</ol>
+<p>这个方案在千万级 SKU、百万级并发下是否够用？拼多多的回答是：<strong>绝大多数 SKU 的下单并发并不高</strong>，只有少数爆款 SKU 才需要特殊处理。对这些爆款单独优化，而不是对所有 SKU 都用复杂方案。</p>
+<h4 id="6104-字节抖音直播脉冲流量下的库存">6.10.4 字节/抖音：直播脉冲流量下的库存</h4>
+<p>直播带货的特点是<strong>极短时间内的超高并发</strong>（主播说&quot;开抢&quot;的瞬间）：</p>
+<p>字节的解法：</p>
+<ol>
+<li>
+<p><strong>预热扩容</strong>：直播开始前 30 分钟，自动扩容库存服务实例</p>
+</li>
+<li>
+<p><strong>流量预测</strong>：根据主播历史数据和当前在线人数，预测本次直播的下单峰值</p>
+</li>
+<li>
+<p><strong>令牌桶限流</strong>：每秒最多放行 N 个下单请求，超出的排队或拒绝</p>
+</li>
+</ol>
+<hr>
+<h3 id="611-踩坑经验">6.11 踩坑经验</h3>
+<h4 id="6111-退款后库存补回的时机">6.11.1 退款后库存补回的时机</h4>
+<p><strong>问题</strong>：用户申请退款后，库存什么时候归还？</p>
+<p><strong>立即归还</strong>：用户申请退款后立即归还，但退款流程可能失败（商家拒绝），商品实际没退回来
+<strong>收货后归还</strong>：等商家收到退货商品后再归还，但这可能要等一周</p>
+<p><strong>推荐方案</strong>：</p>
+<p>仅退款（不退货）：退款成功后立即归还库存
+退货退款：商家确认收货后归还库存（如商品损坏则不归还）
+特殊场景：大促期间热门商品，可以先归还展示库存（让其他人购买），等物理归还后再正式记账</p>
+<h4 id="6112-库存预热失败导致超卖">6.11.2 库存预热失败导致超卖</h4>
+<p><strong>场景</strong>：大促开始前，库存预热任务因为 Redis 内存不足而失败。系统检测到 Redis 无数据，回落到数据库查询，大量请求打垮数据库，同时因为没有 Redis 的原子保护，发生超卖。</p>
+<p><strong>解决方案</strong>：</p>
+<ol>
+<li>
+<p>预热失败时发送告警，阻止活动开始</p>
+</li>
+<li>
+<p>库存 Redis 使用独立集群，与其他业务隔离，避免内存被挤占</p>
+</li>
+<li>
+<p>预热时先检查 Redis 可用内存，不足时拒绝写入并告警</p>
+</li>
+</ol>
+<h4 id="6113-库存数字溢出">6.11.3 库存数字溢出</h4>
+<p><strong>场景</strong>：某商家将库存设置为 <code>Integer.MAX_VALUE</code>（约 21 亿），系统计算&quot;剩余库存&quot;时溢出。</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>// 错误
+</span></span><span style="display:flex;"><span>int remaining = totalStock - soldStock; // 溢出！
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><strong>解决方案</strong>：</p>
+<ol>
+<li>
+<p>在商家后台限制库存上限（如 999999）</p>
+</li>
+<li>
+<p>使用 <code>long</code> 而非 <code>int</code> 存储库存</p>
+</li>
+<li>
+<p>库存计算加 <code>Math.max(0, remaining)</code> 防止负数展示</p>
+</li>
+</ol>
+<h4 id="6114-热点-sku-的-redis-瓶颈">6.11.4 热点 SKU 的 Redis 瓶颈</h4>
+<p><strong>场景</strong>：某明星联名款限量发售，10 万人同时下单，全部打在同一个 Redis Key 上，Redis 单线程处理不过来。</p>
+<p><strong>解决方案</strong>：</p>
+<ol>
+<li>
+<p>将该 SKU 的库存拆分为多个分段 key（段数 = 预期并发数 / Redis 单key处理能力）</p>
+</li>
+<li>
+<p>前端做 CDN 队列，按顺序放入，而不是所有人同时打</p>
+</li>
+<li>
+<p>秒杀独立集群，与普通商品隔离</p>
+</li>
+</ol>
+<hr>
+<h3 id="章节小结">章节小结</h3>
+<p>本章系统讲解了库存系统的设计：</p>
+<p><strong>分层模型</strong>：展示库存（缓存，允许延迟）→ 可售库存（Redis，实时扣减）→ 实物库存（MySQL，最终权威）
+<strong>扣减方案</strong>：Redis Lua 脚本原子扣减是大促标准方案，MySQL 乐观锁做兜底
+<strong>超卖防控</strong>：五层防线，从前端到数据库层层把关
+<strong>多仓管理</strong>：就近发货、仓库评分、跨仓调拨
+<strong>一致性</strong>：Redis 与 MySQL 异步同步，定时对账，发现差异告警</p>
+<p>核心原则：<strong>Redis 是性能第一道防线，MySQL 是正确性最后保障，两者不一致时以 MySQL 为准修正 Redis。</strong></p>
+<p><strong>下一章</strong>：物流与履约——商家点击&quot;发货&quot;后，商品如何一步步到达买家手中？</p>
+<hr>
+<p><em>第六章完</em></p>
+<hr>
+<ul class="pa0">
+  
+   <li class="list di">
+     <a href="/tags/%E7%94%B5%E5%95%86/" class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">电商</a>
+   </li>
+  
+   <li class="list di">
+     <a href="/tags/%E5%BA%93%E5%AD%98%E7%B3%BB%E7%BB%9F/" class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">库存系统</a>
+   </li>
+  
+</ul>
+
+      
+    </div><aside class="w-30-l mt6-l"><div class="bg-light-gray pa3 nested-list-reset nested-copy-line-height nested-links">
+    <p class="f5 b mb3">这个posts中有</p>
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#第六章库存系统设计">第六章：库存系统设计</a>
+      <ul>
+        <li><a href="#61-库存系统的核心矛盾">6.1 库存系统的核心矛盾</a></li>
+        <li><a href="#62-库存的分层模型">6.2 库存的分层模型</a></li>
+        <li><a href="#63-库存数据模型">6.3 库存数据模型</a></li>
+        <li><a href="#64-库存扣减方案">6.4 库存扣减方案</a></li>
+        <li><a href="#65-超卖防控体系">6.5 超卖防控体系</a></li>
+        <li><a href="#66-多仓库管理">6.6 多仓库管理</a></li>
+        <li><a href="#67-库存预热">6.7 库存预热</a></li>
+        <li><a href="#68-库存数据一致性">6.8 库存数据一致性</a></li>
+        <li><a href="#69-特殊场景处理">6.9 特殊场景处理</a></li>
+        <li><a href="#610-大厂方案对比">6.10 大厂方案对比</a></li>
+        <li><a href="#611-踩坑经验">6.11 踩坑经验</a></li>
+        <li><a href="#章节小结">章节小结</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+
+
+
+
+  <div class="bg-light-gray pa3 nested-list-reset nested-copy-line-height nested-links">
+    <p class="f5 b mb3">相关內容</p>
+    <ul class="pa0 list">
+	   
+	     <li  class="mb2">
+          <a href="/posts/%E7%94%B5%E5%95%86/%E7%AC%AC7%E7%AB%A0-%E7%AC%AC%E4%B8%83%E7%AB%A0%E7%89%A9%E6%B5%81%E4%B8%8E%E5%B1%A5%E7%BA%A6/">第七章：物流与履约</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/%E7%94%B5%E5%95%86/%E7%AC%AC9%E7%AB%A0-%E7%AC%AC%E4%B9%9D%E7%AB%A0%E4%BF%83%E9%94%80%E4%B8%8E%E8%90%A5%E9%94%80%E7%B3%BB%E7%BB%9F/">第九章：促销与营销系统</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/%E7%94%B5%E5%95%86/%E7%AC%AC5%E7%AB%A0-%E7%AC%AC%E4%BA%94%E7%AB%A0%E6%94%AF%E4%BB%98%E7%B3%BB%E7%BB%9F%E4%B8%8E%E5%AF%B9%E8%B4%A6/">第五章：支付系统与对账</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/%E7%94%B5%E5%95%86/%E7%AC%AC8%E7%AB%A0-%E7%AC%AC%E5%85%AB%E7%AB%A0%E5%94%AE%E5%90%8E%E4%B8%8E%E9%80%86%E5%90%91%E6%B5%81%E7%A8%8B/">第八章：售后与逆向流程</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/%E7%94%B5%E5%95%86/%E7%AC%AC11%E7%AB%A0-%E7%AC%AC%E5%8D%81%E4%B8%80%E7%AB%A0%E5%88%86%E5%BA%93%E5%88%86%E8%A1%A8%E4%B8%8E%E9%AB%98%E5%B9%B6%E5%8F%91/">第十一章：分库分表与高并发</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/%E7%94%B5%E5%95%86/%E7%AC%AC12%E7%AB%A0-%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%E5%AF%B9%E8%B4%A6%E4%B8%8E%E8%B5%84%E9%87%91%E6%B8%85%E7%BB%93%E7%AE%97/">第十二章：对账与资金清结算</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/%E7%94%B5%E5%95%86/%E7%AC%AC10%E7%AB%A0-%E7%AC%AC%E5%8D%81%E7%AB%A0%E8%AE%A2%E5%8D%95%E7%8A%B6%E6%80%81%E6%9C%BA%E8%AE%BE%E8%AE%A1/">第十章：订单状态机设计</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/%E7%94%B5%E5%95%86/%E7%AC%AC4%E7%AB%A0-%E7%AC%AC%E5%9B%9B%E7%AB%A0%E8%AE%A2%E5%8D%95%E5%88%9B%E5%BB%BA%E4%B8%8E%E5%B9%82%E7%AD%89/">第四章：订单创建与幂等</a>
+        </li>
+	    
+    </ul>
+</div>
+
+</aside></article>
+
+    </main>
+    <footer class="bg-white bottom-0 w-100 pa3" role="contentinfo">
+  <div class="flex justify-between">
+  <a class="f4 fw4 hover-white white-70 dn dib-ns pv2 ph3 no-underline" href="http://localhost:1313/" >
+    &copy;  程序员技术博客 2026 
+  </a>
+    <div><div class="ananke-socials"></div>
+</div>
+  </div>
+</footer>
+
+  </body>
+</html>

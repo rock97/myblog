@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>结算系统 on 程序员技术博客</title>
+    <link>http://localhost:1313/tags/%E7%BB%93%E7%AE%97%E7%B3%BB%E7%BB%9F/</link>
+    <description>Recent content in 结算系统 on 程序员技术博客</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Sat, 28 Mar 2026 08:37:53 +0800</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/%E7%BB%93%E7%AE%97%E7%B3%BB%E7%BB%9F/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>第三章：购物车与结算</title>
+      <link>http://localhost:1313/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC4%E7%AB%A0-%E7%AC%AC%E4%B8%89%E7%AB%A0%E8%B4%AD%E7%89%A9%E8%BD%A6%E4%B8%8E%E7%BB%93%E7%AE%97/</link>
+      <pubDate>Sat, 28 Mar 2026 08:37:53 +0800</pubDate>
+      <guid>http://localhost:1313/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC4%E7%AB%A0-%E7%AC%AC%E4%B8%89%E7%AB%A0%E8%B4%AD%E7%89%A9%E8%BD%A6%E4%B8%8E%E7%BB%93%E7%AE%97/</guid>
+      <description>&lt;!-- 章节内容保持原始 HTML 结构以保留样式 --&gt;&#xA;&lt;h1 id=&#34;第三章-购物车与结算&#34;&gt;第三章：购物车与结算&lt;/h1&gt;&#xA;&lt;hr&gt;&#xA;&lt;h2 id=&#34;3-1-购物车的业务价值&#34;&gt;3.1 购物车的业务价值&lt;/h2&gt;&#xA;&lt;p&gt;购物车是用户&#34;收集心仪商品&#34;的容器，也是电商转化漏斗中至关重要的环节。用户将商品加入购物车，不代表立即购买，但这个行为本身就是强烈的购买意图信号。&lt;/p&gt;&#xA;&lt;p&gt;从技术角度看，购物车面临的核心挑战是：&lt;/p&gt;&#xA;&lt;li style=&#34;margin-left:0px&#34;&gt;&lt;strong&gt;状态同步&lt;/strong&gt;：用户在手机加入购物车，在 PC 结账时需要看到相同的购物车&lt;/li&gt;&#xA;&lt;li style=&#34;margin-left:0px&#34;&gt;&lt;strong&gt;商品变化&lt;/strong&gt;：购物车中的商品可能下架、涨价、缺货，需要实时或准实时感知&lt;/li&gt;&#xA;&lt;li style=&#34;margin-left:0px&#34;&gt;&lt;strong&gt;性能&lt;/strong&gt;：购物车的读取频率极高（用户每次打开 App 都会刷新），写入频率也不低&lt;/li&gt;&#xA;&lt;li style=&#34;margin-left:0px&#34;&gt;&lt;strong&gt;未登录状态&lt;/strong&gt;：用户未登录时如何保存购物车，登录后如何合并&lt;/li&gt;&#xA;&lt;hr&gt;&#xA;&lt;h2 id=&#34;3-2-购物车的数据模型&#34;&gt;3.2 购物车的数据模型&lt;/h2&gt;&#xA;&lt;h3 id=&#34;3-2-1-购物车的核心字段&#34;&gt;3.2.1 购物车的核心字段&lt;/h3&gt;&#xA;&lt;p&gt;购物车本质上是一个&#34;用户意向购买列表&#34;，每条记录代表用户想买某个 SKU 的某个数量：&lt;/p&gt;&#xA;&lt;pre&gt;&lt;code class=&#34;language-sql&#34;&gt;CREATE TABLE cart_item (&#xA;    id              BIGINT      NOT NULL AUTO_INCREMENT PRIMARY KEY,&#xA;    user_id         BIGINT      NOT NULL COMMENT &#39;用户ID，未登录时为0&#39;,&#xA;    device_id       VARCHAR(64) COMMENT &#39;设备ID，用于未登录场景&#39;,&#xA;    sku_id          BIGINT      NOT NULL COMMENT &#39;SKU ID&#39;,&#xA;    merchant_id     BIGINT      NOT NULL COMMENT &#39;商家ID（冗余，方便查询）&#39;,&#xA;    quantity        INT         NOT NULL DEFAULT 1 COMMENT &#39;加购数量&#39;,&#xA;    selected        TINYINT     NOT NULL DEFAULT 1 COMMENT &#39;是否选中（结算时使用）&#39;,&#xA;    source          VARCHAR(32) COMMENT &#39;加购来源：detail/recommend/search&#39;,&#xA;    created_at      DATETIME    NOT NULL DEFAULT CURRENT_TIMESTAMP,&#xA;    updated_at      DATETIME    NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,&#xA;    UNIQUE KEY uk_user_sku (user_id, sku_id),&#xA;    INDEX idx_user_id (user_id)&#xA;) COMMENT=&#39;购物车表&#39;;&lt;/code&gt;&lt;/pre&gt;&#xA;&lt;p&gt;&lt;strong&gt;几个关键设计点&lt;/strong&gt;：&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>第十二章：对账与资金清结算</title>
+      <link>http://localhost:1313/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC13%E7%AB%A0-%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%E5%AF%B9%E8%B4%A6%E4%B8%8E%E8%B5%84%E9%87%91%E6%B8%85%E7%BB%93%E7%AE%97/</link>
+      <pubDate>Sat, 28 Mar 2026 08:37:53 +0800</pubDate>
+      <guid>http://localhost:1313/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC13%E7%AB%A0-%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%E5%AF%B9%E8%B4%A6%E4%B8%8E%E8%B5%84%E9%87%91%E6%B8%85%E7%BB%93%E7%AE%97/</guid>
+      <description>&lt;!-- 章节内容保持原始 HTML 结构以保留样式 --&gt;&#xA;&lt;h1 id=&#34;第十二章-对账与资金清结算&#34;&gt;第十二章：对账与资金清结算&lt;/h1&gt;&#xA;&lt;hr&gt;&#xA;&lt;h2 id=&#34;12-1-资金流转的全局视角&#34;&gt;12.1 资金流转的全局视角&lt;/h2&gt;&#xA;&lt;p&gt;电商交易中，资金并不是直接从用户账户到达商家账户的，而是经历了一个复杂的流转过程：&lt;/p&gt;&#xA;&lt;pre&gt;&lt;code class=&#34;language-&#34;&gt;用户支付 100 元&#xA;      ↓&#xA;[资金托管在平台/支付通道]&#xA;      ↓&#xA;用户确认收货（或超时自动确认）&#xA;      ↓&#xA;平台计算结算金额：&#xA;  商家实收 = 商品金额 - 平台佣金 - 违约金 + 运费补贴&#xA;           = 100 - 5 (5%佣金) - 0 + 0&#xA;           = 95 元&#xA;      ↓&#xA;T+N 天（根据合同约定）商家账户到账 95 元&#xA;      ↓&#xA;[若发生售后]&#xA;  退款 → 用户收到退款（从平台资金池中划出）&#xA;  退款后商家结算金额相应减少&lt;/code&gt;&lt;/pre&gt;&#xA;&lt;p&gt;这个流转过程涉及：支付系统、订单系统、结算系统、商家账户系统、银行。每一个环节都需要准确的账务记录和对账机制。&lt;/p&gt;&#xA;&lt;hr&gt;&#xA;&lt;h2 id=&#34;12-2-核心账务概念&#34;&gt;12.2 核心账务概念&lt;/h2&gt;&#xA;&lt;h3 id=&#34;12-2-1-资金账户体系&#34;&gt;12.2.1 资金账户体系&lt;/h3&gt;&#xA;&lt;p&gt;电商平台通常建立多层账户体系：&lt;/p&gt;&#xA;&lt;pre&gt;&lt;code class=&#34;language-&#34;&gt;平台账户（总账）&#xA;  ├── 用户待结算账户（用户付款后，商家确认收货前的资金）&#xA;  ├── 商家可提现账户（可以提现到银行卡的资金）&#xA;  ├── 商家冻结账户（售后期间冻结，不可提现）&#xA;  ├── 平台佣金账户（平台从每笔交易中收取的佣金）&#xA;  └── 平台补贴账户（平台对商家/用户的补贴）&lt;/code&gt;&lt;/pre&gt;&#xA;&lt;h3 id=&#34;12-2-2-记账原则-复式记账&#34;&gt;12.2.2 记账原则：复式记账&lt;/h3&gt;&#xA;&lt;p&gt;参考会计的复式记账法，每笔资金变动都有对应的借方和贷方：&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

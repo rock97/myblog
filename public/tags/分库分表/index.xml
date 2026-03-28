@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>分库分表 on 程序员技术博客</title>
+    <link>http://localhost:1313/tags/%E5%88%86%E5%BA%93%E5%88%86%E8%A1%A8/</link>
+    <description>Recent content in 分库分表 on 程序员技术博客</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Sat, 28 Mar 2026 08:37:53 +0800</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/%E5%88%86%E5%BA%93%E5%88%86%E8%A1%A8/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>第十一章：分库分表与高并发</title>
+      <link>http://localhost:1313/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC12%E7%AB%A0-%E7%AC%AC%E5%8D%81%E4%B8%80%E7%AB%A0%E5%88%86%E5%BA%93%E5%88%86%E8%A1%A8%E4%B8%8E%E9%AB%98%E5%B9%B6%E5%8F%91/</link>
+      <pubDate>Sat, 28 Mar 2026 08:37:53 +0800</pubDate>
+      <guid>http://localhost:1313/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC12%E7%AB%A0-%E7%AC%AC%E5%8D%81%E4%B8%80%E7%AB%A0%E5%88%86%E5%BA%93%E5%88%86%E8%A1%A8%E4%B8%8E%E9%AB%98%E5%B9%B6%E5%8F%91/</guid>
+      <description>&lt;!-- 章节内容保持原始 HTML 结构以保留样式 --&gt;&#xA;&lt;h1 id=&#34;第十一章-分库分表与高并发&#34;&gt;第十一章：分库分表与高并发&lt;/h1&gt;&#xA;&lt;hr&gt;&#xA;&lt;h2 id=&#34;11-1-为什么需要分库分表&#34;&gt;11.1 为什么需要分库分表&lt;/h2&gt;&#xA;&lt;h3 id=&#34;11-1-1-单库的瓶颈&#34;&gt;11.1.1 单库的瓶颈&lt;/h3&gt;&#xA;&lt;p&gt;一张订单表，随着业务增长，数据量会不断膨胀：&lt;/p&gt;&#xA;&lt;pre&gt;&lt;code class=&#34;language-&#34;&gt;日均订单量：100 万笔&#xA;一年订单量：3.65 亿条&#xA;三年订单量：10.95 亿条&lt;/code&gt;&lt;/pre&gt;&#xA;&lt;p&gt;当单表数据量超过一定规模（通常 2000 万行是常说的阈值），会出现：&lt;/p&gt;&#xA;&lt;li style=&#34;margin-left:0px&#34;&gt;&lt;strong&gt;查询变慢&lt;/strong&gt;：索引树层级增加，B+Tree 高度变高，磁盘 IO 次数增多&lt;/li&gt;&#xA;&lt;li style=&#34;margin-left:0px&#34;&gt;&lt;strong&gt;写入变慢&lt;/strong&gt;：插入时维护索引的开销增大&lt;/li&gt;&#xA;&lt;li style=&#34;margin-left:0px&#34;&gt;&lt;strong&gt;表结构变更困难&lt;/strong&gt;：ALTER TABLE 在大表上可能需要几小时，期间表被锁定&lt;/li&gt;&#xA;&lt;li style=&#34;margin-left:0px&#34;&gt;&lt;strong&gt;单机磁盘容量有限&lt;/strong&gt;：超大表可能把磁盘撑满&lt;/li&gt;&#xA;&lt;p&gt;同时，单个 MySQL 实例的并发连接数和 QPS 也有上限（通常 4 核 8G 的 MySQL 约 2000-3000 QPS），大促期间数万 QPS 会把数据库打垮。&lt;/p&gt;&#xA;&lt;h3 id=&#34;11-1-2-何时需要分库分表&#34;&gt;11.1.2 何时需要分库分表&lt;/h3&gt;&#xA;&lt;p&gt;不是所有情况都需要分库分表。过早拆分会带来不必要的复杂度。判断标准：&lt;/p&gt;&#xA;&lt;table&gt;&#xA;&lt;tr&gt;&#xA;&lt;th&gt;指标&lt;/th&gt;&#xA;&lt;th&gt;建议拆分阈值&lt;/th&gt;&#xA;&lt;/tr&gt;&#xA;&lt;tr&gt;&#xA;&lt;td&gt;---&lt;/td&gt;&#xA;&lt;td&gt;---&lt;/td&gt;&#xA;&lt;/tr&gt;&#xA;&lt;tr&gt;&#xA;&lt;td&gt;单表行数&lt;/td&gt;&#xA;&lt;td&gt;&gt; 5000 万行&lt;/td&gt;&#xA;&lt;/tr&gt;&#xA;&lt;tr&gt;&#xA;&lt;td&gt;单表数据量&lt;/td&gt;&#xA;&lt;td&gt;&gt; 20GB&lt;/td&gt;&#xA;&lt;/tr&gt;&#xA;&lt;tr&gt;&#xA;&lt;td&gt;写入 QPS&lt;/td&gt;&#xA;&lt;td&gt;&gt; 5000/s（单实例）&lt;/td&gt;&#xA;&lt;/tr&gt;&#xA;&lt;tr&gt;&#xA;&lt;td&gt;读取 QPS&lt;/td&gt;&#xA;&lt;td&gt;&gt; 10000/s（主从读写分离后仍然不够）&lt;/td&gt;&#xA;&lt;/tr&gt;&#xA;&lt;/table&gt;&#xA;&lt;hr&gt;&#xA;&lt;h2 id=&#34;11-2-分片策略&#34;&gt;11.2 分片策略&lt;/h2&gt;&#xA;&lt;h3 id=&#34;11-2-1-水平分片-vs-垂直分片&#34;&gt;11.2.1 水平分片 vs 垂直分片&lt;/h3&gt;&#xA;&lt;p&gt;&lt;strong&gt;垂直分片（按列拆分）&lt;/strong&gt;：&lt;/p&gt;&#xA;&lt;p&gt;将一张宽表拆分为多张窄表，每张表包含不同的列：&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

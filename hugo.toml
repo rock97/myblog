@@ -8,16 +8,23 @@ theme = 'ananke'
   author = 'zhihuali'
   description = '分享程序员技术知识，包括电商、供应链等领域'
   featured_image = '/images/gohugo-default-sample-hero-image.jpg'
-  
-  # 代码高亮配置
+
+  # 白底黑字主题
+  background_color_class = "bg-white"
+  body_classes = "avenir bg-white"
+
+  # 文字颜色
+  text_color = "dark-gray"
+
+  # 代码高亮配置 - 使用亮色主题
   [params.highlight]
     enable = true
-    style = 'github'
+    style = 'github'  # 亮色主题代码高亮
     lineNos = true
     codeFences = true
     guessSyntax = true
-  
-  # Mermaid 流程图
+
+  # Mermaid 流程图 - 亮色主题
   [params.mermaid]
     enable = true
     theme = 'default'
@@ -27,31 +34,26 @@ theme = 'ananke'
     name = '首页'
     url = '/'
     weight = 10
-  
+
   [[menu.main]]
-    name = '电商技术'
-    url = '/categories/电商/'
+    name = '电商核心系统'
+    url = '/posts/01-电商核心系统/'
     weight = 20
-  
+
   [[menu.main]]
-    name = '供应链'
-    url = '/categories/供应链/'
+    name = '供应链系统'
+    url = '/posts/02-供应链系统/'
     weight = 30
-  
+
   [[menu.main]]
     name = '架构设计'
-    url = '/categories/架构/'
+    url = '/posts/03-架构设计/'
     weight = 40
-  
-  [[menu.main]]
-    name = '技术文章'
-    url = '/posts/'
-    weight = 50
-  
+
   [[menu.main]]
     name = '关于'
-    url = '/about/'
-    weight = 60
+    url = '/posts/04-关于/'
+    weight = 50
 
 [languages]
   [languages.zh]
@@ -72,9 +74,9 @@ theme = 'ananke'
     lineNumbersInTable = true
     noClasses = true
     noHl = false
-    style = 'github'
+    style = 'github'  # 亮色主题代码高亮
     tabWidth = 4
-  
+
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true

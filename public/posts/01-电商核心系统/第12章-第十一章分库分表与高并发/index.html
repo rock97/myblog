@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    
+    <title>第十一章：分库分表与高并发 | 程序员技术博客</title>
+    <meta name="viewport" content="width=device-width,minimum-scale=1">
+    <meta name="description" content="第十一章：分库分表与高并发 - 电商订单系统核心技术详解">
+    <meta name="generator" content="Hugo 0.159.1">
+    
+    
+    
+      <meta name="robots" content="noindex, nofollow">
+    
+    <meta name="author" content="zhihuali">
+    
+
+    
+<link rel="stylesheet" href="/ananke/css/main.min.css" >
+
+
+
+
+    
+
+
+    
+      
+
+    
+
+    
+
+    
+      <link rel="canonical" href="http://localhost:1313/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC12%E7%AB%A0-%E7%AC%AC%E5%8D%81%E4%B8%80%E7%AB%A0%E5%88%86%E5%BA%93%E5%88%86%E8%A1%A8%E4%B8%8E%E9%AB%98%E5%B9%B6%E5%8F%91/">
+    
+
+    
+    
+    <meta property="og:url" content="http://localhost:1313/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC12%E7%AB%A0-%E7%AC%AC%E5%8D%81%E4%B8%80%E7%AB%A0%E5%88%86%E5%BA%93%E5%88%86%E8%A1%A8%E4%B8%8E%E9%AB%98%E5%B9%B6%E5%8F%91/">
+  <meta property="og:site_name" content="程序员技术博客">
+  <meta property="og:title" content="第十一章：分库分表与高并发">
+  <meta property="og:description" content="第十一章：分库分表与高并发 - 电商订单系统核心技术详解">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-03-28T08:37:53+08:00">
+    <meta property="article:modified_time" content="2026-03-28T08:37:53+08:00">
+    <meta property="article:tag" content="电商">
+    <meta property="article:tag" content="分库分表">
+    <meta property="article:tag" content="高并发">
+
+  <meta itemprop="name" content="第十一章：分库分表与高并发">
+  <meta itemprop="description" content="第十一章：分库分表与高并发 - 电商订单系统核心技术详解">
+  <meta itemprop="datePublished" content="2026-03-28T08:37:53+08:00">
+  <meta itemprop="dateModified" content="2026-03-28T08:37:53+08:00">
+  <meta itemprop="wordCount" content="1117">
+  <meta itemprop="keywords" content="电商,分库分表,高并发">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="第十一章：分库分表与高并发">
+  <meta name="twitter:description" content="第十一章：分库分表与高并发 - 电商订单系统核心技术详解">
+
+	
+<link rel="stylesheet" href="/css/custom-dark.css">
+
+  </head><body class="ma0 avenir bg-white development is-page is-page page-第12章-第十一章分库分表与高并发">
+    
+  
+
+  <header>
+    <div class="bg-white">
+      <nav class="pv3 ph3 ph4-ns" role="navigation">
+  <div class="flex-l center items-center justify-between">
+    <a href="/" class="f3 fw2 hover-white white-90 dib no-underline">
+      
+        程序员技术博客
+      
+    </a>
+    <div class="flex-l items-center">
+      
+
+      
+        <ul class="pl0 mr3">
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/" title="首页 页">
+              首页
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/" title="电商核心系统 页">
+              电商核心系统
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/posts/02-%E4%BE%9B%E5%BA%94%E9%93%BE%E7%B3%BB%E7%BB%9F/" title="供应链系统 页">
+              供应链系统
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/posts/03-%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/" title="架构设计 页">
+              架构设计
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/posts/04-%E5%85%B3%E4%BA%8E/" title="关于 页">
+              关于
+            </a>
+          </li>
+          
+        </ul>
+      
+      <div class="ananke-socials"></div>
+
+    </div>
+  </div>
+</nav>
+
+    </div>
+  </header>
+
+
+
+    <main class="pb7" role="main">
+      
+  
+  <article class="flex-l mw8 center ph3 flex-wrap justify-between">
+    <header class="mt4 w-100">
+      <aside class="instapaper_ignoref b helvetica tracked ttu">
+        Posts
+      </aside><div id="sharing" class="mt3 ananke-socials"></div>
+<h1 class="f1 athelas mt3 mb1">第十一章：分库分表与高并发</h1>
+      
+      <p class="tracked">
+        <strong>
+        zhihuali</strong>
+      </p>
+      
+      
+      <time class="f6 mv4 dib tracked" datetime="2026-03-28T08:37:53&#43;08:00">三月 28, 2026</time>
+      
+
+      
+    </header>
+
+    
+    <link rel="stylesheet" href="/css/ebook-style.css">
+
+    <div class="nested-copy-line-height lh-copy serif f4 nested-links mid-gray w-two-thirds-l">
+      
+      <!-- 章节内容保持原始 HTML 结构以保留样式 -->
+<h1 id="第十一章-分库分表与高并发">第十一章：分库分表与高并发</h1>
+<hr>
+<h2 id="11-1-为什么需要分库分表">11.1 为什么需要分库分表</h2>
+<h3 id="11-1-1-单库的瓶颈">11.1.1 单库的瓶颈</h3>
+<p>一张订单表，随着业务增长，数据量会不断膨胀：</p>
+<pre><code class="language-">日均订单量：100 万笔
+一年订单量：3.65 亿条
+三年订单量：10.95 亿条</code></pre>
+<p>当单表数据量超过一定规模（通常 2000 万行是常说的阈值），会出现：</p>
+<li style="margin-left:0px"><strong>查询变慢</strong>：索引树层级增加，B+Tree 高度变高，磁盘 IO 次数增多</li>
+<li style="margin-left:0px"><strong>写入变慢</strong>：插入时维护索引的开销增大</li>
+<li style="margin-left:0px"><strong>表结构变更困难</strong>：ALTER TABLE 在大表上可能需要几小时，期间表被锁定</li>
+<li style="margin-left:0px"><strong>单机磁盘容量有限</strong>：超大表可能把磁盘撑满</li>
+<p>同时，单个 MySQL 实例的并发连接数和 QPS 也有上限（通常 4 核 8G 的 MySQL 约 2000-3000 QPS），大促期间数万 QPS 会把数据库打垮。</p>
+<h3 id="11-1-2-何时需要分库分表">11.1.2 何时需要分库分表</h3>
+<p>不是所有情况都需要分库分表。过早拆分会带来不必要的复杂度。判断标准：</p>
+<table>
+<tr>
+<th>指标</th>
+<th>建议拆分阈值</th>
+</tr>
+<tr>
+<td>---</td>
+<td>---</td>
+</tr>
+<tr>
+<td>单表行数</td>
+<td>> 5000 万行</td>
+</tr>
+<tr>
+<td>单表数据量</td>
+<td>> 20GB</td>
+</tr>
+<tr>
+<td>写入 QPS</td>
+<td>> 5000/s（单实例）</td>
+</tr>
+<tr>
+<td>读取 QPS</td>
+<td>> 10000/s（主从读写分离后仍然不够）</td>
+</tr>
+</table>
+<hr>
+<h2 id="11-2-分片策略">11.2 分片策略</h2>
+<h3 id="11-2-1-水平分片-vs-垂直分片">11.2.1 水平分片 vs 垂直分片</h3>
+<p><strong>垂直分片（按列拆分）</strong>：</p>
+<p>将一张宽表拆分为多张窄表，每张表包含不同的列：</p>
+<pre><code class="language-">order_main（热数据）：order_id, customer_id, status, payment_amount, created_at
+order_detail（冷数据）：order_id, shipping_address, buyer_remark, extra_info</code></pre>
+<p>优点：热数据行更小，缓存命中率更高</p>
+<p>缺点：查询需要 JOIN，增加复杂度</p>
+<p><strong>水平分片（按行拆分）</strong>：</p>
+<p>将同一张表的数据按某个字段分散到多个表（或多个库）：</p>
+<pre><code class="language-">order_0（order_id % 4 == 0 的订单）
+order_1（order_id % 4 == 1 的订单）
+order_2（order_id % 4 == 2 的订单）
+order_3（order_id % 4 == 3 的订单）</code></pre>
+<p>电商订单系统主要做<strong>水平分片</strong>。</p>
+<h3 id="11-2-2-分片键的选择">11.2.2 分片键的选择</h3>
+<p>分片键（Sharding Key）的选择至关重要，直接影响数据分布和查询效率。</p>
+<p><strong>原则1：分片键必须出现在绝大多数查询条件中</strong></p>
+<p>如果大量查询不带分片键，会触发全分片扫描，性能极差。</p>
+<p><strong>原则2：分片键的值应该均匀分布，避免数据倾斜</strong></p>
+<p>如果按商家 ID 分片，但有一个超级大商家，该分片的数据量远超其他分片。</p>
+<p><strong>电商订单系统的常见选择</strong>：</p>
+<table>
+<tr>
+<th>分片键</th>
+<th>优点</th>
+<th>缺点</th>
+<th>适用场景</th>
+</tr>
+<tr>
+<td>---</td>
+<td>---</td>
+<td>---</td>
+<td>---</td>
+</tr>
+<tr>
+<td>用户 ID</td>
+<td>买家查询效率高，数据均匀</td>
+<td>商家查询需要全分片扫描</td>
+<td>买家侧系统</td>
+</tr>
+<tr>
+<td>商家 ID</td>
+<td>商家查询效率高</td>
+<td>买家查询需要全分片扫描</td>
+<td>商家侧系统</td>
+</tr>
+<tr>
+<td>订单 ID</td>
+<td>单订单查询高效</td>
+<td>用户列表查询需要全分片扫描</td>
+<td>内部系统</td>
+</tr>
+<tr>
+<td>时间</td>
+<td>按时间查询高效</td>
+<td>大促期间写入热点集中在最新分片</td>
+<td>归档系统</td>
+</tr>
+</table>
+<h3 id="11-2-3-双写方案-同时满足买家和商家查询">11.2.3 双写方案：同时满足买家和商家查询</h3>
+<p>买家想查"我的所有订单"（按用户 ID），商家想查"我店铺的所有订单"（按商家 ID）。</p>
+<p>单一分片键无法同时高效支持两种查询。解决方案：<strong>双写</strong></p>
+<pre><code class="language-">下单时，同时写入两张分片表：
+  order_by_customer（按用户 ID 分片）→ 买家查询用
+  order_by_merchant（按商家 ID 分片）→ 商家查询用</code></pre>
+<p>两张表的数据完全相同，只是分片键不同。</p>
+<pre><code class="language-java">@Transactional
+public void saveOrder(OrderMain order) {
+    // 写入买家维度分片表
+    customerOrderMapper.insert(order); // 路由到 customer_id % 64 的分片
+
+    // 写入商家维度分片表
+    merchantOrderMapper.insert(order); // 路由到 merchant_id % 64 的分片
+}</code></pre>
+<p><strong>双写的问题</strong>：两次写入不在同一个数据库实例，存在部分写成功的风险。处理方式：</p>
+<li style="margin-left:0px">本地消息表：先写买家表，再发 MQ 消息异步写商家表</li>
+<li style="margin-left:0px">最终一致：允许短暂不一致，通过对账修正</li>
+<hr>
+<h2 id="11-3-分片路由实现">11.3 分片路由实现</h2>
+<h3 id="11-3-1-哈希取模路由">11.3.1 哈希取模路由</h3>
+<pre><code class="language-java">public int calcShardIndex(long shardingKey, int shardCount) {
+    return (int) (shardingKey % shardCount);
+}
+
+// 示例：用户 ID = 10001，分 64 个分片
+// 10001 % 64 = 17  → 路由到第 17 个分片</code></pre>
+<p>问题：如果以后需要扩容（从 64 分片扩到 128 分片），所有数据都需要重新路由，迁移成本极高。</p>
+<h3 id="11-3-2-一致性哈希">11.3.2 一致性哈希</h3>
+<p>一致性哈希解决了扩容时的数据迁移问题：扩容时只有部分数据需要迁移，而不是全量迁移。</p>
+<p>但实现复杂，电商场景通常选择<strong>提前规划足够多的逻辑分片数</strong>，避免扩容：</p>
+<pre><code class="language-">逻辑分片：1024 个（固定，永不增加）
+物理库：8 个 MySQL 实例（可以扩容）
+映射：1024 个逻辑分片 均匀分配到 8 个物理库
+
+扩容时：将物理库从 8 个增加到 16 个
+  只需迁移一半的逻辑分片到新库
+  不需要重新计算分片键的路由</code></pre>
+<h3 id="11-3-3-ShardingSphere-配置示例">11.3.3 ShardingSphere 配置示例</h3>
+<pre><code class="language-yaml"># ShardingSphere 分片配置
+spring:
+  shardingsphere:
+    datasource:
+      names: ds0, ds1, ds2, ds3  # 4个物理库
+    rules:
+      sharding:
+        tables:
+          order_main:
+            actual-data-nodes: ds$->{0..3}.order_main_$->{0..15}  # 4库×16表=64分片
+            table-strategy:
+              standard:
+                sharding-column: customer_id
+                sharding-algorithm-name: order-inline
+            key-generate-strategy:
+              column: id
+              key-generator-name: snowflake
+        sharding-algorithms:
+          order-inline:
+            type: INLINE
+            props:
+              algorithm-expression: order_main_$->{customer_id % 64 / 16}
+              # customer_id % 64 得到逻辑分片号(0-63)
+              # / 16 得到物理表号(0-3，即 order_main_0 到 order_main_3)
+        key-generators:
+          snowflake:
+            type: SNOWFLAKE
+            props:
+              worker-id: 123</code></pre>
+<hr>
+<h2 id="11-4-跨分片查询">11.4 跨分片查询</h2>
+<h3 id="11-4-1-跨分片查询的问题">11.4.1 跨分片查询的问题</h3>
+<p>带分片键的查询只需访问一个分片：</p>
+<pre><code class="language-sql">SELECT * FROM order_main WHERE customer_id = 10001 AND order_id = 'xxx'
+-- 直接路由到 customer_id=10001 对应的分片，高效</code></pre>
+<p>不带分片键的查询需要访问所有分片，然后合并结果：</p>
+<pre><code class="language-sql">SELECT * FROM order_main WHERE order_id = 'xxx'
+-- 需要扫描所有 64 个分片，性能极差</code></pre>
+<h3 id="11-4-2-跨分片排序分页">11.4.2 跨分片排序分页</h3>
+<p>运营后台经常需要"查询所有订单，按时间降序，取第 2 页（每页 20 条）"：</p>
+<pre><code class="language-sql">SELECT * FROM order_main ORDER BY created_at DESC LIMIT 20 OFFSET 20</code></pre>
+<p>在 64 个分片上执行时，ShardingSphere 实际上会对每个分片执行：</p>
+<pre><code class="language-sql">SELECT * FROM order_main_X ORDER BY created_at DESC LIMIT 40  -- 取 offset+limit 条</code></pre>
+<p>然后在内存中合并 64 × 40 = 2560 条数据，排序后取第 21-40 条。</p>
+<p>这就是<strong>深度分页问题</strong>：页码越大，需要从每个分片取出的数据越多，内存压力越大。</p>
+<p><strong>解决方案</strong>：</p>
+<p>1. <strong>限制深度分页</strong>：禁止跳页，只允许"下一页"（游标分页）</p>
+<p>2. <strong>ES 全文索引</strong>：将查询走 ES，只用分片表做精确查询</p>
+<p>3. <strong>二次查询</strong>：先查出每个分片的边界值，再精确查询</p>
+<h3 id="11-4-3-全局-ID-查询">11.4.3 全局 ID 查询</h3>
+<p>有时需要用订单号（非分片键）查询订单。解决方案：</p>
+<p><strong>方案A：订单号中嵌入路由信息</strong></p>
+<pre><code class="language-">订单号 = 时间戳(10位) + 分片序号(2位) + 序列号(6位)
+         20241201143022      17         001234
+
+查询时解析分片序号：17 → 第 17 个分片</code></pre>
+<p><strong>方案B：路由表</strong></p>
+<p>建立 <code>order_id → shard_id</code> 的路由表：</p>
+<pre><code class="language-sql">CREATE TABLE order_id_mapping (
+    order_id    VARCHAR(32) NOT NULL PRIMARY KEY,
+    shard_id    INT         NOT NULL,
+    customer_id BIGINT      NOT NULL
+) COMMENT='订单路由表';</code></pre>
+<p>查询时先查路由表得到 <code>customer_id</code>，再用 <code>customer_id</code> 路由到正确分片。</p>
+<hr>
+<h2 id="11-5-读写分离">11.5 读写分离</h2>
+<h3 id="11-5-1-基本架构">11.5.1 基本架构</h3>
+<pre><code class="language-">写请求（INSERT/UPDATE/DELETE）→ 主库（Master）
+读请求（SELECT）→ 从库（Slave，多个）
+
+主库同步数据到从库（MySQL Binlog 复制）</code></pre>
+<p>配置示例（ShardingSphere）：</p>
+<pre><code class="language-yaml">rules:
+  readwrite-splitting:
+    data-sources:
+      ds0:
+        type: Static
+        props:
+          write-data-source-name: ds0-master
+          read-data-source-names: ds0-slave1, ds0-slave2
+        load-balancer-name: round-robin
+    load-balancers:
+      round-robin:
+        type: ROUND_ROBIN</code></pre>
+<h3 id="11-5-2-主从延迟问题">11.5.2 主从延迟问题</h3>
+<p>主库写入后，数据同步到从库有延迟（通常 10ms-500ms，极端情况下可达几秒）。</p>
+<p>这会导致：用户刚提交订单（写主库），立即查询订单列表（读从库），可能看不到刚创建的订单。</p>
+<p><strong>处理策略</strong>：</p>
+<p>1. <strong>强制走主库</strong>：对实时性要求高的查询（如支付后查询订单状态），强制走主库</p>
+<pre><code class="language-java">// ShardingSphere hint 方式强制走主库
+HintManager.getInstance().setWriteRouteOnly();
+OrderMain order = orderMapper.selectByOrderId(orderId);
+HintManager.clear();</code></pre>
+<p>2. <strong>双写缓存</strong>：写入主库后，同时将结果写入 Redis，读取时先查 Redis</p>
+<p>3. <strong>接受延迟</strong>：对时效性要求不高的查询（如历史订单列表），接受数秒延迟</p>
+<hr>
+<h2 id="11-6-大促高峰应对">11.6 大促高峰应对</h2>
+<h3 id="11-6-1-限流">11.6.1 限流</h3>
+<p><strong>令牌桶算法</strong>：</p>
+<pre><code class="language-java">// Guava RateLimiter 实现令牌桶
+RateLimiter rateLimiter = RateLimiter.create(1000); // 每秒 1000 个令牌
+
+public OrderCreateResponse createOrder(OrderCreateRequest request) {
+    if (!rateLimiter.tryAcquire(100, TimeUnit.MILLISECONDS)) {
+        return OrderCreateResponse.fail(TOO_MANY_REQUESTS, "系统繁忙，请稍后重试");
+    }
+    return doCreateOrder(request);
+}</code></pre>
+<p>分布式限流（基于 Redis）：</p>
+<pre><code class="language-lua">-- Lua 脚本：滑动窗口限流
+local key = KEYS[1]
+local window = tonumber(ARGV[1])  -- 时间窗口（秒）
+local limit = tonumber(ARGV[2])   -- 限制次数
+local now = tonumber(ARGV[3])     -- 当前时间戳
+
+redis.call('ZREMRANGEBYSCORE', key, 0, now - window * 1000)
+local count = redis.call('ZCARD', key)
+if count < limit then
+    redis.call('ZADD', key, now, now)
+    redis.call('EXPIRE', key, window)
+    return 1  -- 允许
+else
+    return 0  -- 拒绝
+end</code></pre>
+<h3 id="11-6-2-熔断与降级">11.6.2 熔断与降级</h3>
+<p><strong>熔断</strong>（Circuit Breaker）：当下游服务错误率过高时，主动停止调用，避免雪崩：</p>
+<pre><code class="language-java">// Resilience4j 熔断器配置
+CircuitBreakerConfig config = CircuitBreakerConfig.custom()
+    .failureRateThreshold(50)              // 失败率超过 50% 触发熔断
+    .waitDurationInOpenState(Duration.ofSeconds(30)) // 熔断后等待 30 秒再半开
+    .slidingWindowSize(10)                 // 统计最近 10 次请求
+    .build();
+
+CircuitBreaker circuitBreaker = CircuitBreaker.of("inventoryService", config);
+
+// 使用熔断器包装调用
+Supplier<Boolean> decoratedSupplier = CircuitBreaker
+    .decorateSupplier(circuitBreaker, () -> inventoryService.deductStock(skuId, 1));</code></pre>
+<p><strong>降级</strong>：当核心功能不可用时，返回降级数据（如库存显示"有货"但不做精确校验）：</p>
+<pre><code class="language-java">public boolean deductStock(long skuId, int quantity) {
+    try {
+        return inventoryService.deductStock(skuId, quantity);
+    } catch (Exception e) {
+        // 降级：记录降级日志，返回乐观结果（允许下单，事后对账）
+        log.warn("库存服务降级，乐观下单: skuId={}", skuId);
+        degradeMetrics.increment("inventory.degrade");
+        return true; // 允许继续下单
+    }
+}</code></pre>
+<h3 id="11-6-3-热点数据处理">11.6.3 热点数据处理</h3>
+<p><strong>场景</strong>：大促期间，同一个商品被数万人同时下单，该商品的库存 Key 在 Redis 中成为热点，单个 Redis 节点的网络带宽被打满。</p>
+<p><strong>解决方案：本地缓存</strong></p>
+<pre><code class="language-java">// Caffeine 本地缓存：减少 Redis 热点 Key 的访问压力
+private LoadingCache<Long, Integer> localStockCache = Caffeine.newBuilder()
+    .expireAfterWrite(1, TimeUnit.SECONDS) // 1秒过期（接受轻微延迟）
+    .maximumSize(10000)
+    .build(skuId -> redisTemplate.opsForValue().get("inventory:" + skuId));
+
+public int getStock(long skuId) {
+    return localStockCache.get(skuId); // 优先读本地缓存
+}</code></pre>
+<p>本地缓存 + Redis 的组合，可以将 Redis 的访问压力降低 10-100 倍。</p>
+<h3 id="11-6-4-流量预热">11.6.4 流量预热</h3>
+<p>大促开始前，分批放量，避免瞬间流量冲击：</p>
+<pre><code class="language-">00:00:00 - 正式开始，放行 20% 流量
+00:00:30 - 放行 50% 流量
+00:01:00 - 放行 100% 流量</code></pre>
+<pre><code class="language-java">// 基于时间的流量比例控制
+public boolean isAllowed(String activity) {
+    long elapsed = System.currentTimeMillis() - activityStartTime;
+    double allowRatio;
+    if (elapsed < 30000) {
+        allowRatio = 0.2; // 前30秒：20%
+    } else if (elapsed < 60000) {
+        allowRatio = 0.5; // 30-60秒：50%
+    } else {
+        allowRatio = 1.0; // 60秒后：100%
+    }
+    return Math.random() < allowRatio;
+}</code></pre>
+<hr>
+<h2 id="11-7-数据迁移方案">11.7 数据迁移方案</h2>
+<h3 id="11-7-1-分库分表的数据迁移">11.7.1 分库分表的数据迁移</h3>
+<p>当系统从单库迁移到分库分表时，需要在不停服的情况下迁移数据：</p>
+<pre><code class="language-">阶段1：双写
+  - 新代码部署，所有写操作同时写入旧库和新分片库
+  - 旧库仍是读取的主要来源
+
+阶段2：数据同步
+  - 将历史数据从旧库同步到新分片库
+  - 使用增量同步追平实时数据
+
+阶段3：读切换
+  - 验证新分片库数据一致性
+  - 逐步将读流量切换到新分片库（灰度：1% → 10% → 100%）
+
+阶段4：停写旧库
+  - 读流量全部切换到新库后
+  - 停止向旧库写入
+
+阶段5：旧库下线
+  - 保留旧库一段时间（作为备份）
+  - 确认无问题后下线</code></pre>
+<h3 id="11-7-2-双写一致性保障">11.7.2 双写一致性保障</h3>
+<p>双写期间，如何保证新旧库数据一致？</p>
+<pre><code class="language-java">@Transactional
+public void saveOrder(OrderMain order) {
+    // 写旧库（单表）
+    legacyOrderMapper.insert(order);
+
+    // 写新分片库（异步，通过 MQ 保证最终一致）
+    outboxMapper.insert(new OutboxMessage("ORDER_CREATED", JSON.toJSONString(order)));
+}
+
+// MQ 消费者：同步数据到新分片库
+@RocketMQMessageListener(topic = "order.sync")
+public class OrderSyncConsumer implements RocketMQListener<String> {
+    @Override
+    public void onMessage(String payload) {
+        OrderMain order = JSON.parseObject(payload, OrderMain.class);
+        shardedOrderMapper.insertOrUpdate(order); // 幂等写入
+    }
+}</code></pre>
+<hr>
+<h2 id="11-8-大厂方案对比">11.8 大厂方案对比</h2>
+<h3 id="11-8-1-阿里-TDDL-分布式数据库">11.8.1 阿里：TDDL + 分布式数据库</h3>
+<p>阿里自研了 TDDL（Taobao Distributed Data Layer），是 ShardingSphere 的前身和竞争对手。</p>
+<p>阿里目前正在推广 <strong>OceanBase</strong>（自研的分布式关系数据库）：</p>
+<li style="margin-left:0px">天然支持水平扩展，不需要手动分库分表</li>
+<li style="margin-left:0px">兼容 MySQL 协议，迁移成本低</li>
+<li style="margin-left:0px">支持强一致的分布式事务</li>
+<p>双十一考验：OceanBase 在 2021 年双十一峰值处理 6100 万次/秒的数据库操作。</p>
+<h3 id="11-8-2-京东-JimDB">11.8.2 京东：JimDB</h3>
+<p>京东自研了 JimDB（分布式 KV 存储）用于存储订单状态等热点数据，MySQL 只存冷数据。</p>
+<p>关键设计：</p>
+<li style="margin-left:0px">订单的最新状态存 JimDB（高性能读写）</li>
+<li style="margin-left:0px">订单的完整历史存 MySQL（持久化，可查询）</li>
+<li style="margin-left:0px">通过 MQ 保证 JimDB 和 MySQL 的最终一致</li>
+<h3 id="11-8-3-拼多多-MySQL-分库-ES">11.8.3 拼多多：MySQL 分库 + ES</h3>
+<p>拼多多的方案相对简单直接：</p>
+<li style="margin-left:0px">MySQL 做分库分表（按用户 ID 分 1024 个逻辑库）</li>
+<li style="margin-left:0px">Elasticsearch 做全文检索和复杂查询</li>
+<li style="margin-left:0px">Redis 做缓存</li>
+<p>不自研框架，直接使用开源方案。这符合拼多多"简单有效"的技术文化。</p>
+<h3 id="11-8-4-字节-ByteNeo-自研-NewSQL">11.8.4 字节：ByteNeo（自研 NewSQL）</h3>
+<p>字节跳动在内部推广 <strong>ByteNeo</strong>（基于 TiDB 改造的 NewSQL）：</p>
+<li style="margin-left:0px">与 TiDB 类似，分布式原生，不需要分库分表</li>
+<li style="margin-left:0px">针对字节的业务场景做了大量优化</li>
+<li style="margin-left:0px">抖音电商、今日头条等业务都在迁移中</li>
+<hr>
+<h2 id="11-9-踩坑经验">11.9 踩坑经验</h2>
+<h3 id="11-9-1-分片键选择错误导致数据倾斜">11.9.1 分片键选择错误导致数据倾斜</h3>
+<p><strong>场景</strong>：按城市 ID 分片，但某一线城市（北京/上海）的订单量是其他城市的 10 倍，导致对应分片数据量远超其他分片，成为性能瓶颈。</p>
+<p><strong>解决方案</strong>：</p>
+<li style="margin-left:0px">分片键选择<strong>用户 ID</strong> 而不是城市 ID（用户 ID 通常是均匀分布的）</li>
+<li style="margin-left:0px">已经部署的情况下，对热点分片做进一步拆分（1 个分片 → 4 个）</li>
+<h3 id="11-9-2-分库分表后跨分片-JOIN">11.9.2 分库分表后跨分片 JOIN</h3>
+<p><strong>场景</strong>：查询订单详情，需要 JOIN 订单表和收货地址表。订单按用户 ID 分片，地址表不分片，JOIN 可以直接执行。但如果地址表也分片了，就无法直接 JOIN。</p>
+<p><strong>解决方案</strong>：</p>
+<p>1. <strong>冗余存储</strong>：在订单表中冗余存储收货地址（快照），不依赖 JOIN</p>
+<p>2. <strong>应用层 JOIN</strong>：先查订单，拿到地址 ID，再查地址表，在应用层合并</p>
+<h3 id="11-9-3-分布式-ID-重复">11.9.3 分布式 ID 重复</h3>
+<p><strong>场景</strong>：多个服务实例同时运行雪花算法，机器 ID 配置相同，导致生成的 ID 重复。</p>
+<p><strong>解决方案</strong>：</p>
+<li style="margin-left:0px">机器 ID 从配置中心动态获取，不硬编码</li>
+<li style="margin-left:0px">每个实例启动时，向注册中心申请唯一的机器 ID</li>
+<li style="margin-left:0px">使用 Redis 原子递增分配机器 ID：<code>INCR snowflake:machine-id</code></li>
+<h3 id="11-9-4-分页查询的性能陷阱">11.9.4 分页查询的性能陷阱</h3>
+<p><strong>场景</strong>：商家后台查询"所有订单，按时间倒序，第 1000 页，每页 20 条"：</p>
+<pre><code class="language-sql">SELECT * FROM order_by_merchant WHERE merchant_id = 1001
+ORDER BY created_at DESC LIMIT 20 OFFSET 19980</code></pre>
+<p>MySQL 在执行 OFFSET 时，会扫描并丢弃前 19980 条数据，性能很差。</p>
+<p><strong>解决方案</strong>：使用游标分页（基于上次返回的最后一条记录的 ID）：</p>
+<pre><code class="language-sql">-- 第一页
+SELECT * FROM order_by_merchant WHERE merchant_id = 1001
+ORDER BY id DESC LIMIT 20;
+-- 返回最后一条的 id = 12345
+
+-- 第二页（用上一页最后一条 id 作为游标）
+SELECT * FROM order_by_merchant WHERE merchant_id = 1001 AND id < 12345
+ORDER BY id DESC LIMIT 20;</code></pre>
+<p>这样每次查询都走索引，不需要扫描大量数据。</p>
+<hr>
+<h2 id="章节小结">章节小结</h2>
+<p>本章系统讲解了分库分表与高并发：</p>
+<li style="margin-left:0px"><strong>何时分片</strong>：单表超 5000 万行或写入 QPS 超 5000 才考虑</li>
+<li style="margin-left:0px"><strong>分片键</strong>：买家系统按用户 ID，商家系统按商家 ID，双写满足两端查询</li>
+<li style="margin-left:0px"><strong>跨分片查询</strong>：ES 辅助，订单号中嵌入路由信息，禁止深度分页</li>
+<li style="margin-left:0px"><strong>读写分离</strong>：主库写、从库读，主从延迟用双写缓存或强制主库查询解决</li>
+<li style="margin-left:0px"><strong>大促应对</strong>：令牌桶限流、熔断降级、本地缓存降低 Redis 热点压力、流量预热</li>
+<li style="margin-left:0px"><strong>数据迁移</strong>：双写 + 灰度切流 + 验证一致性的标准迁移流程</li>
+<p>核心原则：<strong>分片键一旦选定很难更改，提前规划足够多的逻辑分片数，物理扩容时只需迁移部分逻辑分片</strong>。</p>
+<p><strong>下一章</strong>：对账与资金清结算——钱从用户口袋到商家账户，经历了哪些账务旅程？</p>
+<hr>
+<p><em>第十一章完</em></p>
+<hr>
+<ul class="pa0">
+  
+   <li class="list di">
+     <a href="/tags/%E7%94%B5%E5%95%86/" class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">电商</a>
+   </li>
+  
+   <li class="list di">
+     <a href="/tags/%E5%88%86%E5%BA%93%E5%88%86%E8%A1%A8/" class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">分库分表</a>
+   </li>
+  
+   <li class="list di">
+     <a href="/tags/%E9%AB%98%E5%B9%B6%E5%8F%91/" class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">高并发</a>
+   </li>
+  
+</ul>
+
+
+      
+    </div><aside class="w-30-l mt6-l"><div class="bg-light-gray pa3 nested-list-reset nested-copy-line-height nested-links">
+    <p class="f5 b mb3">这个posts中有</p>
+      <nav id="TableOfContents"></nav>
+  </div>
+
+
+
+
+  <div class="bg-light-gray pa3 nested-list-reset nested-copy-line-height nested-links">
+    <p class="f5 b mb3">相关內容</p>
+    <ul class="pa0 list">
+	   
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC1%E7%AB%A0-%E7%94%B5%E5%95%86%E8%AE%A2%E5%8D%95%E7%B3%BB%E7%BB%9F/">电商订单系统</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC2%E7%AB%A0-%E7%AC%AC%E4%B8%80%E7%AB%A0%E7%94%B5%E5%95%86%E8%AE%A2%E5%8D%95%E7%B3%BB%E7%BB%9F%E6%A6%82%E8%AE%BA/">第一章：电商订单系统概论</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC8%E7%AB%A0-%E7%AC%AC%E4%B8%83%E7%AB%A0%E7%89%A9%E6%B5%81%E4%B8%8E%E5%B1%A5%E7%BA%A6/">第七章：物流与履约</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC4%E7%AB%A0-%E7%AC%AC%E4%B8%89%E7%AB%A0%E8%B4%AD%E7%89%A9%E8%BD%A6%E4%B8%8E%E7%BB%93%E7%AE%97/">第三章：购物车与结算</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC10%E7%AB%A0-%E7%AC%AC%E4%B9%9D%E7%AB%A0%E4%BF%83%E9%94%80%E4%B8%8E%E8%90%A5%E9%94%80%E7%B3%BB%E7%BB%9F/">第九章：促销与营销系统</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC3%E7%AB%A0-%E7%AC%AC%E4%BA%8C%E7%AB%A0%E5%95%86%E5%93%81%E4%B8%8E-sku-%E4%BD%93%E7%B3%BB/">第二章：商品与 SKU 体系</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC6%E7%AB%A0-%E7%AC%AC%E4%BA%94%E7%AB%A0%E6%94%AF%E4%BB%98%E7%B3%BB%E7%BB%9F%E4%B8%8E%E5%AF%B9%E8%B4%A6/">第五章：支付系统与对账</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC9%E7%AB%A0-%E7%AC%AC%E5%85%AB%E7%AB%A0%E5%94%AE%E5%90%8E%E4%B8%8E%E9%80%86%E5%90%91%E6%B5%81%E7%A8%8B/">第八章：售后与逆向流程</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC7%E7%AB%A0-%E7%AC%AC%E5%85%AD%E7%AB%A0%E5%BA%93%E5%AD%98%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1/">第六章：库存系统设计</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC13%E7%AB%A0-%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%E5%AF%B9%E8%B4%A6%E4%B8%8E%E8%B5%84%E9%87%91%E6%B8%85%E7%BB%93%E7%AE%97/">第十二章：对账与资金清结算</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC11%E7%AB%A0-%E7%AC%AC%E5%8D%81%E7%AB%A0%E8%AE%A2%E5%8D%95%E7%8A%B6%E6%80%81%E6%9C%BA%E8%AE%BE%E8%AE%A1/">第十章：订单状态机设计</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC5%E7%AB%A0-%E7%AC%AC%E5%9B%9B%E7%AB%A0%E8%AE%A2%E5%8D%95%E5%88%9B%E5%BB%BA%E4%B8%8E%E5%B9%82%E7%AD%89/">第四章：订单创建与幂等</a>
+        </li>
+	    
+    </ul>
+</div>
+
+</aside></article>
+
+    </main>
+    <footer class="bg-white bottom-0 w-100 pa3" role="contentinfo">
+  <div class="flex justify-between">
+  <a class="f4 fw4 hover-white white-70 dn dib-ns pv2 ph3 no-underline" href="http://localhost:1313/" >
+    &copy;  程序员技术博客 2026 
+  </a>
+    <div><div class="ananke-socials"></div>
+</div>
+  </div>
+</footer>
+
+  </body>
+</html>

@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    
+    <title>第一章：电商订单系统概论 | 程序员技术博客</title>
+    <meta name="viewport" content="width=device-width,minimum-scale=1">
+    <meta name="description" content="第一章：电商订单系统概论 - 电商订单系统核心技术详解">
+    <meta name="generator" content="Hugo 0.159.1">
+    
+    
+    
+      <meta name="robots" content="noindex, nofollow">
+    
+    <meta name="author" content="zhihuali">
+    
+
+    
+<link rel="stylesheet" href="/ananke/css/main.min.css" >
+
+
+
+
+    
+
+
+    
+      
+
+    
+
+    
+
+    
+      <link rel="canonical" href="http://localhost:1313/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC2%E7%AB%A0-%E7%AC%AC%E4%B8%80%E7%AB%A0%E7%94%B5%E5%95%86%E8%AE%A2%E5%8D%95%E7%B3%BB%E7%BB%9F%E6%A6%82%E8%AE%BA/">
+    
+
+    
+    
+    <meta property="og:url" content="http://localhost:1313/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC2%E7%AB%A0-%E7%AC%AC%E4%B8%80%E7%AB%A0%E7%94%B5%E5%95%86%E8%AE%A2%E5%8D%95%E7%B3%BB%E7%BB%9F%E6%A6%82%E8%AE%BA/">
+  <meta property="og:site_name" content="程序员技术博客">
+  <meta property="og:title" content="第一章：电商订单系统概论">
+  <meta property="og:description" content="第一章：电商订单系统概论 - 电商订单系统核心技术详解">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-03-28T08:37:53+08:00">
+    <meta property="article:modified_time" content="2026-03-28T08:37:53+08:00">
+    <meta property="article:tag" content="电商">
+    <meta property="article:tag" content="订单系统">
+
+  <meta itemprop="name" content="第一章：电商订单系统概论">
+  <meta itemprop="description" content="第一章：电商订单系统概论 - 电商订单系统核心技术详解">
+  <meta itemprop="datePublished" content="2026-03-28T08:37:53+08:00">
+  <meta itemprop="dateModified" content="2026-03-28T08:37:53+08:00">
+  <meta itemprop="wordCount" content="812">
+  <meta itemprop="keywords" content="电商,订单系统">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="第一章：电商订单系统概论">
+  <meta name="twitter:description" content="第一章：电商订单系统概论 - 电商订单系统核心技术详解">
+
+	
+<link rel="stylesheet" href="/css/custom-dark.css">
+
+  </head><body class="ma0 avenir bg-white development is-page is-page page-第2章-第一章电商订单系统概论">
+    
+  
+
+  <header>
+    <div class="bg-white">
+      <nav class="pv3 ph3 ph4-ns" role="navigation">
+  <div class="flex-l center items-center justify-between">
+    <a href="/" class="f3 fw2 hover-white white-90 dib no-underline">
+      
+        程序员技术博客
+      
+    </a>
+    <div class="flex-l items-center">
+      
+
+      
+        <ul class="pl0 mr3">
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/" title="首页 页">
+              首页
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/" title="电商核心系统 页">
+              电商核心系统
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/posts/02-%E4%BE%9B%E5%BA%94%E9%93%BE%E7%B3%BB%E7%BB%9F/" title="供应链系统 页">
+              供应链系统
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/posts/03-%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/" title="架构设计 页">
+              架构设计
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/posts/04-%E5%85%B3%E4%BA%8E/" title="关于 页">
+              关于
+            </a>
+          </li>
+          
+        </ul>
+      
+      <div class="ananke-socials"></div>
+
+    </div>
+  </div>
+</nav>
+
+    </div>
+  </header>
+
+
+
+    <main class="pb7" role="main">
+      
+  
+  <article class="flex-l mw8 center ph3 flex-wrap justify-between">
+    <header class="mt4 w-100">
+      <aside class="instapaper_ignoref b helvetica tracked ttu">
+        Posts
+      </aside><div id="sharing" class="mt3 ananke-socials"></div>
+<h1 class="f1 athelas mt3 mb1">第一章：电商订单系统概论</h1>
+      
+      <p class="tracked">
+        <strong>
+        zhihuali</strong>
+      </p>
+      
+      
+      <time class="f6 mv4 dib tracked" datetime="2026-03-28T08:37:53&#43;08:00">三月 28, 2026</time>
+      
+
+      
+    </header>
+
+    
+    <link rel="stylesheet" href="/css/ebook-style.css">
+
+    <div class="nested-copy-line-height lh-copy serif f4 nested-links mid-gray w-two-thirds-l">
+      
+      <!-- 章节内容保持原始 HTML 结构以保留样式 -->
+<h1 id="第一章-电商订单系统概论">第一章：电商订单系统概论</h1>
+<hr>
+<h2 id="1-1-什么是订单系统">1.1 什么是订单系统</h2>
+<p>订单，是电商平台的核心资产。它不是一张简单的"购买记录"，而是连接用户、商家、平台、物流、支付、资金等所有参与方的<strong>契约凭证</strong>。</p>
+<p>一个订单的生命，从用户点击"立即购买"开始，历经支付、履约、收货、售后，直到资金清结算完成，才算真正终结。这条链路短则几分钟（数字商品），长则数月（跨境大件）。</p>
+<p>对程序员来说，订单系统是电商技术栈中<strong>复杂度最高、改动风险最大</strong>的模块之一，原因在于：</p>
+<li style="margin-left:0px"><strong>状态多</strong>：一张订单可能经历十几个状态流转，任何一步出错都可能导致资损</li>
+<li style="margin-left:0px"><strong>参与方多</strong>：用户、商家、平台、支付公司、物流公司、银行，每一方都有自己的系统和数据</li>
+<li style="margin-left:0px"><strong>一致性要求高</strong>：库存扣减、支付扣款、订单创建必须原子性，否则出现超卖或重复扣款</li>
+<li style="margin-left:0px"><strong>并发量大</strong>：大促期间秒级百万笔订单，系统稳定性要求极高</li>
+<hr>
+<h2 id="1-2-国内主流平台的订单架构演进">1.2 国内主流平台的订单架构演进</h2>
+<h3 id="1-2-1-阿里巴巴-从单体到中台">1.2.1 阿里巴巴：从单体到中台</h3>
+<p>阿里早期的订单系统（2003-2010）是一个典型的单体架构，订单、支付、库存、物流全都在一个应用里。随着业务爆炸式增长，这个系统逐渐不堪重负。</p>
+<p><strong>第一阶段（2010-2015）：垂直拆分</strong></p>
+<p>阿里将订单系统按业务线拆分：淘宝、天猫、聚划算各自有独立的订单服务。这解决了单点瓶颈，但带来了<strong>数据孤岛</strong>问题——同一个用户在不同业务线的订单无法统一查询。</p>
+<p><strong>第二阶段（2015-2020）：交易中台</strong></p>
+<p>阿里推出"交易中台"，将各业务线的公共能力（订单创建、支付、履约）抽象为平台服务，各业务线只需关注差异化逻辑。核心理念是<strong>"大中台，小前台"</strong>。</p>
+<p>交易中台的核心模型是<strong>主子单结构</strong>：</p>
+<pre><code class="language-">主单（MainOrder）
+  ├── 子单A（来自商家A的商品）
+  ├── 子单B（来自商家B的商品）
+  └── 子单C（来自商家C的商品）</code></pre>
+<p>用户下一个包含多个商家商品的订单，系统自动拆成多个子单，每个子单对应一个商家的履约。支付在主单层面完成，物流、售后在子单层面独立处理。</p>
+<p><strong>第三阶段（2020至今）：云原生与实时</strong></p>
+<p>阿里订单系统全面上云，引入实时数仓，订单数据的分析延迟从小时级降低到秒级。同时引入 Flink 做实时风控和库存预警。</p>
+<hr>
+<h3 id="1-2-2-京东-自营模式的履约核心">1.2.2 京东：自营模式的履约核心</h3>
+<p>京东与阿里最大的区别在于<strong>自营仓储物流</strong>。这使得京东的订单系统天然地与仓储系统深度耦合。</p>
+<p>京东订单的特殊之处：</p>
+<p>1. <strong>库存与仓库强绑定</strong>：下单时不仅要锁定库存，还要确定从哪个仓发货（就近原则）</p>
+<p>2. <strong>拣货单（Pick List）</strong>：订单创建后，系统自动生成仓库拣货指令</p>
+<p>3. <strong>运单（Waybill）前置</strong>：京东在配送员上门前就生成运单号，用户可实时追踪</p>
+<p>京东的"211限时达"本质上是一个<strong>时效承诺引擎</strong>：系统在用户下单时，根据库存位置、当前运力、目的地，实时计算能否承诺当日达/次日达，并将这个承诺写入订单。</p>
+<hr>
+<h3 id="1-2-3-拼多多-极简与社交裂变">1.2.3 拼多多：极简与社交裂变</h3>
+<p>拼多多的订单系统设计哲学是<strong>极简</strong>。相比阿里的复杂中台，拼多多早期的订单链路极其简洁，这是其能快速迭代的核心原因。</p>
+<p>拼多多的核心创新是<strong>团购订单</strong>：</p>
+<pre><code class="language-">普通订单：用户 → 下单 → 支付 → 完成
+团购订单：用户A发起拼团 → 等待用户B加入 → 凑齐人数 → 所有人同时支付 → 完成</code></pre>
+<p>这带来了复杂的状态问题：一个团购订单在凑团期间处于"虚拟支付"状态——用户已经承诺支付，但资金尚未真正划转。系统需要处理<strong>拼团超时未成团</strong>的退款场景。</p>
+<p><strong>多多买菜</strong>的出现，让拼多多的订单系统新增了<strong>预售+自提</strong>模式，订单生命周期引入了"待核销"状态。</p>
+<hr>
+<h3 id="1-2-4-字节跳动-抖音电商-内容驱动的订单">1.2.4 字节跳动（抖音电商）：内容驱动的订单</h3>
+<p>抖音电商的订单有其独特性：用户通常在<strong>观看直播或短视频时</strong>产生购买冲动，这导致：</p>
+<p>1. <strong>转化路径极短</strong>：从看到商品到下单可能只有 3 秒</p>
+<p>2. <strong>流量脉冲极大</strong>：头部主播开播瞬间，单品可能在 1 分钟内产生百万订单</p>
+<p>3. <strong>内容与订单强关联</strong>：订单需要记录来自哪个视频/直播间，用于分佣结算</p>
+<p>抖音电商引入了<strong>达人佣金单</strong>的概念——每笔订单对应一笔或多笔佣金记录，在订单确认收货后触发结算。这是传统货架电商不具备的。</p>
+<hr>
+<h2 id="1-3-订单系统的核心概念">1.3 订单系统的核心概念</h2>
+<p>在深入技术细节前，先建立统一的概念体系。</p>
+<h3 id="1-3-1-订单的分类">1.3.1 订单的分类</h3>
+<p>按<strong>创建来源</strong>：</p>
+<table>
+<tr>
+<th>类型</th>
+<th>说明</th>
+<th>典型场景</th>
+</tr>
+<tr>
+<td>---</td>
+<td>---</td>
+<td>---</td>
+</tr>
+<tr>
+<td>正向订单</td>
+<td>用户主动购买产生</td>
+<td>正常购物</td>
+</tr>
+<tr>
+<td>逆向订单</td>
+<td>售后退货退款产生</td>
+<td>退货退款</td>
+</tr>
+<tr>
+<td>系统订单</td>
+<td>系统自动创建</td>
+<td>补发货、赔偿</td>
+</tr>
+</table>
+<p>按<strong>业务模型</strong>：</p>
+<table>
+<tr>
+<th>类型</th>
+<th>说明</th>
+<th>典型平台</th>
+</tr>
+<tr>
+<td>---</td>
+<td>---</td>
+<td>---</td>
+</tr>
+<tr>
+<td>实物订单</td>
+<td>需要物流配送的商品</td>
+<td>全平台</td>
+</tr>
+<tr>
+<td>虚拟订单</td>
+<td>数字商品，即时核销</td>
+<td>视频会员、游戏充值</td>
+</tr>
+<tr>
+<td>预售订单</td>
+<td>先付款后生产/发货</td>
+<td>定制、农产品预售</td>
+</tr>
+<tr>
+<td>团购订单</td>
+<td>多人参与的订单</td>
+<td>拼多多</td>
+</tr>
+<tr>
+<td>本地生活订单</td>
+<td>到店消费/核销</td>
+<td>美团、饿了么</td>
+</tr>
+</table>
+<p>按<strong>支付状态</strong>：</p>
+<table>
+<tr>
+<th>状态</th>
+<th>含义</th>
+</tr>
+<tr>
+<td>---</td>
+<td>---</td>
+</tr>
+<tr>
+<td>待付款</td>
+<td>订单已创建，等待支付</td>
+</tr>
+<tr>
+<td>已付款</td>
+<td>支付成功，等待履约</td>
+</tr>
+<tr>
+<td>已关闭</td>
+<td>超时未付款或取消</td>
+</tr>
+</table>
+<hr>
+<h3 id="1-3-2-主单与子单">1.3.2 主单与子单</h3>
+<p>这是现代电商订单系统最重要的概念之一。</p>
+<p><strong>为什么需要主子单结构？</strong></p>
+<p>假设用户在一次购物中买了 A 商家的手机和 B 商家的手机壳。这是一笔支付，但需要两个商家分别发货，且售后也要独立处理。</p>
+<pre><code class="language-">用户视角：我买了一个订单，花了 1000 元
+商家A视角：我有一笔 899 元的手机订单需要发货
+商家B视角：我有一笔 101 元的手机壳订单需要发货</code></pre>
+<p>主子单结构完美解决了这个问题：</p>
+<pre><code class="language-">主单 #20241201001
+  ├── 支付金额：1000元（主单层面统一支付）
+  ├── 子单 #20241201001-1（商家A）
+  │     ├── 商品：iPhone 15
+  │     ├── 金额：899元
+  │     └── 状态：待发货
+  └── 子单 #20241201001-2（商家B）
+        ├── 商品：手机壳
+        ├── 金额：101元
+        └── 状态：已发货</code></pre>
+<p><strong>主单负责</strong>：支付、优惠券核销、整体金额计算</p>
+<p><strong>子单负责</strong>：履约、物流跟踪、售后、商家结算</p>
+<hr>
+<h3 id="1-3-3-订单号的设计">1.3.3 订单号的设计</h3>
+<p>订单号是订单的唯一标识，看似简单，实则大有讲究。</p>
+<p><strong>不好的设计</strong>：用数据库自增 ID 作为订单号</p>
+<p>问题：</p>
+<li style="margin-left:0px">暴露业务规模（竞争对手可以通过订单号推算日订单量）</li>
+<li style="margin-left:0px">分库分表后自增 ID 冲突</li>
+<li style="margin-left:0px">不携带任何业务信息，排查问题困难</li>
+<p><strong>业界常见方案：</strong></p>
+<p>方案一：<strong>时间戳 + 机器号 + 序列号</strong>（类雪花算法）</p>
+<pre><code class="language-">20241201 143022 001 0042
+└─日期─┘└─时间─┘└序列┘└机器┘</code></pre>
+<p>优点：趋势递增、携带时间信息、分布式唯一</p>
+<p>缺点：依赖机器时钟，时钟回拨会产生重复</p>
+<p>方案二：<strong>业务前缀 + UUID</strong></p>
+<pre><code class="language-">ORD-550e8400-e29b-41d4-a716-446655440000</code></pre>
+<p>优点：简单、绝对唯一</p>
+<p>缺点：太长、不携带时间信息、无法趋势递增</p>
+<p>方案三：<strong>阿里的方案——多位编码</strong></p>
+<p>阿里的订单号（如：<code>112263208461234</code>）编码了：</p>
+<li style="margin-left:0px">时间信息</li>
+<li style="margin-left:0px">用户 ID 的哈希（用于分库路由）</li>
+<li style="margin-left:0px">序列号</li>
+<p>这样根据订单号就能<strong>直接路由到对应的分片</strong>，无需额外的路由表查询。</p>
+<p><strong>推荐设计</strong>（适合中大型系统）：</p>
+<pre><code class="language-">[ 时间戳(ms) 41bit ][ 机器ID 10bit ][ 序列号 12bit ] = 63bit 长整型</code></pre>
+<p>对外展示时转为十进制字符串，大约 18-19 位数字，与主流电商平台订单号长度一致。</p>
+<hr>
+<h3 id="1-3-4-幂等性">1.3.4 幂等性</h3>
+<p>幂等性是订单系统的基石。</p>
+<p><strong>场景</strong>：用户点击了两次"提交订单"按钮（网络延迟导致），服务器收到两个一模一样的请求。正确行为是<strong>只创建一笔订单</strong>，而不是两笔。</p>
+<p><strong>什么是幂等</strong>：对同一操作执行多次，结果与执行一次相同。</p>
+<pre><code class="language-">f(f(x)) = f(x)</code></pre>
+<p><strong>订单系统中需要幂等的场景</strong>：</p>
+<table>
+<tr>
+<th>场景</th>
+<th>不幂等的后果</th>
+</tr>
+<tr>
+<td>---</td>
+<td>---</td>
+</tr>
+<tr>
+<td>重复提交订单</td>
+<td>用户被重复扣款</td>
+</tr>
+<tr>
+<td>重复支付回调</td>
+<td>订单状态被重复修改，可能引发多次发货</td>
+</tr>
+<tr>
+<td>重复发起退款</td>
+<td>用户被多次退款，商家资损</td>
+</tr>
+<tr>
+<td>重复发货通知</td>
+<td>物流系统收到重复运单</td>
+</tr>
+</table>
+<p><strong>实现幂等的核心手段</strong>：</p>
+<p>1. <strong>客户端生成唯一 Token</strong>：前端在提交订单前生成一个 <code>clientToken</code>（UUID），作为本次请求的唯一标识</p>
+<p>2. <strong>服务端去重</strong>：服务端以 <code>clientToken</code> 为 key，在 Redis 中做 <code>SETNX</code>，若已存在则直接返回已有订单</p>
+<pre><code class="language-java">String lockKey = "order:create:" + clientToken;
+boolean isNew = redis.setIfAbsent(lockKey, orderId, 10, TimeUnit.MINUTES);
+if (!isNew) {
+    return orderRepository.findByClientToken(clientToken);
+}
+// 创建新订单</code></pre>
+<hr>
+<h2 id="1-4-订单系统的整体架构">1.4 订单系统的整体架构</h2>
+<p>一个完整的电商订单系统，涉及以下核心模块：</p>
+<pre><code class="language-">┌─────────────────────────────────────────────────────┐
+│                     用户端 / 商家端                    │
+└──────────────────────┬──────────────────────────────┘
+                       │
+┌──────────────────────▼──────────────────────────────┐
+│                    API 网关层                         │
+│          （限流、鉴权、路由、协议转换）                  │
+└──────────────────────┬──────────────────────────────┘
+                       │
+        ┌──────────────┼──────────────┐
+        ▼              ▼              ▼
+┌───────────┐  ┌───────────┐  ┌───────────┐
+│  购物车   │  │  订单服务  │  │  搜索/推荐 │
+└───────────┘  └─────┬─────┘  └───────────┘
+                     │
+        ┌────────────┼─────────────┐
+        ▼            ▼             ▼
+┌───────────┐  ┌──────────┐  ┌──────────┐
+│  支付服务  │  │  库存服务 │  │  营销服务 │
+└───────────┘  └──────────┘  └──────────┘
+        │            │             │
+        └────────────┼─────────────┘
+                     ▼
+        ┌────────────────────────┐
+        │        消息队列         │
+        │   （Kafka / RocketMQ）  │
+        └──────────┬─────────────┘
+                   │
+        ┌──────────┼──────────┐
+        ▼          ▼          ▼
+┌──────────┐ ┌──────────┐ ┌──────────┐
+│  物流服务 │ │  售后服务 │ │  结算服务 │
+└──────────┘ └──────────┘ └──────────┘</code></pre>
+<p>各模块的核心职责：</p>
+<table>
+<tr>
+<th>模块</th>
+<th>核心职责</th>
+<th>典型 QPS</th>
+</tr>
+<tr>
+<td>---</td>
+<td>---</td>
+<td>---</td>
+</tr>
+<tr>
+<td>订单服务</td>
+<td>订单 CRUD、状态流转、查询</td>
+<td>万级</td>
+</tr>
+<tr>
+<td>支付服务</td>
+<td>收银台、支付渠道对接、退款</td>
+<td>千级</td>
+</tr>
+<tr>
+<td>库存服务</td>
+<td>库存查询、锁定、扣减</td>
+<td>十万级</td>
+</tr>
+<tr>
+<td>营销服务</td>
+<td>优惠券、满减、活动计算</td>
+<td>万级</td>
+</tr>
+<tr>
+<td>物流服务</td>
+<td>运单创建、物流跟踪</td>
+<td>千级</td>
+</tr>
+<tr>
+<td>售后服务</td>
+<td>退货退款、纠纷处理</td>
+<td>百级</td>
+</tr>
+<tr>
+<td>结算服务</td>
+<td>商家资金结算、平台抽佣</td>
+<td>百级</td>
+</tr>
+</table>
+<hr>
+<h2 id="1-5-订单系统的数据模型基础">1.5 订单系统的数据模型基础</h2>
+<h3 id="1-5-1-核心表设计">1.5.1 核心表设计</h3>
+<p><strong>订单主表（order_main）</strong>：</p>
+<pre><code class="language-sql">CREATE TABLE order_main (
+    id              BIGINT       NOT NULL AUTO_INCREMENT PRIMARY KEY COMMENT '主键',
+    order_id        VARCHAR(32)  NOT NULL UNIQUE COMMENT '订单号，对外展示',
+    customer_id     BIGINT       NOT NULL COMMENT '买家ID',
+    status          TINYINT      NOT NULL COMMENT '订单状态',
+    payment_amount  BIGINT       NOT NULL COMMENT '实付金额，单位分',
+    original_amount BIGINT       NOT NULL COMMENT '商品原价合计，单位分',
+    freight_amount  BIGINT       NOT NULL DEFAULT 0 COMMENT '运费，单位分',
+    discount_amount BIGINT       NOT NULL DEFAULT 0 COMMENT '优惠金额，单位分',
+    client_token    VARCHAR(64)  NOT NULL COMMENT '客户端幂等token',
+    remark          VARCHAR(500) COMMENT '买家备注',
+    created_at      DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at      DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_customer_id (customer_id),
+    INDEX idx_created_at (created_at)
+) COMMENT='订单主表';</code></pre>
+<p><strong>订单子表（order_sub）</strong>：</p>
+<pre><code class="language-sql">CREATE TABLE order_sub (
+    id              BIGINT      NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    sub_order_id    VARCHAR(32) NOT NULL UNIQUE COMMENT '子单号',
+    main_order_id   VARCHAR(32) NOT NULL COMMENT '主单号',
+    merchant_id     BIGINT      NOT NULL COMMENT '商家ID',
+    sku_id          BIGINT      NOT NULL COMMENT 'SKU ID',
+    quantity        INT         NOT NULL COMMENT '购买数量',
+    sku_price       BIGINT      NOT NULL COMMENT 'SKU单价（下单时快照），单位分',
+    payment_amount  BIGINT      NOT NULL COMMENT '子单实付金额，单位分',
+    status          TINYINT     NOT NULL COMMENT '子单状态',
+    created_at      DATETIME    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at      DATETIME    NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_main_order_id (main_order_id),
+    INDEX idx_merchant_id (merchant_id)
+) COMMENT='订单子表';</code></pre>
+<p><strong>关键设计原则</strong>：</p>
+<p>1. <strong>金额用整型（分）</strong>：浮点数有精度问题，所有金额字段统一用 <code>BIGINT</code> 存分，展示时再转换</p>
+<p>2. <strong>价格快照</strong>：<code>sku_price</code> 存的是<strong>下单时</strong>的价格，而不是当前价格</p>
+<p>3. <strong>状态用 TINYINT</strong>：状态枚举值用数字存储</p>
+<h3 id="1-5-2-金额计算模型">1.5.2 金额计算模型</h3>
+<pre><code class="language-">实付金额 = Σ(SKU单价 × 数量)
+         + 运费
+         - 满减优惠
+         - 优惠券面值
+         - 平台补贴
+         - 积分抵扣
+         + 分期利息</code></pre>
+<p><strong>优惠分摊精度问题</strong>：当优惠金额需要按子单分摊时，最后一个子单兜底：</p>
+<pre><code class="language-java">long totalDiscount = 100L;
+long[] prices = {100L, 100L, 100L};
+long totalPrice = 300L;
+long[] allocated = new long[prices.length];
+long allocatedSum = 0;
+for (int i = 0; i < prices.length - 1; i++) {
+    allocated[i] = totalDiscount * prices[i] / totalPrice;
+    allocatedSum += allocated[i];
+}
+allocated[prices.length - 1] = totalDiscount - allocatedSum;</code></pre>
+<hr>
+<h2 id="1-6-订单系统面临的核心挑战">1.6 订单系统面临的核心挑战</h2>
+<h3 id="1-6-1-超卖问题">1.6.1 超卖问题</h3>
+<p><strong>方案A：数据库乐观锁</strong></p>
+<pre><code class="language-sql">UPDATE inventory SET quantity = quantity - 1, version = version + 1
+WHERE sku_id = ? AND version = ? AND quantity >= 1</code></pre>
+<p>适用于并发不高的场景，高并发时大量失败重试会打垮数据库。</p>
+<p><strong>方案B：Redis 原子扣减</strong></p>
+<pre><code class="language-lua">local stock = redis.call('GET', KEYS[1])
+if tonumber(stock) >= tonumber(ARGV[1]) then
+    return redis.call('DECRBY', KEYS[1], ARGV[1])
+else
+    return -1
+end</code></pre>
+<p>Redis 单线程执行 Lua 脚本天然原子，性能极高，是大促场景的主流方案。</p>
+<p><strong>方案C：消息队列排队</strong></p>
+<p>将所有购买请求放入队列，串行处理，彻底消除并发冲突。适用于秒杀等极端场景。</p>
+<h3 id="1-6-2-分布式事务">1.6.2 分布式事务</h3>
+<p>下单时需要同时完成：① 扣减库存、② 创建订单、③ 扣除优惠券。这三步分布在三个不同的微服务。</p>
+<p>业界常用方案：</p>
+<p>1. <strong>TCC（Try-Confirm-Cancel）</strong>：每个服务实现三个接口，由协调者驱动</p>
+<p>2. <strong>Saga 模式</strong>：将长事务拆成一系列短事务，失败时执行补偿操作</p>
+<p>3. <strong>本地消息表</strong>：将消息发送和本地事务绑定，通过消息最终一致</p>
+<h3 id="1-6-3-大促高峰">1.6.3 大促高峰</h3>
+<p>核心应对策略：</p>
+<p>1. <strong>预热</strong>：提前将热点商品、用户数据加载到缓存</p>
+<p>2. <strong>限流</strong>：对每个用户、每个商品设置下单频率限制</p>
+<p>3. <strong>降级</strong>：关闭非核心功能，保障核心链路</p>
+<p>4. <strong>异步化</strong>：非实时操作全部异步处理</p>
+<p>5. <strong>读写分离</strong>：查询走从库，写入走主库</p>
+<hr>
+<h2 id="1-7-本书的阅读方式">1.7 本书的阅读方式</h2>
+<p>本书按照订单的生命周期组织内容：</p>
+<pre><code class="language-">商品浏览 → 加入购物车 → 结算确认 → 创建订单 → 完成支付
+    → 商家发货 → 物流跟踪 → 买家收货 → 确认完成
+    → (可选) 申请售后 → 退货退款 → 资金清结算</code></pre>
+<p>每章都包含：</p>
+<li style="margin-left:0px"><strong>业务背景</strong>：这个环节解决什么问题</li>
+<li style="margin-left:0px"><strong>数据模型</strong>：核心表结构设计</li>
+<li style="margin-left:0px"><strong>状态流转</strong>：关键状态机图</li>
+<li style="margin-left:0px"><strong>核心代码示例</strong>：Java 实现</li>
+<li style="margin-left:0px"><strong>踩坑经验</strong>：来自真实生产环境的教训</li>
+<li style="margin-left:0px"><strong>大厂方案对比</strong>：阿里、京东、拼多多、字节的不同选择</li>
+<hr>
+<h2 id="章节小结">章节小结</h2>
+<p>本章建立了电商订单系统的全局视角：</p>
+<li style="margin-left:0px">订单是连接所有参与方的契约凭证，复杂度高、风险大</li>
+<li style="margin-left:0px">主流平台各有侧重：阿里中台化、京东履约为核、拼多多极简、字节内容驱动</li>
+<li style="margin-left:0px">核心概念：主子单结构、订单号设计、幂等性</li>
+<li style="margin-left:0px">核心挑战：超卖、分布式事务、大促高峰</li>
+<p><strong>下一章</strong>：商品与 SKU 体系——为什么一件商品在数据库里要存这么多张表？</p>
+<hr>
+<ul class="pa0">
+  
+   <li class="list di">
+     <a href="/tags/%E7%94%B5%E5%95%86/" class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">电商</a>
+   </li>
+  
+   <li class="list di">
+     <a href="/tags/%E8%AE%A2%E5%8D%95%E7%B3%BB%E7%BB%9F/" class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">订单系统</a>
+   </li>
+  
+</ul>
+
+
+      
+    </div><aside class="w-30-l mt6-l"><div class="bg-light-gray pa3 nested-list-reset nested-copy-line-height nested-links">
+    <p class="f5 b mb3">这个posts中有</p>
+      <nav id="TableOfContents"></nav>
+  </div>
+
+
+
+
+  <div class="bg-light-gray pa3 nested-list-reset nested-copy-line-height nested-links">
+    <p class="f5 b mb3">相关內容</p>
+    <ul class="pa0 list">
+	   
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC1%E7%AB%A0-%E7%94%B5%E5%95%86%E8%AE%A2%E5%8D%95%E7%B3%BB%E7%BB%9F/">电商订单系统</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC11%E7%AB%A0-%E7%AC%AC%E5%8D%81%E7%AB%A0%E8%AE%A2%E5%8D%95%E7%8A%B6%E6%80%81%E6%9C%BA%E8%AE%BE%E8%AE%A1/">第十章：订单状态机设计</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC5%E7%AB%A0-%E7%AC%AC%E5%9B%9B%E7%AB%A0%E8%AE%A2%E5%8D%95%E5%88%9B%E5%BB%BA%E4%B8%8E%E5%B9%82%E7%AD%89/">第四章：订单创建与幂等</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC8%E7%AB%A0-%E7%AC%AC%E4%B8%83%E7%AB%A0%E7%89%A9%E6%B5%81%E4%B8%8E%E5%B1%A5%E7%BA%A6/">第七章：物流与履约</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC4%E7%AB%A0-%E7%AC%AC%E4%B8%89%E7%AB%A0%E8%B4%AD%E7%89%A9%E8%BD%A6%E4%B8%8E%E7%BB%93%E7%AE%97/">第三章：购物车与结算</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC10%E7%AB%A0-%E7%AC%AC%E4%B9%9D%E7%AB%A0%E4%BF%83%E9%94%80%E4%B8%8E%E8%90%A5%E9%94%80%E7%B3%BB%E7%BB%9F/">第九章：促销与营销系统</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC3%E7%AB%A0-%E7%AC%AC%E4%BA%8C%E7%AB%A0%E5%95%86%E5%93%81%E4%B8%8E-sku-%E4%BD%93%E7%B3%BB/">第二章：商品与 SKU 体系</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC6%E7%AB%A0-%E7%AC%AC%E4%BA%94%E7%AB%A0%E6%94%AF%E4%BB%98%E7%B3%BB%E7%BB%9F%E4%B8%8E%E5%AF%B9%E8%B4%A6/">第五章：支付系统与对账</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC9%E7%AB%A0-%E7%AC%AC%E5%85%AB%E7%AB%A0%E5%94%AE%E5%90%8E%E4%B8%8E%E9%80%86%E5%90%91%E6%B5%81%E7%A8%8B/">第八章：售后与逆向流程</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC7%E7%AB%A0-%E7%AC%AC%E5%85%AD%E7%AB%A0%E5%BA%93%E5%AD%98%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1/">第六章：库存系统设计</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC12%E7%AB%A0-%E7%AC%AC%E5%8D%81%E4%B8%80%E7%AB%A0%E5%88%86%E5%BA%93%E5%88%86%E8%A1%A8%E4%B8%8E%E9%AB%98%E5%B9%B6%E5%8F%91/">第十一章：分库分表与高并发</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC13%E7%AB%A0-%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%E5%AF%B9%E8%B4%A6%E4%B8%8E%E8%B5%84%E9%87%91%E6%B8%85%E7%BB%93%E7%AE%97/">第十二章：对账与资金清结算</a>
+        </li>
+	    
+    </ul>
+</div>
+
+</aside></article>
+
+    </main>
+    <footer class="bg-white bottom-0 w-100 pa3" role="contentinfo">
+  <div class="flex justify-between">
+  <a class="f4 fw4 hover-white white-70 dn dib-ns pv2 ph3 no-underline" href="http://localhost:1313/" >
+    &copy;  程序员技术博客 2026 
+  </a>
+    <div><div class="ananke-socials"></div>
+</div>
+  </div>
+</footer>
+
+  </body>
+</html>

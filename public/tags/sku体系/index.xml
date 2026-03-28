@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>SKU体系 on 程序员技术博客</title>
+    <link>http://localhost:1313/tags/sku%E4%BD%93%E7%B3%BB/</link>
+    <description>Recent content in SKU体系 on 程序员技术博客</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Sat, 28 Mar 2026 08:37:53 +0800</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/sku%E4%BD%93%E7%B3%BB/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>第二章：商品与 SKU 体系</title>
+      <link>http://localhost:1313/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC3%E7%AB%A0-%E7%AC%AC%E4%BA%8C%E7%AB%A0%E5%95%86%E5%93%81%E4%B8%8E-sku-%E4%BD%93%E7%B3%BB/</link>
+      <pubDate>Sat, 28 Mar 2026 08:37:53 +0800</pubDate>
+      <guid>http://localhost:1313/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC3%E7%AB%A0-%E7%AC%AC%E4%BA%8C%E7%AB%A0%E5%95%86%E5%93%81%E4%B8%8E-sku-%E4%BD%93%E7%B3%BB/</guid>
+      <description>&lt;!-- 章节内容保持原始 HTML 结构以保留样式 --&gt;&#xA;&lt;h1 id=&#34;第二章-商品与-SKU-体系&#34;&gt;第二章：商品与 SKU 体系&lt;/h1&gt;&#xA;&lt;hr&gt;&#xA;&lt;h2 id=&#34;2-1-为什么商品模型这么复杂&#34;&gt;2.1 为什么商品模型这么复杂&lt;/h2&gt;&#xA;&lt;p&gt;很多初学者认为商品就是一张表：&lt;code&gt;id&lt;/code&gt;、&lt;code&gt;name&lt;/code&gt;、&lt;code&gt;price&lt;/code&gt;、&lt;code&gt;stock&lt;/code&gt;。但真实的电商商品系统远比这复杂。&lt;/p&gt;&#xA;&lt;p&gt;考虑这样一个场景：一款 Nike Air Max 运动鞋，有红色/蓝色/白色三种颜色，每种颜色有 36~45 共 10 个尺码，还分国内版和海外版。这就是 3 × 10 × 2 = &lt;strong&gt;60 个库存单元&lt;/strong&gt;，但在用户眼中，它只是&#34;一款鞋&#34;。&lt;/p&gt;&#xA;&lt;p&gt;这就是商品系统需要解决的核心矛盾：&lt;strong&gt;用户看到的是一个商品，系统管理的是数十甚至数百个库存单元。&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;hr&gt;&#xA;&lt;h2 id=&#34;2-2-核心概念-SPU-与-SKU&#34;&gt;2.2 核心概念：SPU 与 SKU&lt;/h2&gt;&#xA;&lt;h3 id=&#34;2-2-1-SPU-Standard-Product-Unit-标准产品单元&#34;&gt;2.2.1 SPU（Standard Product Unit，标准产品单元）&lt;/h3&gt;&#xA;&lt;p&gt;SPU 是&lt;strong&gt;商品的抽象描述&lt;/strong&gt;，代表一类商品的公共属性。&lt;/p&gt;&#xA;&lt;p&gt;例如：&lt;/p&gt;&#xA;&lt;li style=&#34;margin-left:0px&#34;&gt;&#34;Nike Air Max 2024 运动鞋&#34; 是一个 SPU&lt;/li&gt;&#xA;&lt;li style=&#34;margin-left:0px&#34;&gt;&#34;iPhone 15 Pro&#34; 是一个 SPU&lt;/li&gt;&#xA;&lt;li style=&#34;margin-left:0px&#34;&gt;&#34;农夫山泉 550ml 矿泉水&#34; 是一个 SPU&lt;/li&gt;&#xA;&lt;p&gt;SPU 包含的信息：&lt;/p&gt;&#xA;&lt;li style=&#34;margin-left:0px&#34;&gt;商品名称、品牌&lt;/li&gt;&#xA;&lt;li style=&#34;margin-left:0px&#34;&gt;商品主图、详情图&lt;/li&gt;&#xA;&lt;li style=&#34;margin-left:0px&#34;&gt;商品描述、卖点&lt;/li&gt;&#xA;&lt;li style=&#34;margin-left:0px&#34;&gt;所属类目&lt;/li&gt;&#xA;&lt;li style=&#34;margin-left:0px&#34;&gt;公共属性（材质、产地等）&lt;/li&gt;&#xA;&lt;h3 id=&#34;2-2-2-SKU-Stock-Keeping-Unit-库存量单元&#34;&gt;2.2.2 SKU（Stock Keeping Unit，库存量单元）&lt;/h3&gt;&#xA;&lt;p&gt;SKU 是&lt;strong&gt;可以独立销售的最小库存单元&lt;/strong&gt;，是真正卖给用户的东西。&lt;/p&gt;&#xA;&lt;p&gt;同一个 SPU 下，不同规格组合就构成不同的 SKU：&lt;/p&gt;&#xA;&lt;pre&gt;&lt;code class=&#34;language-&#34;&gt;SPU: Nike Air Max 2024 运动鞋&#xA;  ├── SKU-001: 红色 + 39码  → 库存: 50件, 价格: 899元&#xA;  ├── SKU-002: 红色 + 40码  → 库存: 30件, 价格: 899元&#xA;  ├── SKU-003: 蓝色 + 39码  → 库存: 0件,  价格: 929元&#xA;  ├── SKU-004: 蓝色 + 40码  → 库存: 20件, 价格: 929元&#xA;  └── ...（共60个SKU）&lt;/code&gt;&lt;/pre&gt;&#xA;&lt;p&gt;&lt;strong&gt;关键区别&lt;/strong&gt;：&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

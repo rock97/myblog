@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    
+    <title>第五章：支付系统与对账 | 程序员技术博客</title>
+    <meta name="viewport" content="width=device-width,minimum-scale=1">
+    <meta name="description" content="第五章：支付系统与对账 - 电商订单系统核心技术详解">
+    <meta name="generator" content="Hugo 0.159.1">
+    
+    
+    
+      <meta name="robots" content="noindex, nofollow">
+    
+    <meta name="author" content="zhihuali">
+    
+
+    
+<link rel="stylesheet" href="/ananke/css/main.min.css" >
+
+
+
+
+    
+
+
+    
+      
+
+    
+
+    
+
+    
+      <link rel="canonical" href="http://localhost:1313/posts/%E7%94%B5%E5%95%86/%E7%AC%AC5%E7%AB%A0-%E7%AC%AC%E4%BA%94%E7%AB%A0%E6%94%AF%E4%BB%98%E7%B3%BB%E7%BB%9F%E4%B8%8E%E5%AF%B9%E8%B4%A6/">
+    
+
+    
+    
+    <meta property="og:url" content="http://localhost:1313/posts/%E7%94%B5%E5%95%86/%E7%AC%AC5%E7%AB%A0-%E7%AC%AC%E4%BA%94%E7%AB%A0%E6%94%AF%E4%BB%98%E7%B3%BB%E7%BB%9F%E4%B8%8E%E5%AF%B9%E8%B4%A6/">
+  <meta property="og:site_name" content="程序员技术博客">
+  <meta property="og:title" content="第五章：支付系统与对账">
+  <meta property="og:description" content="第五章：支付系统与对账 - 电商订单系统核心技术详解">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-03-28T08:17:00+08:00">
+    <meta property="article:modified_time" content="2026-03-28T08:17:00+08:00">
+    <meta property="article:tag" content="电商">
+    <meta property="article:tag" content="支付系统">
+    <meta property="article:tag" content="对账系统">
+
+  <meta itemprop="name" content="第五章：支付系统与对账">
+  <meta itemprop="description" content="第五章：支付系统与对账 - 电商订单系统核心技术详解">
+  <meta itemprop="datePublished" content="2026-03-28T08:17:00+08:00">
+  <meta itemprop="dateModified" content="2026-03-28T08:17:00+08:00">
+  <meta itemprop="wordCount" content="1525">
+  <meta itemprop="keywords" content="电商,支付系统,对账系统">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="第五章：支付系统与对账">
+  <meta name="twitter:description" content="第五章：支付系统与对账 - 电商订单系统核心技术详解">
+
+	
+<link rel="stylesheet" href="/css/custom-dark.css">
+
+  </head><body class="ma0 avenir bg-white development is-page is-page page-第5章-第五章支付系统与对账">
+    
+   
+  
+
+  <header>
+    <div class="bg-white">
+      <nav class="pv3 ph3 ph4-ns" role="navigation">
+  <div class="flex-l center items-center justify-between">
+    <a href="/" class="f3 fw2 hover-white white-90 dib no-underline">
+      
+        程序员技术博客
+      
+    </a>
+    <div class="flex-l items-center">
+      
+
+      
+        <ul class="pl0 mr3">
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/" title="首页 页">
+              首页
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/categories/%E7%94%B5%E5%95%86/" title="电商技术 页">
+              电商技术
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/categories/%E4%BE%9B%E5%BA%94%E9%93%BE/" title="供应链 页">
+              供应链
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/categories/%E6%9E%B6%E6%9E%84/" title="架构设计 页">
+              架构设计
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/posts/" title="技术文章 页">
+              技术文章
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/about/" title="关于 页">
+              关于
+            </a>
+          </li>
+          
+        </ul>
+      
+      <div class="ananke-socials"></div>
+
+    </div>
+  </div>
+</nav>
+
+    </div>
+  </header>
+
+
+
+    <main class="pb7" role="main">
+      
+  
+
+  <article class="page-第5章-第五章支付系统与对账 flex-l mw8 center ph3 flex-wrap justify-between">
+    <header class="mt4 w-100">
+      <aside class="instapaper_ignoref b helvetica tracked ttu">
+          
+        Posts
+      </aside><div id="sharing" class="mt3 ananke-socials"></div>
+<h1 class="f1 athelas mt3 mb1">第五章：支付系统与对账</h1>
+      
+      <p class="tracked"><strong>zhihuali</strong>
+      </p>
+      
+      
+      
+      <time class="f6 mv4 dib tracked" datetime="2026-03-28T08:17:00+08:00">三月 28, 2026</time>
+      
+
+      
+      
+    </header>
+    <div class="nested-copy-line-height lh-copy serif f4 nested-links dark-gray pr4-l w-two-thirds-l"><h2 id="第五章支付系统与对账">第五章：支付系统与对账</h2>
+<hr>
+<h3 id="51-支付系统的定位">5.1 支付系统的定位</h3>
+<p>支付是电商交易链路中<strong>风险最高、容错最低</strong>的环节。一分钱多退或少退，都是真实的资损。支付系统的核心指标不是性能，而是<strong>正确性</strong>。</p>
+<p>从业务角度，支付系统需要解决三个问题：</p>
+<ol>
+<li>
+<p><strong>收钱</strong>：用户选择支付方式，完成付款</p>
+</li>
+<li>
+<p><strong>退钱</strong>：售后退款，把钱原路退回</p>
+</li>
+<li>
+<p><strong>对账</strong>：确保平台账本与银行/第三方支付账本完全一致</p>
+</li>
+</ol>
+<p>对程序员来说，支付系统最大的复杂性来自<strong>外部依赖</strong>：必须对接支付宝、微信支付、Apple Pay、银行卡等各种支付渠道，每个渠道都有自己的协议、签名规则、回调格式，且随时可能升级接口。</p>
+<hr>
+<h3 id="52-支付系统架构">5.2 支付系统架构</h3>
+<h4 id="521-整体分层">5.2.1 整体分层</h4>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">20
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">21
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>┌────────────────────────────────────┐
+</span></span><span style="display:flex;"><span>│           业务层（订单服务）          │
+</span></span><span style="display:flex;"><span>│  发起支付请求 / 接收支付结果          │
+</span></span><span style="display:flex;"><span>└─────────────────┬──────────────────┘
+</span></span><span style="display:flex;"><span>                  │
+</span></span><span style="display:flex;"><span>┌─────────────────▼──────────────────┐
+</span></span><span style="display:flex;"><span>│           收银台（Cashier）           │
+</span></span><span style="display:flex;"><span>│  聚合展示所有可用支付方式              │
+</span></span><span style="display:flex;"><span>│  计算实付金额（含优惠抵扣）            │
+</span></span><span style="display:flex;"><span>└─────────────────┬──────────────────┘
+</span></span><span style="display:flex;"><span>                  │
+</span></span><span style="display:flex;"><span>┌─────────────────▼──────────────────┐
+</span></span><span style="display:flex;"><span>│         支付核心（Payment Core）      │
+</span></span><span style="display:flex;"><span>│  支付单管理 / 幂等控制 / 状态流转      │
+</span></span><span style="display:flex;"><span>│  支付路由 / 渠道选择                  │
+</span></span><span style="display:flex;"><span>└──────┬──────────┬──────────┬───────┘
+</span></span><span style="display:flex;"><span>       │          │          │
+</span></span><span style="display:flex;"><span>┌──────▼──┐  ┌───▼───┐  ┌───▼──────┐
+</span></span><span style="display:flex;"><span>│ 支付宝   │  │微信支付│  │银行卡支付 │
+</span></span><span style="display:flex;"><span>│ Adapter │  │Adapter│  │ Adapter  │
+</span></span><span style="display:flex;"><span>└──────────┘  └───────┘  └──────────┘
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h4 id="522-核心概念">5.2.2 核心概念</h4>
+<p><strong>支付单（PaymentOrder）</strong>：每次发起支付时创建，与业务订单 1:N 关联（一笔业务订单可能多次发起支付，如首次支付失败后重试）。</p>
+<p><strong>支付渠道（PaymentChannel）</strong>：对接的外部支付机构，如支付宝、微信支付。</p>
+<p><strong>支付方式（PaymentMethod）</strong>：用户选择的具体付款方式，如支付宝余额、微信零钱、银行卡。</p>
+<p><strong>支付流水（PaymentFlow）</strong>：记录每一次与支付渠道的交互，用于对账。</p>
+<hr>
+<h3 id="53-支付单设计">5.3 支付单设计</h3>
+<h4 id="531-数据模型">5.3.1 数据模型</h4>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">20
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">21
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">22
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#cf222e">CREATE</span><span style="color:#fff"> </span><span style="color:#cf222e">TABLE</span><span style="color:#fff"> </span>payment_order<span style="color:#fff"> </span><span style="color:#1f2328">(</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>id<span style="color:#fff">                  </span><span style="color:#6639ba">BIGINT</span><span style="color:#fff">       </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span>AUTO_INCREMENT<span style="color:#fff"> </span><span style="color:#cf222e">PRIMARY</span><span style="color:#fff"> </span><span style="color:#cf222e">KEY</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>payment_id<span style="color:#fff">          </span><span style="color:#6639ba">VARCHAR</span><span style="color:#1f2328">(</span><span style="color:#0550ae">32</span><span style="color:#1f2328">)</span><span style="color:#fff">  </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">UNIQUE</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;支付单号&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>order_id<span style="color:#fff">            </span><span style="color:#6639ba">VARCHAR</span><span style="color:#1f2328">(</span><span style="color:#0550ae">32</span><span style="color:#1f2328">)</span><span style="color:#fff">  </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;关联业务订单号&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>customer_id<span style="color:#fff">         </span><span style="color:#6639ba">BIGINT</span><span style="color:#fff">       </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;付款用户ID&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>amount<span style="color:#fff">              </span><span style="color:#6639ba">BIGINT</span><span style="color:#fff">       </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;应付金额，单位分&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>actual_amount<span style="color:#fff">       </span><span style="color:#6639ba">BIGINT</span><span style="color:#fff">       </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;实付金额（含优惠抵扣后），单位分&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>currency<span style="color:#fff">            </span><span style="color:#6639ba">VARCHAR</span><span style="color:#1f2328">(</span><span style="color:#0550ae">8</span><span style="color:#1f2328">)</span><span style="color:#fff">   </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">DEFAULT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;CNY&#39;</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;货币代码&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>status<span style="color:#fff">              </span>TINYINT<span style="color:#fff">      </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">DEFAULT</span><span style="color:#fff"> </span><span style="color:#0550ae">0</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;0待支付 1支付中 2支付成功 3支付失败 4已关闭 5已退款&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>channel<span style="color:#fff">             </span><span style="color:#6639ba">VARCHAR</span><span style="color:#1f2328">(</span><span style="color:#0550ae">32</span><span style="color:#1f2328">)</span><span style="color:#fff">  </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;支付渠道：ALIPAY/WECHAT/BANK_CARD&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>channel_trade_no<span style="color:#fff">    </span><span style="color:#6639ba">VARCHAR</span><span style="color:#1f2328">(</span><span style="color:#0550ae">64</span><span style="color:#1f2328">)</span><span style="color:#fff">  </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;渠道侧交易号（支付宝/微信生成的流水号）&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>pay_method<span style="color:#fff">          </span><span style="color:#6639ba">VARCHAR</span><span style="color:#1f2328">(</span><span style="color:#0550ae">32</span><span style="color:#1f2328">)</span><span style="color:#fff">  </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;支付方式：BALANCE/QUICK_PAY/CREDIT_CARD&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>expire_time<span style="color:#fff">         </span>DATETIME<span style="color:#fff">     </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;支付超时时间&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>paid_time<span style="color:#fff">           </span>DATETIME<span style="color:#fff">     </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;实际支付时间&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>client_token<span style="color:#fff">        </span><span style="color:#6639ba">VARCHAR</span><span style="color:#1f2328">(</span><span style="color:#0550ae">64</span><span style="color:#1f2328">)</span><span style="color:#fff">  </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;幂等token&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>extra_info<span style="color:#fff">          </span><span style="color:#6639ba">TEXT</span><span style="color:#fff">         </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;扩展信息JSON&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>created_at<span style="color:#fff">          </span>DATETIME<span style="color:#fff">     </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">DEFAULT</span><span style="color:#fff"> </span><span style="color:#cf222e">CURRENT_TIMESTAMP</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>updated_at<span style="color:#fff">          </span>DATETIME<span style="color:#fff">     </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">DEFAULT</span><span style="color:#fff"> </span><span style="color:#cf222e">CURRENT_TIMESTAMP</span><span style="color:#fff"> </span><span style="color:#cf222e">ON</span><span style="color:#fff"> </span><span style="color:#cf222e">UPDATE</span><span style="color:#fff"> </span><span style="color:#cf222e">CURRENT_TIMESTAMP</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#cf222e">INDEX</span><span style="color:#fff"> </span>idx_order_id<span style="color:#fff"> </span><span style="color:#1f2328">(</span>order_id<span style="color:#1f2328">),</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#cf222e">INDEX</span><span style="color:#fff"> </span>idx_customer_id<span style="color:#fff"> </span><span style="color:#1f2328">(</span>customer_id<span style="color:#1f2328">),</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#cf222e">INDEX</span><span style="color:#fff"> </span>idx_channel_trade_no<span style="color:#fff"> </span><span style="color:#1f2328">(</span>channel_trade_no<span style="color:#1f2328">)</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#1f2328">)</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#0550ae">=</span><span style="color:#0a3069">&#39;支付单表&#39;</span><span style="color:#1f2328">;</span><span style="color:#fff">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><p><strong>退款单</strong>：</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#cf222e">CREATE</span><span style="color:#fff"> </span><span style="color:#cf222e">TABLE</span><span style="color:#fff"> </span>refund_order<span style="color:#fff"> </span><span style="color:#1f2328">(</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>id<span style="color:#fff">                  </span><span style="color:#6639ba">BIGINT</span><span style="color:#fff">      </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span>AUTO_INCREMENT<span style="color:#fff"> </span><span style="color:#cf222e">PRIMARY</span><span style="color:#fff"> </span><span style="color:#cf222e">KEY</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>refund_id<span style="color:#fff">           </span><span style="color:#6639ba">VARCHAR</span><span style="color:#1f2328">(</span><span style="color:#0550ae">32</span><span style="color:#1f2328">)</span><span style="color:#fff"> </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">UNIQUE</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;退款单号&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>payment_id<span style="color:#fff">          </span><span style="color:#6639ba">VARCHAR</span><span style="color:#1f2328">(</span><span style="color:#0550ae">32</span><span style="color:#1f2328">)</span><span style="color:#fff"> </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;关联支付单号&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>order_id<span style="color:#fff">            </span><span style="color:#6639ba">VARCHAR</span><span style="color:#1f2328">(</span><span style="color:#0550ae">32</span><span style="color:#1f2328">)</span><span style="color:#fff"> </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;关联业务订单号&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>aftersale_id<span style="color:#fff">        </span><span style="color:#6639ba">VARCHAR</span><span style="color:#1f2328">(</span><span style="color:#0550ae">32</span><span style="color:#1f2328">)</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;关联售后单号&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>customer_id<span style="color:#fff">         </span><span style="color:#6639ba">BIGINT</span><span style="color:#fff">      </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;退款用户ID&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>refund_amount<span style="color:#fff">       </span><span style="color:#6639ba">BIGINT</span><span style="color:#fff">      </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;退款金额，单位分&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>status<span style="color:#fff">              </span>TINYINT<span style="color:#fff">     </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">DEFAULT</span><span style="color:#fff"> </span><span style="color:#0550ae">0</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;0待退款 1退款中 2退款成功 3退款失败&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>channel<span style="color:#fff">             </span><span style="color:#6639ba">VARCHAR</span><span style="color:#1f2328">(</span><span style="color:#0550ae">32</span><span style="color:#1f2328">)</span><span style="color:#fff"> </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;退款渠道&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>channel_refund_no<span style="color:#fff">   </span><span style="color:#6639ba">VARCHAR</span><span style="color:#1f2328">(</span><span style="color:#0550ae">64</span><span style="color:#1f2328">)</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;渠道侧退款流水号&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>refund_reason<span style="color:#fff">       </span><span style="color:#6639ba">VARCHAR</span><span style="color:#1f2328">(</span><span style="color:#0550ae">256</span><span style="color:#1f2328">)</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;退款原因&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>initiated_at<span style="color:#fff">        </span>DATETIME<span style="color:#fff">    </span><span style="color:#cf222e">NOT</span><span style="color:#fff"> </span><span style="color:#cf222e">NULL</span><span style="color:#fff"> </span><span style="color:#cf222e">DEFAULT</span><span style="color:#fff"> </span><span style="color:#cf222e">CURRENT_TIMESTAMP</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;发起退款时间&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>completed_at<span style="color:#fff">        </span>DATETIME<span style="color:#fff">    </span><span style="color:#cf222e">COMMENT</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;退款完成时间&#39;</span><span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#cf222e">INDEX</span><span style="color:#fff"> </span>idx_payment_id<span style="color:#fff"> </span><span style="color:#1f2328">(</span>payment_id<span style="color:#1f2328">),</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#cf222e">INDEX</span><span style="color:#fff"> </span>idx_order_id<span style="color:#fff"> </span><span style="color:#1f2328">(</span>order_id<span style="color:#1f2328">)</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#1f2328">)</span><span style="color:#fff"> </span><span style="color:#cf222e">COMMENT</span><span style="color:#0550ae">=</span><span style="color:#0a3069">&#39;退款单表&#39;</span><span style="color:#1f2328">;</span><span style="color:#fff">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><hr>
+<h3 id="54-收银台设计">5.4 收银台设计</h3>
+<h4 id="541-收银台的职责">5.4.1 收银台的职责</h4>
+<p>收银台是用户看到的&quot;选择支付方式&quot;页面，其背后的逻辑包括：</p>
+<ol>
+<li>
+<p><strong>聚合可用支付方式</strong>：根据用户等级、订单金额、商品类型过滤可用方式</p>
+</li>
+<li>
+<p><strong>计算各方式的实付金额</strong>：考虑各渠道的优惠（如绑定银行卡打折）</p>
+</li>
+<li>
+<p><strong>展示限时优惠</strong>：如&quot;使用XX银行信用卡立减20元&quot;</p>
+</li>
+<li>
+<p><strong>安全校验</strong>：支付金额不能超过订单金额，防止篡改</p>
+</li>
+</ol>
+<h4 id="542-支付方式的过滤规则">5.4.2 支付方式的过滤规则</h4>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span><span style="color:#f6f8fa;background-color:#82071e">public</span> <span style="color:#f6f8fa;background-color:#82071e">List&lt;PaymentMethod&gt;</span> <span style="color:#f6f8fa;background-color:#82071e">getAvailableMethods(PaymentContext</span> <span style="color:#f6f8fa;background-color:#82071e">context)</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f6f8fa;background-color:#82071e">List&lt;PaymentMethod&gt;</span> <span style="color:#f6f8fa;background-color:#82071e">allMethods</span> <span style="color:#f6f8fa;background-color:#82071e">=</span> <span style="color:#f6f8fa;background-color:#82071e">paymentMethodRepository.findAll();</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f6f8fa;background-color:#82071e">return</span> <span style="color:#f6f8fa;background-color:#82071e">allMethods.stream()</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f6f8fa;background-color:#82071e">.filter(method</span> <span style="color:#f6f8fa;background-color:#82071e">-&gt;</span> <span style="color:#f6f8fa;background-color:#82071e">isAmountInRange(method,</span> <span style="color:#f6f8fa;background-color:#82071e">context.getAmount()))</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f6f8fa;background-color:#82071e">.filter(method</span> <span style="color:#f6f8fa;background-color:#82071e">-&gt;</span> <span style="color:#f6f8fa;background-color:#82071e">isCurrencySupported(method,</span> <span style="color:#f6f8fa;background-color:#82071e">context.getCurrency()))</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f6f8fa;background-color:#82071e">.filter(method</span> <span style="color:#f6f8fa;background-color:#82071e">-&gt;</span> <span style="color:#f6f8fa;background-color:#82071e">isUserEligible(method,</span> <span style="color:#f6f8fa;background-color:#82071e">context.getUserId()))</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f6f8fa;background-color:#82071e">.filter(method</span> <span style="color:#f6f8fa;background-color:#82071e">-&gt;</span> <span style="color:#f6f8fa;background-color:#82071e">isRegionSupported(method,</span> <span style="color:#f6f8fa;background-color:#82071e">context.getUserRegion()))</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f6f8fa;background-color:#82071e">.sorted(Comparator.comparingInt(PaymentMethod::getSortOrder))</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f6f8fa;background-color:#82071e">.collect(Collectors.toList());</span>
+</span></span><span style="display:flex;"><span><span style="color:#1f2328">}</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>过滤维度：</p>
+<p><strong>金额限制</strong>：部分支付方式有单笔金额上限（如零钱支付上限 5000 元）
+<strong>货币类型</strong>：跨境订单只能用外币支付渠道
+<strong>用户资质</strong>：信用支付需要用户开通授信
+<strong>地区限制</strong>：部分支付方式只在特定国家/地区可用</p>
+<h4 id="543-预支付单pre-payment">5.4.3 预支付单（Pre-Payment）</h4>
+<p>在用户选择支付方式、点击&quot;确认支付&quot;之前，系统通常先创建一个<strong>预支付单</strong>，调用渠道的预下单接口，获取支付参数（如微信支付的 <code>prepay_id</code>、支付宝的 <code>trade_no</code>）。</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>用户进入收银台
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>前端选择支付方式（如微信支付）
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>后端：创建支付单 → 调用微信预下单接口 → 获取 prepay_id
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>前端：用 prepay_id 调起微信支付 SDK
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>用户在微信完成支付
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>微信：发送支付回调到后端
+</span></span><span style="display:flex;"><span>      ↓
+</span></span><span style="display:flex;"><span>后端：验签 → 更新支付单状态 → 通知订单服务
+</span></span></code></pre></td></tr></table>
+</div>
+</div><hr>
+<h3 id="55-支付渠道适配层">5.5 支付渠道适配层</h3>
+<h4 id="551-为什么需要适配层">5.5.1 为什么需要适配层</h4>
+<p>各支付渠道的接口协议各不相同：</p>
+<p>支付宝：HTTP + RSA2 签名，JSON 格式
+微信支付：HTTP + HMAC-SHA256 或 RSA 签名，XML 或 JSON 格式
+Stripe（海外）：RESTful API + API Key</p>
+<p>如果业务代码直接调用各渠道 SDK，会导致：</p>
+<p>业务代码与渠道耦合，换渠道时改动范围大
+同一逻辑（签名、重试、日志）在每个渠道重复实现</p>
+<p><strong>适配层（Adapter Pattern）</strong> 将各渠道差异封装起来，对上层暴露统一接口：</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">20
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">21
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">22
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">23
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">24
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">25
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">26
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">27
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">28
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">29
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">30
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">31
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">32
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#cf222e">public</span><span style="color:#fff"> </span><span style="color:#cf222e">interface</span> <span style="color:#1f2328">PaymentChannelAdapter</span><span style="color:#fff"> </span><span style="color:#1f2328">{</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>PrepayResult<span style="color:#fff"> </span><span style="color:#6639ba">prepay</span><span style="color:#1f2328">(</span>PrepayRequest<span style="color:#fff"> </span>request<span style="color:#1f2328">);</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>QueryResult<span style="color:#fff"> </span><span style="color:#6639ba">queryPayStatus</span><span style="color:#1f2328">(</span>String<span style="color:#fff"> </span>channelTradeNo<span style="color:#1f2328">);</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>RefundResult<span style="color:#fff"> </span><span style="color:#6639ba">refund</span><span style="color:#1f2328">(</span>RefundRequest<span style="color:#fff"> </span>request<span style="color:#1f2328">);</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>QueryResult<span style="color:#fff"> </span><span style="color:#6639ba">queryRefundStatus</span><span style="color:#1f2328">(</span>String<span style="color:#fff"> </span>channelRefundNo<span style="color:#1f2328">);</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#cf222e">boolean</span><span style="color:#fff"> </span><span style="color:#6639ba">verifyCallback</span><span style="color:#1f2328">(</span>Map<span style="color:#0550ae">&lt;</span>String<span style="color:#1f2328">,</span><span style="color:#fff"> </span>String<span style="color:#0550ae">&gt;</span><span style="color:#fff"> </span>params<span style="color:#1f2328">,</span><span style="color:#fff"> </span>String<span style="color:#fff"> </span>signature<span style="color:#1f2328">);</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#1f2328">}</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#0550ae">@Component</span><span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;ALIPAY&#34;</span><span style="color:#1f2328">)</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#cf222e">public</span><span style="color:#fff"> </span><span style="color:#cf222e">class</span> <span style="color:#1f2328">AlipayAdapter</span><span style="color:#fff"> </span><span style="color:#cf222e">implements</span><span style="color:#fff"> </span>PaymentChannelAdapter<span style="color:#fff"> </span><span style="color:#1f2328">{</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#0550ae">@Override</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#cf222e">public</span><span style="color:#fff"> </span>PrepayResult<span style="color:#fff"> </span><span style="color:#6639ba">prepay</span><span style="color:#1f2328">(</span>PrepayRequest<span style="color:#fff"> </span>request<span style="color:#1f2328">)</span><span style="color:#fff"> </span><span style="color:#1f2328">{</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span>AlipayTradePagePayRequest<span style="color:#fff"> </span>alipayRequest<span style="color:#fff"> </span><span style="color:#0550ae">=</span><span style="color:#fff"> </span><span style="color:#cf222e">new</span><span style="color:#fff"> </span>AlipayTradePagePayRequest<span style="color:#1f2328">();</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span>alipayRequest<span style="color:#1f2328">.</span><span style="color:#1f2328">setBizContent</span><span style="color:#1f2328">(</span>JSON<span style="color:#1f2328">.</span><span style="color:#1f2328">toJSONString</span><span style="color:#1f2328">(</span>Map<span style="color:#1f2328">.</span><span style="color:#1f2328">of</span><span style="color:#1f2328">(</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">            </span><span style="color:#0a3069">&#34;out_trade_no&#34;</span><span style="color:#1f2328">,</span><span style="color:#fff"> </span>request<span style="color:#1f2328">.</span><span style="color:#1f2328">getPaymentId</span><span style="color:#1f2328">(),</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">            </span><span style="color:#0a3069">&#34;total_amount&#34;</span><span style="color:#1f2328">,</span><span style="color:#fff"> </span>formatAmount<span style="color:#1f2328">(</span>request<span style="color:#1f2328">.</span><span style="color:#1f2328">getAmount</span><span style="color:#1f2328">()),</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">            </span><span style="color:#0a3069">&#34;subject&#34;</span><span style="color:#1f2328">,</span><span style="color:#fff"> </span>request<span style="color:#1f2328">.</span><span style="color:#1f2328">getSubject</span><span style="color:#1f2328">()</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span><span style="color:#1f2328">)));</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span>AlipayTradePagePayResponse<span style="color:#fff"> </span>response<span style="color:#fff"> </span><span style="color:#0550ae">=</span><span style="color:#fff"> </span>alipayClient<span style="color:#1f2328">.</span><span style="color:#1f2328">execute</span><span style="color:#1f2328">(</span>alipayRequest<span style="color:#1f2328">);</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span><span style="color:#cf222e">return</span><span style="color:#fff"> </span>PrepayResult<span style="color:#1f2328">.</span><span style="color:#1f2328">success</span><span style="color:#1f2328">(</span>response<span style="color:#1f2328">.</span><span style="color:#1f2328">getBody</span><span style="color:#1f2328">());</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#1f2328">}</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#57606a">// ... 其他方法实现</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#1f2328">}</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#0550ae">@Component</span><span style="color:#1f2328">(</span><span style="color:#0a3069">&#34;WECHAT&#34;</span><span style="color:#1f2328">)</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#cf222e">public</span><span style="color:#fff"> </span><span style="color:#cf222e">class</span> <span style="color:#1f2328">WechatPayAdapter</span><span style="color:#fff"> </span><span style="color:#cf222e">implements</span><span style="color:#fff"> </span>PaymentChannelAdapter<span style="color:#fff"> </span><span style="color:#1f2328">{</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#0550ae">@Override</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#cf222e">public</span><span style="color:#fff"> </span>PrepayResult<span style="color:#fff"> </span><span style="color:#6639ba">prepay</span><span style="color:#1f2328">(</span>PrepayRequest<span style="color:#fff"> </span>request<span style="color:#1f2328">)</span><span style="color:#fff"> </span><span style="color:#1f2328">{</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span><span style="color:#57606a">// 微信支付的预下单逻辑</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#1f2328">}</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#57606a">// ...</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#1f2328">}</span><span style="color:#fff">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><h4 id="552-支付路由">5.5.2 支付路由</h4>
+<p>当多个渠道都可用时，需要路由规则决定使用哪个渠道：</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>public PaymentChannelAdapter route(PaymentContext context) {
+</span></span><span style="display:flex;"><span>    // 规则1：用户指定渠道
+</span></span><span style="display:flex;"><span>    if (context.getPreferredChannel() != null) {
+</span></span><span style="display:flex;"><span>        return adapters.get(context.getPreferredChannel());
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    // 规则2：渠道有活动优惠，优先推荐
+</span></span><span style="display:flex;"><span>    Optional&lt;String&gt; promotionChannel = findChannelWithPromotion(context);
+</span></span><span style="display:flex;"><span>    if (promotionChannel.isPresent()) {
+</span></span><span style="display:flex;"><span>        return adapters.get(promotionChannel.get());
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    // 规则3：按渠道成功率排序（支付成功率高的优先）
+</span></span><span style="display:flex;"><span>    return adapters.values().stream()
+</span></span><span style="display:flex;"><span>        .max(Comparator.comparingDouble(a -&gt; getSuccessRate(a.getChannelCode())))
+</span></span><span style="display:flex;"><span>        .orElseThrow();
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></td></tr></table>
+</div>
+</div><hr>
+<h3 id="56-支付回调处理">5.6 支付回调处理</h3>
+<h4 id="561-回调的核心挑战">5.6.1 回调的核心挑战</h4>
+<p>支付完成后，第三方支付渠道会主动发送回调通知（Webhook）到我们的服务器。处理回调有几个关键要点：</p>
+<p><strong>1. 验签</strong>：验证回调确实来自支付渠道，防止伪造支付成功通知</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>public boolean verifyAlipayCallback(Map&lt;String, String&gt; params) {
+</span></span><span style="display:flex;"><span>    String sign = params.remove(&#34;sign&#34;);
+</span></span><span style="display:flex;"><span>    String signType = params.remove(&#34;sign_type&#34;);
+</span></span><span style="display:flex;"><span>    String content = buildSignContent(params); // 按字母序拼接参数
+</span></span><span style="display:flex;"><span>    return AlipaySignature.rsaCheckContent(content, sign, ALIPAY_PUBLIC_KEY, &#34;UTF-8&#34;, signType);
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><strong>2. 幂等处理</strong>：同一笔支付可能收到多次回调（渠道会重试直到收到 200 响应）</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span><span style="color:#f6f8fa;background-color:#82071e">@PostMapping(</span><span style="color:#0a3069">&#34;/callback/alipay&#34;</span><span style="color:#f6f8fa;background-color:#82071e">)</span>
+</span></span><span style="display:flex;"><span><span style="color:#f6f8fa;background-color:#82071e">public</span> <span style="color:#f6f8fa;background-color:#82071e">String</span> <span style="color:#f6f8fa;background-color:#82071e">handleAlipayCallback(@RequestParam</span> <span style="color:#f6f8fa;background-color:#82071e">Map&lt;String,</span> <span style="color:#f6f8fa;background-color:#82071e">String&gt;</span> <span style="color:#f6f8fa;background-color:#82071e">params)</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f6f8fa;background-color:#82071e">if</span> <span style="color:#f6f8fa;background-color:#82071e">(!alipayAdapter.verifyCallback(params,</span> <span style="color:#f6f8fa;background-color:#82071e">params.get(</span><span style="color:#0550ae">&#34;sign&#34;</span><span style="color:#f6f8fa;background-color:#82071e">)))</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f6f8fa;background-color:#82071e">return</span> <span style="color:#0550ae">&#34;failure&#34;</span><span style="color:#f6f8fa;background-color:#82071e">;</span> <span style="color:#57606a">// 验签失败，返回 failure，渠道不会重试
+</span></span></span><span style="display:flex;"><span>    <span style="color:#1f2328">}</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f6f8fa;background-color:#82071e">String</span> <span style="color:#f6f8fa;background-color:#82071e">outTradeNo</span> <span style="color:#f6f8fa;background-color:#82071e">=</span> <span style="color:#f6f8fa;background-color:#82071e">params.get(</span><span style="color:#0a3069">&#34;out_trade_no&#34;</span><span style="color:#f6f8fa;background-color:#82071e">);</span> <span style="color:#57606a">// 我们的支付单号
+</span></span></span><span style="display:flex;"><span>    <span style="color:#f6f8fa;background-color:#82071e">String</span> <span style="color:#f6f8fa;background-color:#82071e">tradeStatus</span> <span style="color:#f6f8fa;background-color:#82071e">=</span> <span style="color:#f6f8fa;background-color:#82071e">params.get(</span><span style="color:#0a3069">&#34;trade_status&#34;</span><span style="color:#f6f8fa;background-color:#82071e">);</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f6f8fa;background-color:#82071e">if</span> <span style="color:#f6f8fa;background-color:#82071e">(</span><span style="color:#0a3069">&#34;TRADE_SUCCESS&#34;</span><span style="color:#f6f8fa;background-color:#82071e">.equals(tradeStatus)</span> <span style="color:#f6f8fa;background-color:#82071e">||</span> <span style="color:#0a3069">&#34;TRADE_FINISHED&#34;</span><span style="color:#f6f8fa;background-color:#82071e">.equals(tradeStatus))</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#57606a">// 幂等处理：用 Redis 防止重复处理
+</span></span></span><span style="display:flex;"><span>        <span style="color:#f6f8fa;background-color:#82071e">String</span> <span style="color:#f6f8fa;background-color:#82071e">lockKey</span> <span style="color:#f6f8fa;background-color:#82071e">=</span> <span style="color:#0550ae">&#34;callback:alipay:&#34;</span> <span style="color:#f6f8fa;background-color:#82071e">+</span> <span style="color:#f6f8fa;background-color:#82071e">outTradeNo;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f6f8fa;background-color:#82071e">boolean</span> <span style="color:#f6f8fa;background-color:#82071e">isNew</span> <span style="color:#f6f8fa;background-color:#82071e">=</span> <span style="color:#f6f8fa;background-color:#82071e">redis.setIfAbsent(lockKey</span><span style="color:#1f2328">,</span> <span style="color:#0550ae">&#34;1&#34;</span><span style="color:#1f2328">,</span> <span style="color:#f6f8fa;background-color:#82071e">5,</span> <span style="color:#f6f8fa;background-color:#82071e">TimeUnit.MINUTES);</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f6f8fa;background-color:#82071e">if</span> <span style="color:#f6f8fa;background-color:#82071e">(isNew)</span> <span style="color:#f6f8fa;background-color:#82071e">{</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#f6f8fa;background-color:#82071e">paymentService.handlePaySuccess(outTradeNo,</span> <span style="color:#f6f8fa;background-color:#82071e">params.get(</span><span style="color:#0550ae">&#34;trade_no&#34;</span><span style="color:#f6f8fa;background-color:#82071e">));</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#1f2328">}</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">}</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f6f8fa;background-color:#82071e">return</span> <span style="color:#0a3069">&#34;success&#34;</span><span style="color:#f6f8fa;background-color:#82071e">;</span> <span style="color:#57606a">// 必须返回 success，否则渠道会持续重试
+</span></span></span><span style="display:flex;"><span><span style="color:#f6f8fa;background-color:#82071e">}</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><strong>3. 异步处理</strong>：回调处理逻辑可能耗时，必须快速返回 200，异步处理业务逻辑</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>public void handlePaySuccess(String paymentId, String channelTradeNo) {
+</span></span><span style="display:flex;"><span>    // 更新支付单状态（快速）
+</span></span><span style="display:flex;"><span>    paymentOrderMapper.updateSuccess(paymentId, channelTradeNo);
+</span></span><span style="display:flex;"><span>    // 异步通知订单服务（通过 MQ）
+</span></span><span style="display:flex;"><span>    mqProducer.send(&#34;payment.success&#34;, new PaymentSuccessEvent(paymentId));
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h4 id="562-主动查询兜底">5.6.2 主动查询兜底</h4>
+<p>回调可能因网络问题丢失。需要定时主动查询支付状态作为兜底：</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#0550ae">@</span>Scheduled<span style="color:#1f2328">(</span>fixedDelay<span style="color:#fff"> </span><span style="color:#0550ae">=</span><span style="color:#fff"> </span><span style="color:#0550ae">60000</span><span style="color:#1f2328">)</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#cf222e">public</span><span style="color:#fff"> </span>void<span style="color:#fff"> </span>queryPendingPayments<span style="color:#1f2328">()</span><span style="color:#fff"> </span><span style="color:#f6f8fa;background-color:#82071e">{</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#0550ae">//</span><span style="color:#fff"> </span><span style="color:#f6f8fa;background-color:#82071e">查询超过</span><span style="color:#fff"> </span><span style="color:#0550ae">5</span><span style="color:#fff"> </span><span style="color:#f6f8fa;background-color:#82071e">分钟仍未收到回调的支付单</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>List<span style="color:#0550ae">&lt;</span>PaymentOrder<span style="color:#0550ae">&gt;</span><span style="color:#fff"> </span>pendingOrders<span style="color:#fff"> </span><span style="color:#0550ae">=</span><span style="color:#fff"> </span>paymentOrderMapper<span style="color:#1f2328">.</span>selectPending<span style="color:#1f2328">(</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span>DateTime<span style="color:#1f2328">.</span>now<span style="color:#1f2328">().</span>minusMinutes<span style="color:#1f2328">(</span><span style="color:#0550ae">5</span><span style="color:#1f2328">),</span><span style="color:#fff"> </span><span style="color:#0550ae">100</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#1f2328">);</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#cf222e">for</span><span style="color:#fff"> </span><span style="color:#1f2328">(</span>PaymentOrder<span style="color:#fff"> </span><span style="color:#cf222e">order</span><span style="color:#fff"> </span><span style="color:#1f2328">:</span><span style="color:#fff"> </span>pendingOrders<span style="color:#1f2328">)</span><span style="color:#fff"> </span><span style="color:#f6f8fa;background-color:#82071e">{</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span>PaymentChannelAdapter<span style="color:#fff"> </span>adapter<span style="color:#fff"> </span><span style="color:#0550ae">=</span><span style="color:#fff"> </span>adapters<span style="color:#1f2328">.</span><span style="color:#cf222e">get</span><span style="color:#1f2328">(</span><span style="color:#cf222e">order</span><span style="color:#1f2328">.</span>getChannel<span style="color:#1f2328">());</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span>QueryResult<span style="color:#fff"> </span><span style="color:#cf222e">result</span><span style="color:#fff"> </span><span style="color:#0550ae">=</span><span style="color:#fff"> </span>adapter<span style="color:#1f2328">.</span>queryPayStatus<span style="color:#1f2328">(</span><span style="color:#cf222e">order</span><span style="color:#1f2328">.</span>getPaymentId<span style="color:#1f2328">());</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span><span style="color:#cf222e">if</span><span style="color:#fff"> </span><span style="color:#1f2328">(</span><span style="color:#cf222e">result</span><span style="color:#1f2328">.</span>isSuccess<span style="color:#1f2328">())</span><span style="color:#fff"> </span><span style="color:#f6f8fa;background-color:#82071e">{</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">            </span>handlePaySuccess<span style="color:#1f2328">(</span><span style="color:#cf222e">order</span><span style="color:#1f2328">.</span>getPaymentId<span style="color:#1f2328">(),</span><span style="color:#fff"> </span><span style="color:#cf222e">result</span><span style="color:#1f2328">.</span>getChannelTradeNo<span style="color:#1f2328">());</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span><span style="color:#f6f8fa;background-color:#82071e">}</span><span style="color:#fff"> </span><span style="color:#cf222e">else</span><span style="color:#fff"> </span><span style="color:#cf222e">if</span><span style="color:#fff"> </span><span style="color:#1f2328">(</span><span style="color:#cf222e">result</span><span style="color:#1f2328">.</span>isClosed<span style="color:#1f2328">())</span><span style="color:#fff"> </span><span style="color:#f6f8fa;background-color:#82071e">{</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">            </span>handlePayClose<span style="color:#1f2328">(</span><span style="color:#cf222e">order</span><span style="color:#1f2328">.</span>getPaymentId<span style="color:#1f2328">());</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span><span style="color:#f6f8fa;background-color:#82071e">}</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span><span style="color:#0550ae">//</span><span style="color:#fff"> </span><span style="color:#f6f8fa;background-color:#82071e">仍在支付中，继续等待</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#f6f8fa;background-color:#82071e">}</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#f6f8fa;background-color:#82071e">}</span><span style="color:#fff">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><hr>
+<h3 id="57-退款流程">5.7 退款流程</h3>
+<h4 id="571-退款的业务逻辑">5.7.1 退款的业务逻辑</h4>
+<p>退款不是简单地&quot;把钱退回去&quot;，需要考虑：</p>
+<ol>
+<li>
+<p><strong>退款金额计算</strong>：部分退款时，优惠如何处理？（参考第八章售后）</p>
+</li>
+<li>
+<p><strong>退款渠道</strong>：必须原路退回（用支付宝支付的，退到支付宝；用银行卡支付的，退到原银行卡）</p>
+</li>
+<li>
+<p><strong>退款时效</strong>：不同渠道退款到账时间不同（T+1 到 T+7）</p>
+</li>
+</ol>
+<h4 id="572-退款优先级">5.7.2 退款优先级</h4>
+<p>当订单同时使用了多种支付方式（如积分 + 现金）时，退款有优先级：</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>退款优先级：现金 &gt; 优惠券 &gt; 积分
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>原因：积分是虚拟资产，恢复成本低；现金是真实资金，优先退
+</span></span></code></pre></td></tr></table>
+</div>
+</div><div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">20
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">21
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">22
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">23
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>public List&lt;RefundItem&gt; calcRefundItems(PaymentOrder payment, long refundAmount) {
+</span></span><span style="display:flex;"><span>    List&lt;RefundItem&gt; items = new ArrayList&lt;&gt;();
+</span></span><span style="display:flex;"><span>    long remaining = refundAmount;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    // 优先退现金部分
+</span></span><span style="display:flex;"><span>    long cashPaid = payment.getCashAmount();
+</span></span><span style="display:flex;"><span>    if (remaining &gt; 0 &amp;&amp; cashPaid &gt; 0) {
+</span></span><span style="display:flex;"><span>        long cashRefund = Math.min(remaining, cashPaid);
+</span></span><span style="display:flex;"><span>        items.add(new RefundItem(CASH, cashRefund, payment.getChannel()));
+</span></span><span style="display:flex;"><span>        remaining -= cashRefund;
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    // 其次退优惠券（恢复可用）
+</span></span><span style="display:flex;"><span>    if (remaining &gt; 0 &amp;&amp; payment.getCouponAmount() &gt; 0) {
+</span></span><span style="display:flex;"><span>        items.add(new RefundItem(COUPON, payment.getCouponId(), payment.getCouponAmount()));
+</span></span><span style="display:flex;"><span>        remaining -= payment.getCouponAmount();
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    // 最后退积分
+</span></span><span style="display:flex;"><span>    if (remaining &gt; 0 &amp;&amp; payment.getPointAmount() &gt; 0) {
+</span></span><span style="display:flex;"><span>        long pointRefund = Math.min(remaining, payment.getPointAmount());
+</span></span><span style="display:flex;"><span>        items.add(new RefundItem(POINT, pointRefund, null));
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    return items;
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h4 id="573-部分退款">5.7.3 部分退款</h4>
+<p>一笔订单有 3 件商品，退其中 1 件，需要按比例退款：</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">8
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>订单总价：300 元（商品 100 + 100 + 100）
+</span></span><span style="display:flex;"><span>优惠券：-30 元
+</span></span><span style="display:flex;"><span>实付：270 元
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>退第一件商品：
+</span></span><span style="display:flex;"><span>  商品原价：100 元
+</span></span><span style="display:flex;"><span>  分摊优惠：-10 元（30 × 100/300）
+</span></span><span style="display:flex;"><span>  应退：90 元
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>注意：退款金额不能简单按原价退，必须按实付比例计算。</p>
+<hr>
+<h3 id="58-对账系统">5.8 对账系统</h3>
+<h4 id="581-为什么需要对账">5.8.1 为什么需要对账</h4>
+<p>系统之间的数据流转可能因为各种原因出现差异：</p>
+<p>网络超时导致支付成功但我方未收到回调
+退款接口调用失败但渠道侧已退款
+人工操作失误导致数据不一致
+系统 Bug 导致金额计算错误</p>
+<p>对账就是定期将我方账本与外部机构账本进行核对，发现差异并处理。</p>
+<h4 id="582-对账的类型">5.8.2 对账的类型</h4>
+<table>
+  <thead>
+      <tr>
+          <th>对账类型</th>
+          <th>核对双方</th>
+          <th>频率</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>&mdash;</td>
+          <td>&mdash;</td>
+          <td>&mdash;</td>
+      </tr>
+      <tr>
+          <td>内部对账</td>
+          <td>订单系统 vs 支付系统</td>
+          <td>实时/每小时</td>
+      </tr>
+      <tr>
+          <td>渠道对账</td>
+          <td>支付系统 vs 支付宝/微信</td>
+          <td>每日 T+1</td>
+      </tr>
+      <tr>
+          <td>银行对账</td>
+          <td>支付系统 vs 银行账单</td>
+          <td>每日</td>
+      </tr>
+      <tr>
+          <td>结算对账</td>
+          <td>支付系统 vs 结算系统</td>
+          <td>每日</td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="583-渠道对账流程">5.8.3 渠道对账流程</h4>
+<p>以支付宝为例：</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>每天凌晨：
+</span></span><span style="display:flex;"><span>  1. 支付宝生成前一天的账单文件（CSV 格式）
+</span></span><span style="display:flex;"><span>  2. 我方系统下载账单文件
+</span></span><span style="display:flex;"><span>  3. 解析账单，与本地支付流水逐条比对
+</span></span><span style="display:flex;"><span>  4. 标记差异：
+</span></span><span style="display:flex;"><span>     ├── 平账：双方金额一致
+</span></span><span style="display:flex;"><span>     ├── 长款：我方记录有，支付宝没有（或金额偏大）→ 需退款给用户
+</span></span><span style="display:flex;"><span>     ├── 短款：支付宝有，我方没有（或金额偏小）→ 需补收款或补记录
+</span></span><span style="display:flex;"><span>     └── 漏单：我方有订单，但支付宝无对应流水（可能是支付超时未成功）
+</span></span><span style="display:flex;"><span>  5. 将差异写入差错表，发送告警
+</span></span><span style="display:flex;"><span>  6. 人工复核差异，执行处理
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><strong>对账文件解析示例</strong>：</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">20
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">21
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">22
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">23
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">24
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">25
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">26
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">27
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">28
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">29
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">30
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">31
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">32
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">33
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">34
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#cf222e">public</span><span style="color:#fff"> </span>void<span style="color:#fff"> </span>reconcileAlipayBill<span style="color:#1f2328">(</span>LocalDate<span style="color:#fff"> </span><span style="color:#6639ba">date</span><span style="color:#1f2328">)</span><span style="color:#fff"> </span><span style="color:#f6f8fa;background-color:#82071e">{</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#0550ae">//</span><span style="color:#fff"> </span><span style="color:#0550ae">1</span><span style="color:#1f2328">.</span><span style="color:#fff"> </span><span style="color:#f6f8fa;background-color:#82071e">下载支付宝账单</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>String<span style="color:#fff"> </span>billContent<span style="color:#fff"> </span><span style="color:#0550ae">=</span><span style="color:#fff"> </span>alipayAdapter<span style="color:#1f2328">.</span>downloadBill<span style="color:#1f2328">(</span><span style="color:#6639ba">date</span><span style="color:#1f2328">);</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>List<span style="color:#0550ae">&lt;</span>AlipayBillRecord<span style="color:#0550ae">&gt;</span><span style="color:#fff"> </span>alipayRecords<span style="color:#fff"> </span><span style="color:#0550ae">=</span><span style="color:#fff"> </span>parseBill<span style="color:#1f2328">(</span>billContent<span style="color:#1f2328">);</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#0550ae">//</span><span style="color:#fff"> </span><span style="color:#0550ae">2</span><span style="color:#1f2328">.</span><span style="color:#fff"> </span><span style="color:#f6f8fa;background-color:#82071e">查询我方当日支付流水</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span>List<span style="color:#0550ae">&lt;</span>PaymentFlow<span style="color:#0550ae">&gt;</span><span style="color:#fff"> </span>localFlows<span style="color:#fff"> </span><span style="color:#0550ae">=</span><span style="color:#fff"> </span>paymentFlowMapper<span style="color:#1f2328">.</span>selectByDate<span style="color:#1f2328">(</span><span style="color:#6639ba">date</span><span style="color:#1f2328">);</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#cf222e">Map</span><span style="color:#0550ae">&lt;</span>String<span style="color:#1f2328">,</span><span style="color:#fff"> </span>PaymentFlow<span style="color:#0550ae">&gt;</span><span style="color:#fff"> </span>localFlowMap<span style="color:#fff"> </span><span style="color:#0550ae">=</span><span style="color:#fff"> </span>localFlows<span style="color:#1f2328">.</span>stream<span style="color:#1f2328">()</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span><span style="color:#1f2328">.</span>collect<span style="color:#1f2328">(</span>Collectors<span style="color:#1f2328">.</span>toMap<span style="color:#1f2328">(</span>PaymentFlow<span style="color:#1f2328">::</span>getChannelTradeNo<span style="color:#1f2328">,</span><span style="color:#fff"> </span>f<span style="color:#fff"> </span><span style="color:#0550ae">-&gt;</span><span style="color:#fff"> </span>f<span style="color:#1f2328">));</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#cf222e">for</span><span style="color:#fff"> </span><span style="color:#1f2328">(</span>AlipayBillRecord<span style="color:#fff"> </span>record<span style="color:#fff"> </span><span style="color:#1f2328">:</span><span style="color:#fff"> </span>alipayRecords<span style="color:#1f2328">)</span><span style="color:#fff"> </span><span style="color:#f6f8fa;background-color:#82071e">{</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span>PaymentFlow<span style="color:#fff"> </span>localFlow<span style="color:#fff"> </span><span style="color:#0550ae">=</span><span style="color:#fff"> </span>localFlowMap<span style="color:#1f2328">.</span><span style="color:#cf222e">get</span><span style="color:#1f2328">(</span>record<span style="color:#1f2328">.</span>getTradeNo<span style="color:#1f2328">());</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span><span style="color:#cf222e">if</span><span style="color:#fff"> </span><span style="color:#1f2328">(</span>localFlow<span style="color:#fff"> </span><span style="color:#0550ae">==</span><span style="color:#fff"> </span><span style="color:#cf222e">null</span><span style="color:#1f2328">)</span><span style="color:#fff"> </span><span style="color:#f6f8fa;background-color:#82071e">{</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">            </span><span style="color:#0550ae">//</span><span style="color:#fff"> </span><span style="color:#f6f8fa;background-color:#82071e">漏单：支付宝有，我方无</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">            </span>reconcileErrorMapper<span style="color:#1f2328">.</span><span style="color:#cf222e">insert</span><span style="color:#1f2328">(</span><span style="color:#cf222e">new</span><span style="color:#fff"> </span>ReconcileError<span style="color:#1f2328">(</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">                </span><span style="color:#6639ba">date</span><span style="color:#1f2328">,</span><span style="color:#fff"> </span>record<span style="color:#1f2328">.</span>getTradeNo<span style="color:#1f2328">(),</span><span style="color:#fff"> </span>MISSING_LOCAL<span style="color:#1f2328">,</span><span style="color:#fff"> </span>record<span style="color:#1f2328">.</span>getAmount<span style="color:#1f2328">()</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">            </span><span style="color:#1f2328">));</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span><span style="color:#f6f8fa;background-color:#82071e">}</span><span style="color:#fff"> </span><span style="color:#cf222e">else</span><span style="color:#fff"> </span><span style="color:#cf222e">if</span><span style="color:#fff"> </span><span style="color:#1f2328">(</span><span style="color:#0550ae">!</span>Objects<span style="color:#1f2328">.</span><span style="color:#cf222e">equals</span><span style="color:#1f2328">(</span>localFlow<span style="color:#1f2328">.</span>getAmount<span style="color:#1f2328">(),</span><span style="color:#fff"> </span>record<span style="color:#1f2328">.</span>getAmount<span style="color:#1f2328">()))</span><span style="color:#fff"> </span><span style="color:#f6f8fa;background-color:#82071e">{</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">            </span><span style="color:#0550ae">//</span><span style="color:#fff"> </span><span style="color:#f6f8fa;background-color:#82071e">金额不一致</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">            </span>reconcileErrorMapper<span style="color:#1f2328">.</span><span style="color:#cf222e">insert</span><span style="color:#1f2328">(</span><span style="color:#cf222e">new</span><span style="color:#fff"> </span>ReconcileError<span style="color:#1f2328">(</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">                </span><span style="color:#6639ba">date</span><span style="color:#1f2328">,</span><span style="color:#fff"> </span>record<span style="color:#1f2328">.</span>getTradeNo<span style="color:#1f2328">(),</span><span style="color:#fff"> </span>AMOUNT_MISMATCH<span style="color:#1f2328">,</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">                </span>localFlow<span style="color:#1f2328">.</span>getAmount<span style="color:#1f2328">(),</span><span style="color:#fff"> </span>record<span style="color:#1f2328">.</span>getAmount<span style="color:#1f2328">()</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">            </span><span style="color:#1f2328">));</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span><span style="color:#f6f8fa;background-color:#82071e">}</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span>localFlowMap<span style="color:#1f2328">.</span>remove<span style="color:#1f2328">(</span>record<span style="color:#1f2328">.</span>getTradeNo<span style="color:#1f2328">());</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#f6f8fa;background-color:#82071e">}</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#0550ae">//</span><span style="color:#fff"> </span><span style="color:#f6f8fa;background-color:#82071e">我方有但支付宝无的记录</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#cf222e">for</span><span style="color:#fff"> </span><span style="color:#1f2328">(</span>PaymentFlow<span style="color:#fff"> </span>remaining<span style="color:#fff"> </span><span style="color:#1f2328">:</span><span style="color:#fff"> </span>localFlowMap<span style="color:#1f2328">.</span><span style="color:#cf222e">values</span><span style="color:#1f2328">())</span><span style="color:#fff"> </span><span style="color:#f6f8fa;background-color:#82071e">{</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span>reconcileErrorMapper<span style="color:#1f2328">.</span><span style="color:#cf222e">insert</span><span style="color:#1f2328">(</span><span style="color:#cf222e">new</span><span style="color:#fff"> </span>ReconcileError<span style="color:#1f2328">(</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">            </span><span style="color:#6639ba">date</span><span style="color:#1f2328">,</span><span style="color:#fff"> </span>remaining<span style="color:#1f2328">.</span>getChannelTradeNo<span style="color:#1f2328">(),</span><span style="color:#fff"> </span>MISSING_CHANNEL<span style="color:#1f2328">,</span><span style="color:#fff"> </span>remaining<span style="color:#1f2328">.</span>getAmount<span style="color:#1f2328">()</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">        </span><span style="color:#1f2328">));</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#fff">    </span><span style="color:#f6f8fa;background-color:#82071e">}</span><span style="color:#fff">
+</span></span></span><span style="display:flex;"><span><span style="color:#f6f8fa;background-color:#82071e">}</span><span style="color:#fff">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><h4 id="584-差错处理">5.8.4 差错处理</h4>
+<p>差错分三类：</p>
+<p><strong>长款</strong>（我方账面金额 &gt; 实际到账金额）：</p>
+<p>原因：我方记录了支付成功，但渠道实际未成功
+处理：向用户退款，更正支付状态</p>
+<p><strong>短款</strong>（我方账面金额 原因：渠道记录了收款，但我方未更新状态
+处理：补录支付成功记录，触发发货</p>
+<p><strong>漏单</strong>：</p>
+<p>原因：回调丢失
+处理：主动查询渠道状态，补处理</p>
+<hr>
+<h3 id="59-支付安全">5.9 支付安全</h3>
+<h4 id="591-常见攻击手段">5.9.1 常见攻击手段</h4>
+<p><strong>篡改支付金额</strong>：恶意用户修改请求中的支付金额（如将 1000 元改为 1 元）。</p>
+<p>防御：支付单在服务端创建，金额由服务端计算，客户端只传入支付单 ID，不信任客户端传来的金额。</p>
+<p><strong>重放攻击</strong>：截获合法请求，重复发送。</p>
+<p>防御：每个支付请求携带时间戳和随机数（nonce），服务端校验时间戳在合理范围内（如 5 分钟），且 nonce 未被使用过。</p>
+<p><strong>伪造回调</strong>：伪装成支付宝/微信发送虚假支付成功回调。</p>
+<p>防御：严格验签，验证回调的数字签名（使用渠道的公钥验证）。</p>
+<h4 id="592-支付限额与风控">5.9.2 支付限额与风控</h4>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>public void checkPaymentRisk(PaymentContext context) {
+</span></span><span style="display:flex;"><span>    long userId = context.getUserId();
+</span></span><span style="display:flex;"><span>    long amount = context.getAmount();
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    // 1. 单笔金额限制
+</span></span><span style="display:flex;"><span>    if (amount &gt; MAX_SINGLE_PAYMENT) {
+</span></span><span style="display:flex;"><span>        throw new PaymentException(&#34;单笔支付金额超限&#34;);
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    // 2. 日累计金额限制
+</span></span><span style="display:flex;"><span>    long dailyTotal = paymentFlowMapper.sumTodayAmount(userId);
+</span></span><span style="display:flex;"><span>    if (dailyTotal + amount &gt; MAX_DAILY_PAYMENT) {
+</span></span><span style="display:flex;"><span>        throw new PaymentException(&#34;今日支付金额已达上限&#34;);
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    // 3. 频率限制（1分钟内最多支付3次）
+</span></span><span style="display:flex;"><span>    long recentCount = paymentFlowMapper.countRecentPayments(userId, 1);
+</span></span><span style="display:flex;"><span>    if (recentCount &gt;= 3) {
+</span></span><span style="display:flex;"><span>        throw new PaymentException(&#34;支付频率过高，请稍后重试&#34;);
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></td></tr></table>
+</div>
+</div><hr>
+<h3 id="510-大厂方案对比">5.10 大厂方案对比</h3>
+<h4 id="5101-阿里支付宝的账户体系">5.10.1 阿里：支付宝的账户体系</h4>
+<p>支付宝不只是一个支付渠道，它有独立的账户体系：</p>
+<p><strong>余额账户</strong>：用户充值的现金
+<strong>余额宝</strong>：理财资金，可直接支付
+<strong>花呗</strong>：消费贷款，先消费后还款
+<strong>借呗</strong>：信用贷款</p>
+<p>淘宝订单支付时，优先推荐支付宝（因为资金留在阿里系内），且支付宝支付可以享受花呗免息等特权。这是阿里金融生态的核心竞争力。</p>
+<p>技术上，支付宝支付是<strong>同步支付</strong>（用户在同一 App 内切换到支付宝 SDK 完成支付，结果立即返回），而不是跳转到支付宝 App 后再回调。</p>
+<h4 id="5102-京东白条的账务模型">5.10.2 京东：白条的账务模型</h4>
+<p>京东白条是&quot;先享后付&quot;的消费贷产品，技术上的特殊之处：</p>
+<ol>
+<li>
+<p><strong>拆账</strong>：用户用白条支付 1000 元，拆成 3 期，每期还 333.33 元</p>
+</li>
+<li>
+<p><strong>利息计算</strong>：按日计算利息，还款时收取利息</p>
+</li>
+<li>
+<p><strong>逾期处理</strong>：逾期未还，收取罚息，并报送征信</p>
+</li>
+</ol>
+<p>白条的资金流与普通支付不同：</p>
+<p>用户支付时，资金来源是京东提供的授信额度（非用户自有资金）
+商家实际收到的款项来自京东（不是用户直接付款）
+用户向京东还款，按期还清</p>
+<p>这意味着白条订单的资金流是：<code>商家 ← 京东 ← 用户（分期）</code>，而不是 <code>商家 ← 用户</code>。</p>
+<h4 id="5103-拼多多微信支付的深度绑定">5.10.3 拼多多：微信支付的深度绑定</h4>
+<p>拼多多早期只支持微信支付，这与其发展路径高度相关（依托微信生态发展）。</p>
+<p>技术依赖带来的问题：</p>
+<p>微信支付服务故障时，拼多多完全无法收款（2019年曾发生）
+微信调整 API 时，拼多多必须跟进更新</p>
+<p>后来拼多多逐步接入支付宝和银行卡支付，实现渠道多样化。</p>
+<h4 id="5104-字节自建支付能力">5.10.4 字节：自建支付能力</h4>
+<p>抖音逐步建立了自己的支付产品&quot;抖音支付&quot;（基于银行牌照），目的是：</p>
+<ol>
+<li>
+<p>减少对微信支付/支付宝的手续费依赖（每笔交易约 0.6% 手续费）</p>
+</li>
+<li>
+<p>获取支付数据，用于风控和用户分析</p>
+</li>
+<li>
+<p>打通抖音金融生态（直播打赏、理财等）</p>
+</li>
+</ol>
+<p>技术上，自建支付需要申请<strong>支付业务许可证</strong>，对接银联、银行，实现资金清算，复杂度远高于接第三方支付 SDK。</p>
+<hr>
+<h3 id="511-踩坑经验">5.11 踩坑经验</h3>
+<h4 id="5111-支付成功但订单未更新">5.11.1 支付成功但订单未更新</h4>
+<p><strong>场景</strong>：用户支付成功，但订单状态仍显示&quot;待支付&quot;。</p>
+<p><strong>原因</strong>：支付成功回调到达，但处理回调的服务刚好在重启，回调消息丢失。</p>
+<p><strong>解决方案</strong>：</p>
+<ol>
+<li>
+<p>回调快速返回 200，先写入消息队列，再异步处理</p>
+</li>
+<li>
+<p>定时主动查询支付状态（兜底）</p>
+</li>
+<li>
+<p>用户端提供&quot;刷新支付状态&quot;按钮</p>
+</li>
+</ol>
+<h4 id="5112-退款重复发起">5.11.2 退款重复发起</h4>
+<p><strong>场景</strong>：退款接口超时，客户端重试，导致两次退款请求都发送到支付渠道。</p>
+<p><strong>解决方案</strong>：</p>
+<ol>
+<li>
+<p>退款接口幂等：以退款单号为唯一标识，渠道侧的退款接口通常支持幂等</p>
+</li>
+<li>
+<p>创建退款单时用数据库唯一约束防止重复</p>
+</li>
+</ol>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">8
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>// 调用支付宝退款接口（支持幂等）
+</span></span><span style="display:flex;"><span>AlipayTradeRefundRequest request = new AlipayTradeRefundRequest();
+</span></span><span style="display:flex;"><span>request.setBizContent(JSON.toJSONString(Map.of(
+</span></span><span style="display:flex;"><span>    &#34;trade_no&#34;, channelTradeNo,
+</span></span><span style="display:flex;"><span>    &#34;out_request_no&#34;, refundId, // 退款单号，支付宝用此做幂等
+</span></span><span style="display:flex;"><span>    &#34;refund_amount&#34;, formatAmount(amount),
+</span></span><span style="display:flex;"><span>    &#34;refund_reason&#34;, reason
+</span></span><span style="display:flex;"><span>)));
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h4 id="5113-对账时区问题">5.11.3 对账时区问题</h4>
+<p><strong>场景</strong>：凌晨 00:00-00:05 之间的交易，在对账时出现&quot;漏单&quot;差异。</p>
+<p><strong>原因</strong>：支付宝账单按北京时间（UTC+8）截取，我方按 UTC 时间截取，导致两端的日期范围不一致。</p>
+<p><strong>解决方案</strong>：统一使用北京时间（与各渠道保持一致），内部系统时区统一配置：</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>// JVM 启动参数
+</span></span><span style="display:flex;"><span>-Duser.timezone=Asia/Shanghai
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>// 或代码中明确指定
+</span></span><span style="display:flex;"><span>ZoneId BEIJING = ZoneId.of(&#34;Asia/Shanghai&#34;);
+</span></span><span style="display:flex;"><span>LocalDate billDate = LocalDate.now(BEIJING).minusDays(1);
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h4 id="5114-渠道费率变更未同步">5.11.4 渠道费率变更未同步</h4>
+<p><strong>场景</strong>：微信支付将手续费率从 0.6% 调整为 0.38%，但我方系统的费率配置未更新，导致对账时商家实际收款与预期不符。</p>
+<p><strong>解决方案</strong>：渠道费率配置化（不要硬编码），并建立费率变更的通知和同步机制。</p>
+<hr>
+<h3 id="章节小结">章节小结</h3>
+<p>本章覆盖了支付系统的全貌：</p>
+<p><strong>收银台</strong>：聚合支付方式、路由选择、展示优惠
+<strong>适配层</strong>：屏蔽各渠道差异，统一接口
+<strong>回调处理</strong>：验签 → 幂等 → 快速返回 → 异步处理
+<strong>退款</strong>：原路退回原则，按实付比例计算，优先退现金
+<strong>对账</strong>：每日与渠道核账，处理长款/短款/漏单三类差异
+<strong>安全</strong>：金额服务端计算、验签、限额风控</p>
+<p>核心原则：<strong>宁可慢、不能错；事后可对账、差异可追溯</strong>。</p>
+<p><strong>下一章</strong>：库存系统设计——如何在每秒数万次请求下，保证库存数字永远正确？</p>
+<hr>
+<p><em>第五章完</em></p>
+<hr>
+<ul class="pa0">
+  
+   <li class="list di">
+     <a href="/tags/%E7%94%B5%E5%95%86/" class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">电商</a>
+   </li>
+  
+   <li class="list di">
+     <a href="/tags/%E6%94%AF%E4%BB%98%E7%B3%BB%E7%BB%9F/" class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">支付系统</a>
+   </li>
+  
+   <li class="list di">
+     <a href="/tags/%E5%AF%B9%E8%B4%A6%E7%B3%BB%E7%BB%9F/" class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">对账系统</a>
+   </li>
+  
+</ul>
+
+      
+    </div><aside class="w-30-l mt6-l"><div class="bg-light-gray pa3 nested-list-reset nested-copy-line-height nested-links">
+    <p class="f5 b mb3">这个posts中有</p>
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#第五章支付系统与对账">第五章：支付系统与对账</a>
+      <ul>
+        <li><a href="#51-支付系统的定位">5.1 支付系统的定位</a></li>
+        <li><a href="#52-支付系统架构">5.2 支付系统架构</a></li>
+        <li><a href="#53-支付单设计">5.3 支付单设计</a></li>
+        <li><a href="#54-收银台设计">5.4 收银台设计</a></li>
+        <li><a href="#55-支付渠道适配层">5.5 支付渠道适配层</a></li>
+        <li><a href="#56-支付回调处理">5.6 支付回调处理</a></li>
+        <li><a href="#57-退款流程">5.7 退款流程</a></li>
+        <li><a href="#58-对账系统">5.8 对账系统</a></li>
+        <li><a href="#59-支付安全">5.9 支付安全</a></li>
+        <li><a href="#510-大厂方案对比">5.10 大厂方案对比</a></li>
+        <li><a href="#511-踩坑经验">5.11 踩坑经验</a></li>
+        <li><a href="#章节小结">章节小结</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+
+
+
+
+  <div class="bg-light-gray pa3 nested-list-reset nested-copy-line-height nested-links">
+    <p class="f5 b mb3">相关內容</p>
+    <ul class="pa0 list">
+	   
+	     <li  class="mb2">
+          <a href="/posts/%E7%94%B5%E5%95%86/%E7%AC%AC12%E7%AB%A0-%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%E5%AF%B9%E8%B4%A6%E4%B8%8E%E8%B5%84%E9%87%91%E6%B8%85%E7%BB%93%E7%AE%97/">第十二章：对账与资金清结算</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/%E7%94%B5%E5%95%86/%E7%AC%AC7%E7%AB%A0-%E7%AC%AC%E4%B8%83%E7%AB%A0%E7%89%A9%E6%B5%81%E4%B8%8E%E5%B1%A5%E7%BA%A6/">第七章：物流与履约</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/%E7%94%B5%E5%95%86/%E7%AC%AC9%E7%AB%A0-%E7%AC%AC%E4%B9%9D%E7%AB%A0%E4%BF%83%E9%94%80%E4%B8%8E%E8%90%A5%E9%94%80%E7%B3%BB%E7%BB%9F/">第九章：促销与营销系统</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/%E7%94%B5%E5%95%86/%E7%AC%AC8%E7%AB%A0-%E7%AC%AC%E5%85%AB%E7%AB%A0%E5%94%AE%E5%90%8E%E4%B8%8E%E9%80%86%E5%90%91%E6%B5%81%E7%A8%8B/">第八章：售后与逆向流程</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/%E7%94%B5%E5%95%86/%E7%AC%AC6%E7%AB%A0-%E7%AC%AC%E5%85%AD%E7%AB%A0%E5%BA%93%E5%AD%98%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1/">第六章：库存系统设计</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/%E7%94%B5%E5%95%86/%E7%AC%AC11%E7%AB%A0-%E7%AC%AC%E5%8D%81%E4%B8%80%E7%AB%A0%E5%88%86%E5%BA%93%E5%88%86%E8%A1%A8%E4%B8%8E%E9%AB%98%E5%B9%B6%E5%8F%91/">第十一章：分库分表与高并发</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/%E7%94%B5%E5%95%86/%E7%AC%AC10%E7%AB%A0-%E7%AC%AC%E5%8D%81%E7%AB%A0%E8%AE%A2%E5%8D%95%E7%8A%B6%E6%80%81%E6%9C%BA%E8%AE%BE%E8%AE%A1/">第十章：订单状态机设计</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/%E7%94%B5%E5%95%86/%E7%AC%AC4%E7%AB%A0-%E7%AC%AC%E5%9B%9B%E7%AB%A0%E8%AE%A2%E5%8D%95%E5%88%9B%E5%BB%BA%E4%B8%8E%E5%B9%82%E7%AD%89/">第四章：订单创建与幂等</a>
+        </li>
+	    
+    </ul>
+</div>
+
+</aside></article>
+
+    </main>
+    <footer class="bg-white bottom-0 w-100 pa3" role="contentinfo">
+  <div class="flex justify-between">
+  <a class="f4 fw4 hover-white white-70 dn dib-ns pv2 ph3 no-underline" href="http://localhost:1313/" >
+    &copy;  程序员技术博客 2026 
+  </a>
+    <div><div class="ananke-socials"></div>
+</div>
+  </div>
+</footer>
+
+  </body>
+</html>

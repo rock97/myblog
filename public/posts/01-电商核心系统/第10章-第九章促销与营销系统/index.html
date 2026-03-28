@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    
+    <title>第九章：促销与营销系统 | 程序员技术博客</title>
+    <meta name="viewport" content="width=device-width,minimum-scale=1">
+    <meta name="description" content="第九章：促销与营销系统 - 电商订单系统核心技术详解">
+    <meta name="generator" content="Hugo 0.159.1">
+    
+    
+    
+      <meta name="robots" content="noindex, nofollow">
+    
+    <meta name="author" content="zhihuali">
+    
+
+    
+<link rel="stylesheet" href="/ananke/css/main.min.css" >
+
+
+
+
+    
+
+
+    
+      
+
+    
+
+    
+
+    
+      <link rel="canonical" href="http://localhost:1313/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC10%E7%AB%A0-%E7%AC%AC%E4%B9%9D%E7%AB%A0%E4%BF%83%E9%94%80%E4%B8%8E%E8%90%A5%E9%94%80%E7%B3%BB%E7%BB%9F/">
+    
+
+    
+    
+    <meta property="og:url" content="http://localhost:1313/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC10%E7%AB%A0-%E7%AC%AC%E4%B9%9D%E7%AB%A0%E4%BF%83%E9%94%80%E4%B8%8E%E8%90%A5%E9%94%80%E7%B3%BB%E7%BB%9F/">
+  <meta property="og:site_name" content="程序员技术博客">
+  <meta property="og:title" content="第九章：促销与营销系统">
+  <meta property="og:description" content="第九章：促销与营销系统 - 电商订单系统核心技术详解">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-03-28T08:37:53+08:00">
+    <meta property="article:modified_time" content="2026-03-28T08:37:53+08:00">
+    <meta property="article:tag" content="电商">
+    <meta property="article:tag" content="促销系统">
+
+  <meta itemprop="name" content="第九章：促销与营销系统">
+  <meta itemprop="description" content="第九章：促销与营销系统 - 电商订单系统核心技术详解">
+  <meta itemprop="datePublished" content="2026-03-28T08:37:53+08:00">
+  <meta itemprop="dateModified" content="2026-03-28T08:37:53+08:00">
+  <meta itemprop="wordCount" content="704">
+  <meta itemprop="keywords" content="电商,促销系统">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="第九章：促销与营销系统">
+  <meta name="twitter:description" content="第九章：促销与营销系统 - 电商订单系统核心技术详解">
+
+	
+<link rel="stylesheet" href="/css/custom-dark.css">
+
+  </head><body class="ma0 avenir bg-white development is-page is-page page-第10章-第九章促销与营销系统">
+    
+  
+
+  <header>
+    <div class="bg-white">
+      <nav class="pv3 ph3 ph4-ns" role="navigation">
+  <div class="flex-l center items-center justify-between">
+    <a href="/" class="f3 fw2 hover-white white-90 dib no-underline">
+      
+        程序员技术博客
+      
+    </a>
+    <div class="flex-l items-center">
+      
+
+      
+        <ul class="pl0 mr3">
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/" title="首页 页">
+              首页
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/" title="电商核心系统 页">
+              电商核心系统
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/posts/02-%E4%BE%9B%E5%BA%94%E9%93%BE%E7%B3%BB%E7%BB%9F/" title="供应链系统 页">
+              供应链系统
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/posts/03-%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/" title="架构设计 页">
+              架构设计
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/posts/04-%E5%85%B3%E4%BA%8E/" title="关于 页">
+              关于
+            </a>
+          </li>
+          
+        </ul>
+      
+      <div class="ananke-socials"></div>
+
+    </div>
+  </div>
+</nav>
+
+    </div>
+  </header>
+
+
+
+    <main class="pb7" role="main">
+      
+  
+  <article class="flex-l mw8 center ph3 flex-wrap justify-between">
+    <header class="mt4 w-100">
+      <aside class="instapaper_ignoref b helvetica tracked ttu">
+        Posts
+      </aside><div id="sharing" class="mt3 ananke-socials"></div>
+<h1 class="f1 athelas mt3 mb1">第九章：促销与营销系统</h1>
+      
+      <p class="tracked">
+        <strong>
+        zhihuali</strong>
+      </p>
+      
+      
+      <time class="f6 mv4 dib tracked" datetime="2026-03-28T08:37:53&#43;08:00">三月 28, 2026</time>
+      
+
+      
+    </header>
+
+    
+    <link rel="stylesheet" href="/css/ebook-style.css">
+
+    <div class="nested-copy-line-height lh-copy serif f4 nested-links mid-gray w-two-thirds-l">
+      
+      <!-- 章节内容保持原始 HTML 结构以保留样式 -->
+<h1 id="第九章-促销与营销系统">第九章：促销与营销系统</h1>
+<hr>
+<h2 id="9-1-营销系统的价值">9.1 营销系统的价值</h2>
+<p>营销系统是电商平台撬动销售增长的核心工具。一个优秀的营销系统能让用户"花更少的钱，买更多的东西"（用户视角），同时让平台"用更低的成本，获得更高的 GMV"（平台视角）。</p>
+<p>从技术角度，营销系统面临独特的挑战：</p>
+<li style="margin-left:0px"><strong>规则复杂</strong>：满减、折扣、优惠券、积分……数十种促销类型可能叠加或互斥</li>
+<li style="margin-left:0px"><strong>实时性要求</strong>：用户结算时需要在 100ms 内计算完所有优惠</li>
+<li style="margin-left:0px"><strong>防薅羊毛</strong>：用户会想方设法利用规则漏洞最大化优惠</li>
+<li style="margin-left:0px"><strong>高并发</strong>：大促开始时，数百万用户同时领券、同时结算</li>
+<hr>
+<h2 id="9-2-促销类型全景">9.2 促销类型全景</h2>
+<h3 id="9-2-1-按优惠形式分类">9.2.1 按优惠形式分类</h3>
+<table>
+<tr>
+<th>类型</th>
+<th>说明</th>
+<th>典型表现</th>
+</tr>
+<tr>
+<td>---</td>
+<td>---</td>
+<td>---</td>
+</tr>
+<tr>
+<td>直降</td>
+<td>商品直接降价</td>
+<td>原价 999，现价 799</td>
+</tr>
+<tr>
+<td>折扣</td>
+<td>按比例打折</td>
+<td>全场 8 折</td>
+</tr>
+<tr>
+<td>满减</td>
+<td>满额减价</td>
+<td>满 300 减 50</td>
+</tr>
+<tr>
+<td>满折</td>
+<td>满额打折</td>
+<td>满 500 打 9 折</td>
+</tr>
+<tr>
+<td>满赠</td>
+<td>满额赠品</td>
+<td>满 200 赠品一份</td>
+</tr>
+<tr>
+<td>优惠券</td>
+<td>特定场景减免</td>
+<td>无门槛 50 元券</td>
+</tr>
+<tr>
+<td>秒杀</td>
+<td>限时限量低价</td>
+<td>9.9 元秒杀</td>
+</tr>
+<tr>
+<td>拼团</td>
+<td>多人参与享低价</td>
+<td>3 人拼团享 5 折</td>
+</tr>
+<tr>
+<td>预售</td>
+<td>定金膨胀</td>
+<td>付 50 元定金，抵 200 元</td>
+</tr>
+<tr>
+<td>积分</td>
+<td>积分换购/抵扣</td>
+<td>100 积分 = 1 元</td>
+</tr>
+<tr>
+<td>买赠</td>
+<td>买指定商品送赠品</td>
+<td>买手机送保护壳</td>
+</tr>
+</table>
+<h3 id="9-2-2-按作用维度分类">9.2.2 按作用维度分类</h3>
+<table>
+<tr>
+<th>维度</th>
+<th>说明</th>
+<th>典型促销</th>
+</tr>
+<tr>
+<td>---</td>
+<td>---</td>
+<td>---</td>
+</tr>
+<tr>
+<td>商品维度</td>
+<td>针对特定 SKU/SPU</td>
+<td>商品打折、秒杀</td>
+</tr>
+<tr>
+<td>店铺维度</td>
+<td>针对单个商家店铺</td>
+<td>店铺满减、店铺优惠券</td>
+</tr>
+<tr>
+<td>平台维度</td>
+<td>全平台生效</td>
+<td>平台补贴、跨店满减</td>
+</tr>
+<tr>
+<td>用户维度</td>
+<td>针对特定用户群体</td>
+<td>新用户专享、会员优惠</td>
+</tr>
+</table>
+<hr>
+<h2 id="9-3-优惠券系统">9.3 优惠券系统</h2>
+<h3 id="9-3-1-优惠券的数据模型">9.3.1 优惠券的数据模型</h3>
+<p>优惠券分两层：<strong>券模板</strong>（定义规则）和<strong>用户券</strong>（用户持有的具体实例）：</p>
+<pre><code class="language-sql">-- 券模板（运营配置）
+CREATE TABLE coupon_template (
+    id              BIGINT       NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    template_code   VARCHAR(32)  NOT NULL UNIQUE COMMENT '模板编码',
+    name            VARCHAR(128) NOT NULL COMMENT '优惠券名称',
+    type            TINYINT      NOT NULL COMMENT '1满减券 2折扣券 3无门槛券 4免邮券',
+    discount_type   TINYINT      NOT NULL COMMENT '1固定金额 2百分比折扣',
+    discount_value  BIGINT       NOT NULL COMMENT '优惠值（金额/折扣率×100）',
+    min_order_amount BIGINT      NOT NULL DEFAULT 0 COMMENT '最低使用门槛，单位分',
+    max_discount    BIGINT       COMMENT '最大优惠金额（折扣券专用），单位分',
+    total_count     INT          NOT NULL COMMENT '发放总量，-1为不限',
+    per_user_limit  INT          NOT NULL DEFAULT 1 COMMENT '每人限领数量',
+    valid_type      TINYINT      NOT NULL COMMENT '1固定时间 2领取后N天',
+    valid_start     DATETIME     COMMENT '生效时间（固定时间类型）',
+    valid_end       DATETIME     COMMENT '过期时间（固定时间类型）',
+    valid_days      INT          COMMENT '有效天数（领取后N天类型）',
+    use_scope       VARCHAR(32)  NOT NULL COMMENT '适用范围：ALL/CATEGORY/SPU/MERCHANT',
+    scope_ids       TEXT         COMMENT '适用范围ID列表（JSON），如类目ID或商家ID',
+    status          TINYINT      NOT NULL DEFAULT 1 COMMENT '1生效 0停用',
+    created_at      DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP
+) COMMENT='优惠券模板表';
+
+-- 用户券（用户领取的实例）
+CREATE TABLE user_coupon (
+    id              BIGINT      NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    coupon_id       VARCHAR(32) NOT NULL UNIQUE COMMENT '用户券ID',
+    template_id     BIGINT      NOT NULL COMMENT '关联模板',
+    user_id         BIGINT      NOT NULL COMMENT '持有用户',
+    status          TINYINT     NOT NULL DEFAULT 0 COMMENT '0未使用 1已使用 2已过期 3已冻结',
+    obtained_at     DATETIME    NOT NULL COMMENT '领取时间',
+    valid_start     DATETIME    NOT NULL COMMENT '生效时间',
+    valid_end       DATETIME    NOT NULL COMMENT '过期时间',
+    used_at         DATETIME    COMMENT '使用时间',
+    order_id        VARCHAR(32) COMMENT '使用时关联的订单号',
+    UNIQUE KEY uk_user_template (user_id, template_id),  -- 防止同模板重复领取
+    INDEX idx_user_id_status (user_id, status),
+    INDEX idx_valid_end (valid_end)
+) COMMENT='用户优惠券表';</code></pre>
+<h3 id="9-3-2-发券流程">9.3.2 发券流程</h3>
+<pre><code class="language-">发券渠道：
+  ├── 用户主动领取（活动页面点击"领取"）
+  ├── 系统自动发放（注册送、生日送）
+  ├── 运营手动发放（客服补偿）
+  └── 购买后赠送（买手机送附件券）
+
+发券流程：
+  1. 校验用户是否有资格领取（白名单/黑名单）
+  2. 校验模板是否还有余量（原子扣减总量）
+  3. 校验用户是否已达领取上限
+  4. 创建用户券记录
+  5. 发放成功通知</code></pre>
+<p><strong>防重复领取（Redis 原子操作）</strong>：</p>
+<pre><code class="language-java">public boolean issueCoupon(long userId, long templateId) {
+    // 1. 校验模板余量（原子扣减）
+    String stockKey = "coupon:stock:" + templateId;
+    Long remaining = redis.decr(stockKey);
+    if (remaining < 0) {
+        redis.incr(stockKey); // 回滚
+        throw new BusinessException("优惠券已领完");
+    }
+
+    // 2. 校验用户领取上限（SETNX 防重）
+    String userKey = "coupon:user:" + templateId + ":" + userId;
+    boolean isNew = redis.setIfAbsent(userKey, "1", 30, TimeUnit.DAYS);
+    if (!isNew) {
+        redis.incr(stockKey); // 回滚库存
+        throw new BusinessException("您已领取过该优惠券");
+    }
+
+    // 3. 创建用户券记录（数据库）
+    UserCoupon coupon = buildUserCoupon(userId, templateId);
+    userCouponMapper.insert(coupon);
+    return true;
+}</code></pre>
+<h3 id="9-3-3-领券的防刷策略">9.3.3 领券的防刷策略</h3>
+<p>恶意用户可能用脚本批量领券（"羊毛党"）：</p>
+<p>1. <strong>用户维度限流</strong>：同一用户每分钟最多领取 X 张</p>
+<p>2. <strong>IP 限流</strong>：同一 IP 短时间内领取超过阈值则拦截</p>
+<p>3. <strong>设备指纹</strong>：检测同一设备多账号领券</p>
+<p>4. <strong>风险评分</strong>：结合历史行为评估用户信誉，低信誉用户领券后不能立即使用（冷却期）</p>
+<hr>
+<h2 id="9-4-满减活动">9.4 满减活动</h2>
+<h3 id="9-4-1-满减的数据模型">9.4.1 满减的数据模型</h3>
+<pre><code class="language-sql">CREATE TABLE promotion (
+    id              BIGINT      NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    promotion_code  VARCHAR(32) NOT NULL UNIQUE,
+    name            VARCHAR(128) NOT NULL COMMENT '活动名称',
+    type            TINYINT     NOT NULL COMMENT '1满减 2满折 3直降 4秒杀',
+    start_time      DATETIME    NOT NULL COMMENT '活动开始时间',
+    end_time        DATETIME    NOT NULL COMMENT '活动结束时间',
+    use_scope       VARCHAR(32) NOT NULL COMMENT '适用范围',
+    scope_ids       TEXT        COMMENT '适用范围ID',
+    stack_group     VARCHAR(32) COMMENT '互斥组：同组活动不可叠加',
+    priority        INT         NOT NULL DEFAULT 0 COMMENT '优先级（同类活动排序）',
+    status          TINYINT     NOT NULL DEFAULT 1,
+    INDEX idx_time (start_time, end_time)
+) COMMENT='促销活动表';
+
+CREATE TABLE promotion_rule (
+    id              BIGINT  NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    promotion_id    BIGINT  NOT NULL COMMENT '关联活动',
+    threshold       BIGINT  NOT NULL COMMENT '门槛金额，单位分',
+    discount_value  BIGINT  NOT NULL COMMENT '优惠值（减多少或折多少×100）',
+    INDEX idx_promotion_id (promotion_id)
+) COMMENT='促销规则表（支持阶梯满减）';</code></pre>
+<p>阶梯满减示例：</p>
+<pre><code class="language-">满 200 减 20
+满 400 减 50
+满 600 减 100
+
+用户消费 500 元 → 触发第二档，减 50 元
+用户消费 700 元 → 触发第三档，减 100 元</code></pre>
+<h3 id="9-4-2-满减计算">9.4.2 满减计算</h3>
+<pre><code class="language-java">public long calcFullDiscount(long orderAmount, List<PromotionRule> rules) {
+    // 按门槛从高到低排序，取第一个满足的规则
+    return rules.stream()
+        .filter(rule -> orderAmount >= rule.getThreshold())
+        .max(Comparator.comparingLong(PromotionRule::getThreshold))
+        .map(rule -> {
+            if (rule.getDiscountType() == AMOUNT_OFF) {
+                return rule.getDiscountValue(); // 直接减金额
+            } else {
+                // 折扣计算
+                long discounted = orderAmount * rule.getDiscountValue() / 100;
+                return orderAmount - discounted;
+            }
+        })
+        .orElse(0L);
+}</code></pre>
+<hr>
+<h2 id="9-5-促销计算引擎">9.5 促销计算引擎</h2>
+<h3 id="9-5-1-整体架构">9.5.1 整体架构</h3>
+<p>促销计算引擎是结算页的核心组件，负责计算用户最终需要支付的金额：</p>
+<pre><code class="language-">输入：
+  - 用户选中的商品列表（SKU + 数量 + 价格）
+  - 用户选择的优惠券
+  - 用户积分余额
+  - 用户地址（用于运费计算）
+
+输出：
+  - 各商品折后价
+  - 可用优惠列表（含优惠金额）
+  - 最优优惠组合推荐
+  - 最终实付金额明细</code></pre>
+<h3 id="9-5-2-优惠互斥规则">9.5.2 优惠互斥规则</h3>
+<pre><code class="language-java">@Data
+public class PromotionGroup {
+    private String groupCode; // 互斥组编码，相同 groupCode 的活动互斥
+
+    // 常见互斥组：
+    // "FLASH_SALE"：秒杀活动（与所有其他活动互斥）
+    // "FULL_DISCOUNT"：满减活动（同类互斥，取最优）
+    // "COUPON"：优惠券（可叠加满减，但同类型券只能用一张）
+    // "PLATFORM_SUBSIDY"：平台补贴（与其他活动叠加）
+}</code></pre>
+<p>互斥判断逻辑：</p>
+<pre><code class="language-java">public List<Promotion> filterCompatiblePromotions(List<Promotion> all, Promotion selected) {
+    return all.stream()
+        .filter(p -> !p.getGroupCode().equals(selected.getGroupCode())
+                  || p.getId().equals(selected.getId()))
+        .collect(Collectors.toList());
+}</code></pre>
+<h3 id="9-5-3-最优优惠自动推荐">9.5.3 最优优惠自动推荐</h3>
+<p>用户不一定知道哪种优惠组合最划算，系统需要自动计算最优方案：</p>
+<pre><code class="language-java">public OptimalPromotion calcOptimal(CartItems items, List<UserCoupon> coupons,
+                                    List<Promotion> promotions) {
+    List<List<Promotion>> combinations = generateCompatibleCombinations(promotions);
+    return combinations.stream()
+        .map(combo -> {
+            long discount = calcTotalDiscount(items, combo, coupons);
+            return new OptimalPromotion(combo, discount);
+        })
+        .max(Comparator.comparingLong(OptimalPromotion::getTotalDiscount))
+        .orElse(OptimalPromotion.empty());
+}</code></pre>
+<p>注意：当可用优惠组合很多时，穷举所有组合代价很高。实践中通常：</p>
+<p>1. 限制可叠加优惠的数量（最多 2-3 种）</p>
+<p>2. 按优惠金额贪心选择（选当前最大优惠，而不是穷举）</p>
+<h3 id="9-5-4-优惠分摊">9.5.4 优惠分摊</h3>
+<p>计算完总优惠后，需要将优惠金额按比例分摊到各子单（用于售后退款计算）：</p>
+<pre><code class="language-java">public Map<Long, Long> allocatePromotionToSubOrders(
+        List<SubOrder> subOrders, long totalPromotion) {
+    long totalOriginal = subOrders.stream()
+        .mapToLong(SubOrder::getOriginalAmount).sum();
+    Map<Long, Long> result = new HashMap<>();
+    long allocated = 0;
+    for (int i = 0; i < subOrders.size() - 1; i++) {
+        SubOrder sub = subOrders.get(i);
+        long subAlloc = totalPromotion * sub.getOriginalAmount() / totalOriginal;
+        result.put(sub.getSubOrderId(), subAlloc);
+        allocated += subAlloc;
+    }
+    // 最后一个子单兜底
+    SubOrder last = subOrders.get(subOrders.size() - 1);
+    result.put(last.getSubOrderId(), totalPromotion - allocated);
+    return result;
+}</code></pre>
+<hr>
+<h2 id="9-6-秒杀系统">9.6 秒杀系统</h2>
+<h3 id="9-6-1-秒杀的技术难点">9.6.1 秒杀的技术难点</h3>
+<p>秒杀是电商技术含量最高的场景之一：</p>
+<li style="margin-left:0px"><strong>极短时间内极高并发</strong>：10 万人在 0 秒同时点击抢购</li>
+<li style="margin-left:0px"><strong>库存极少</strong>：可能只有 100 件，但有 10 万人参与</li>
+<li style="margin-left:0px"><strong>公平性</strong>：防止机器人抢购，保证真实用户有机会</li>
+<h3 id="9-6-2-秒杀系统架构">9.6.2 秒杀系统架构</h3>
+<pre><code class="language-">用户点击"抢购"
+      ↓
+CDN/网关层：
+  - 防刷（频率限制、验证码）
+  - 同一用户 1 分钟内只能请求 N 次
+      ↓
+队列层（消息队列缓冲）：
+  - 请求进入队列排队
+  - 超出队列容量直接返回"活动太火爆"
+      ↓
+秒杀服务（少量实例处理）：
+  - 从队列取出请求
+  - Redis 原子扣减库存
+  - 库存充足 → 创建秒杀订单
+  - 库存不足 → 返回"已抢完"
+      ↓
+后续正常下单流程</code></pre>
+<h3 id="9-6-3-库存预热与扣减">9.6.3 库存预热与扣减</h3>
+<pre><code class="language-java">// 大促前预热：将秒杀库存写入 Redis
+public void preheatFlashSale(long skuId, int stock) {
+    String key = "flash:stock:" + skuId;
+    redis.set(key, String.valueOf(stock));
+    redis.expire(key, 2, TimeUnit.HOURS);
+    log.info("秒杀库存预热完成: skuId={}, stock={}", skuId, stock);
+}
+
+// 秒杀时原子扣减
+public FlashSaleResult tryFlashSale(long userId, long skuId) {
+    // 1. 检查用户是否已抢过（每人限购 1 件）
+    String userKey = "flash:user:" + skuId + ":" + userId;
+    boolean isNew = redis.setIfAbsent(userKey, "1", 2, TimeUnit.HOURS);
+    if (!isNew) {
+        return FlashSaleResult.fail("您已参与过本次秒杀");
+    }
+
+    // 2. 原子扣减库存
+    String stockKey = "flash:stock:" + skuId;
+    Long remaining = redis.decr(stockKey);
+    if (remaining < 0) {
+        redis.incr(stockKey);       // 回滚库存
+        redis.del(userKey);         // 回滚用户标记
+        return FlashSaleResult.fail("商品已抢完");
+    }
+
+    // 3. 发送秒杀成功消息（异步创建订单）
+    mqProducer.send("flash.sale.success",
+        new FlashSaleEvent(userId, skuId, System.currentTimeMillis()));
+    return FlashSaleResult.success("抢购成功，请尽快付款");
+}</code></pre>
+<h3 id="9-6-4-秒杀商品与普通商品隔离">9.6.4 秒杀商品与普通商品隔离</h3>
+<p>秒杀活动通常需要<strong>独立部署</strong>，避免影响正常商品购买：</p>
+<p>1. <strong>独立服务</strong>：秒杀服务与普通订单服务完全隔离</p>
+<p>2. <strong>独立 Redis 集群</strong>：秒杀库存用独立的 Redis，不与其他业务共享</p>
+<p>3. <strong>独立数据库</strong>：秒杀订单写入独立的数据库（或分库）</p>
+<p>4. <strong>独立域名</strong>：秒杀页面使用独立域名，避免 DNS 解析影响</p>
+<hr>
+<h2 id="9-7-预售模式">9.7 预售模式</h2>
+<h3 id="9-7-1-定金膨胀预售">9.7.1 定金膨胀预售</h3>
+<p>这是国内大促常见的预售模式：</p>
+<pre><code class="language-">预售阶段（定金期）：
+  用户付定金 50 元
+  定金膨胀为 200 元的优惠价值
+
+尾款期：
+  用户支付尾款（商品总价 - 200 元）
+  = 商品总价 999 元 - 200 元 = 799 元
+
+用户总支出 = 50 + 799 = 849 元（享受了相当于 150 元的优惠）</code></pre>
+<h3 id="9-7-2-预售订单的技术实现">9.7.2 预售订单的技术实现</h3>
+<pre><code class="language-sql">CREATE TABLE presale_order (
+    id              BIGINT      NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    presale_id      VARCHAR(32) NOT NULL UNIQUE COMMENT '预售单号',
+    order_id        VARCHAR(32) NOT NULL COMMENT '关联主订单',
+    deposit_amount  BIGINT      NOT NULL COMMENT '定金金额，单位分',
+    deposit_paid    TINYINT     NOT NULL DEFAULT 0 COMMENT '定金是否已付',
+    final_amount    BIGINT      NOT NULL COMMENT '尾款金额，单位分',
+    final_paid      TINYINT     NOT NULL DEFAULT 0 COMMENT '尾款是否已付',
+    deposit_deadline DATETIME   NOT NULL COMMENT '定金支付截止时间',
+    final_deadline  DATETIME    NOT NULL COMMENT '尾款支付截止时间',
+    ship_time       DATETIME    COMMENT '预计发货时间',
+    status          TINYINT     NOT NULL DEFAULT 0
+        COMMENT '0待付定金 1定金已付待尾款 2尾款已付 3已退定金',
+    INDEX idx_order_id (order_id)
+) COMMENT='预售订单表';</code></pre>
+<p>关键约束：</p>
+<li style="margin-left:0px">定金不退（除非商家取消预售）</li>
+<li style="margin-left:0px">定金已付但尾款未付超时 → 定金不退，订单自动关闭</li>
+<li style="margin-left:0px">商家取消预售 → 定金全额退还</li>
+<hr>
+<h2 id="9-8-积分系统">9.8 积分系统</h2>
+<h3 id="9-8-1-积分的设计原则">9.8.1 积分的设计原则</h3>
+<p>积分是电商平台构建用户忠诚度的重要工具。好的积分系统需要：</p>
+<p>1. <strong>获取方式多样</strong>：购物、评价、签到、邀请都能获得积分</p>
+<p>2. <strong>使用场景丰富</strong>：抵扣现金、换购商品、兑换优惠券</p>
+<p>3. <strong>有效期管理</strong>：积分有过期日期，促进用户活跃和消费</p>
+<p>4. <strong>防刷积分</strong>：恶意刷分需要检测和拦截</p>
+<h3 id="9-8-2-数据模型">9.8.2 数据模型</h3>
+<pre><code class="language-sql">CREATE TABLE user_points (
+    user_id         BIGINT  NOT NULL PRIMARY KEY,
+    total_points    BIGINT  NOT NULL DEFAULT 0 COMMENT '历史累计积分',
+    available_points BIGINT NOT NULL DEFAULT 0 COMMENT '可用积分',
+    frozen_points   BIGINT  NOT NULL DEFAULT 0 COMMENT '冻结积分（未确认订单）',
+    expired_points  BIGINT  NOT NULL DEFAULT 0 COMMENT '已过期积分'
+) COMMENT='用户积分账户';
+
+CREATE TABLE points_transaction (
+    id              BIGINT      NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    user_id         BIGINT      NOT NULL,
+    transaction_type VARCHAR(32) NOT NULL
+        COMMENT 'EARN_ORDER/EARN_REVIEW/SPEND_ORDER/EXPIRE/ADJUST',
+    points_delta    BIGINT      NOT NULL COMMENT '积分变动量（正为增，负为减）',
+    before_balance  BIGINT      NOT NULL COMMENT '变动前余额',
+    after_balance   BIGINT      NOT NULL COMMENT '变动后余额',
+    expire_time     DATETIME    COMMENT '本批积分过期时间（EARN类型）',
+    ref_id          VARCHAR(32) COMMENT '关联单号（订单号/评价ID等）',
+    created_at      DATETIME    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_user_id (user_id)
+) COMMENT='积分流水表';</code></pre>
+<h3 id="9-8-3-积分过期处理">9.8.3 积分过期处理</h3>
+<p>积分通常有 1 年的有效期，到期自动失效：</p>
+<pre><code class="language-java">@Scheduled(cron = "0 0 2 * * ?") // 每天凌晨2点
+public void expirePoints() {
+    LocalDate expireDate = LocalDate.now();
+    List<PointsTransaction> expiringBatch = pointsMapper
+        .selectExpiringPoints(expireDate, 1000);
+
+    for (PointsTransaction pt : expiringBatch) {
+        long expireAmount = calcExpiredAmount(pt);
+        if (expireAmount > 0) {
+            userPointsMapper.deductAvailable(pt.getUserId(), expireAmount);
+            pointsMapper.insert(new PointsTransaction(
+                pt.getUserId(), "EXPIRE", -expireAmount, "积分到期失效"
+            ));
+        }
+    }
+}</code></pre>
+<hr>
+<h2 id="9-9-大厂方案对比">9.9 大厂方案对比</h2>
+<h3 id="9-9-1-阿里-双十一的营销技术">9.9.1 阿里：双十一的营销技术</h3>
+<p>双十一是全球最大的电商促销活动，其背后的营销技术极为复杂：</p>
+<p><strong>预售资金监管</strong>：双十一预售阶段，用户支付的定金进入第三方监管账户，防止平台或商家挪用。这需要与银行/支付宝合作实现资金隔离。</p>
+<p><strong>优惠计算精度</strong>：双十一订单量每秒数万笔，每笔订单可能叠加 3-5 种优惠，优惠计算必须在 50ms 内完成。阿里的解法：将商品维度的优惠预计算结果缓存（不是实时计算），用户结算时直接读缓存。</p>
+<p><strong>活动规则引擎</strong>：阿里有专门的营销规则引擎平台（Lion），支持运营通过可视化界面配置复杂的活动规则，无需改代码发版。</p>
+<h3 id="9-9-2-拼多多-百亿补贴的资金模型">9.9.2 拼多多：百亿补贴的资金模型</h3>
+<p>拼多多的"百亿补贴"活动，平台对特定商品（如 iPhone、茅台）给予大额补贴，最终售价低于官方售价。</p>
+<p>技术上的资金流转：</p>
+<pre><code class="language-">用户支付 5000 元（低于市场价）
+  ├── 商家实收：6000 元（正常市场价）
+  └── 平台补贴：1000 元（平台从自己的营收中拨付给商家）</code></pre>
+<p>这需要：</p>
+<p>1. 补贴资金的预算管理（每个活动有补贴上限）</p>
+<p>2. 结算时的补贴核算（哪些订单享受了补贴，补贴了多少）</p>
+<p>3. 补贴效果分析（ROI 计算：每花 1 元补贴带来多少 GMV）</p>
+<h3 id="9-9-3-京东-PLUS-会员体系">9.9.3 京东：PLUS 会员体系</h3>
+<p>京东 PLUS 会员（付费会员）享有专属优惠：</p>
+<p>1. <strong>会员价</strong>：部分商品有专属的 PLUS 价格</p>
+<p>2. <strong>运费券</strong>：每月一定数量的免邮券</p>
+<p>3. <strong>优先客服</strong>：专属客服通道</p>
+<p>4. <strong>提前购</strong>：大促前 N 小时可以提前下单</p>
+<p>技术挑战：会员价格不能暴露给非会员（否则非会员看到会产生不满），需要在商品详情页的价格展示逻辑中根据用户身份动态展示。</p>
+<h3 id="9-9-4-字节-达人分佣的营销闭环">9.9.4 字节：达人分佣的营销闭环</h3>
+<p>抖音的营销与达人体系深度绑定：</p>
+<p>1. <strong>达人专属优惠码</strong>：每个达人有专属的优惠码，用户使用该码下单，达人获得分佣</p>
+<p>2. <strong>直播间限时优惠</strong>：直播期间特定商品享有专属优惠价，直播结束后恢复原价</p>
+<p>3. <strong>分佣计算</strong>：</p>
+<pre><code class="language-">达人佣金 = 商品成交价 × 佣金比例
+         = 200 元 × 10% = 20 元
+
+注意：
+  - 佣金按实付价计算（非原价）
+  - 退款后佣金对应扣回
+  - 7 天无理由退货期后才正式结算佣金</code></pre>
+<hr>
+<h2 id="9-10-踩坑经验">9.10 踩坑经验</h2>
+<h3 id="9-10-1-优惠券超发">9.10.1 优惠券超发</h3>
+<p><strong>场景</strong>：优惠券总量 10000 张，高并发下 12000 个请求同时到达，导致实际发出了 10500 张。</p>
+<p><strong>根本原因</strong>：先查余量（余量 > 0），再扣减（分两步），存在并发窗口。</p>
+<p><strong>解决方案</strong>：使用 Redis Lua 脚本原子扣减，如前文代码所示。同时在数据库层加兜底约束：</p>
+<pre><code class="language-sql">-- 设置触发器或应用层校验：issued_count <= total_count
+ALTER TABLE coupon_template ADD COLUMN issued_count INT NOT NULL DEFAULT 0;</code></pre>
+<h3 id="9-10-2-满减计算边界">9.10.2 满减计算边界</h3>
+<p><strong>场景</strong>：用户购物车有两个商家的商品，A 商家满 200 减 30，B 商家满 100 减 10。满减是按每个商家独立计算还是合并计算？</p>
+<li style="margin-left:0px">跨店满减：合并计算（购物车总额 ≥ 200 才触发）</li>
+<li style="margin-left:0px">店铺满减：各商家独立计算（A 商家商品金额 ≥ 200 才触发 A 的满减）</li>
+<p><strong>解决方案</strong>：明确每个活动的<code>use_scope</code>（ALL 表示跨店，MERCHANT 表示单店），结算时按 scope 分组计算。</p>
+<h3 id="9-10-3-秒杀超时订单与库存">9.10.3 秒杀超时订单与库存</h3>
+<p><strong>场景</strong>：用户抢到秒杀商品，创建了秒杀订单，但 30 分钟内未支付，订单超时关闭。此时库存应该如何处理？</p>
+<li style="margin-left:0px">将库存归还到 Redis（让其他用户可以抢）？</li>
+<li style="margin-left:0px">还是不归还（防止刷单者故意占用库存然后放弃）？</li>
+<p><strong>解决方案</strong>：秒杀库存<strong>不立即归还</strong>，待活动结束后统一处理未支付的秒杀订单，将剩余库存一次性回补。如果活动期间有用户取消，可以触发"补货抢购"（另一波秒杀）。</p>
+<h3 id="9-10-4-规则引擎的性能问题">9.10.4 规则引擎的性能问题</h3>
+<p><strong>场景</strong>：活动规则复杂，每次结算需要执行数十条规则，结算响应时间从 100ms 增加到 500ms。</p>
+<p><strong>解决方案</strong>：</p>
+<p>1. <strong>规则预编译</strong>：将活动规则在启动时编译为可执行代码，而不是每次解析</p>
+<p>2. <strong>结果缓存</strong>：对相同购物车组合的计算结果缓存（短时效，1-2 秒）</p>
+<p>3. <strong>异步预计算</strong>：用户在购物车页面时提前计算可能的优惠，结算时直接使用缓存结果</p>
+<hr>
+<h2 id="章节小结">章节小结</h2>
+<p>本章全面讲解了促销与营销系统：</p>
+<li style="margin-left:0px"><strong>优惠类型</strong>：满减、折扣、优惠券、秒杀、预售、积分，各有特点</li>
+<li style="margin-left:0px"><strong>优惠券系统</strong>：模板+用户券两层设计，Redis 原子扣减防超发</li>
+<li style="margin-left:0px"><strong>计算引擎</strong>：互斥规则、最优推荐、优惠分摊，需要精确的边界处理</li>
+<li style="margin-left:0px"><strong>秒杀</strong>：队列削峰、Redis 原子扣减、独立隔离部署</li>
+<li style="margin-left:0px"><strong>积分</strong>：流水记录、有效期管理、防刷策略</li>
+<p>核心原则：<strong>规则配置化（无需改代码），计算原子化（防超发），分摊精确化（售后可追溯）</strong>。</p>
+<p><strong>下一章</strong>：订单状态机设计——用优雅的代码管理复杂的状态流转。</p>
+<hr>
+<p><em>第九章完</em></p>
+<hr>
+<ul class="pa0">
+  
+   <li class="list di">
+     <a href="/tags/%E7%94%B5%E5%95%86/" class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">电商</a>
+   </li>
+  
+   <li class="list di">
+     <a href="/tags/%E4%BF%83%E9%94%80%E7%B3%BB%E7%BB%9F/" class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">促销系统</a>
+   </li>
+  
+</ul>
+
+
+      
+    </div><aside class="w-30-l mt6-l"><div class="bg-light-gray pa3 nested-list-reset nested-copy-line-height nested-links">
+    <p class="f5 b mb3">这个posts中有</p>
+      <nav id="TableOfContents"></nav>
+  </div>
+
+
+
+
+  <div class="bg-light-gray pa3 nested-list-reset nested-copy-line-height nested-links">
+    <p class="f5 b mb3">相关內容</p>
+    <ul class="pa0 list">
+	   
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC1%E7%AB%A0-%E7%94%B5%E5%95%86%E8%AE%A2%E5%8D%95%E7%B3%BB%E7%BB%9F/">电商订单系统</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC2%E7%AB%A0-%E7%AC%AC%E4%B8%80%E7%AB%A0%E7%94%B5%E5%95%86%E8%AE%A2%E5%8D%95%E7%B3%BB%E7%BB%9F%E6%A6%82%E8%AE%BA/">第一章：电商订单系统概论</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC8%E7%AB%A0-%E7%AC%AC%E4%B8%83%E7%AB%A0%E7%89%A9%E6%B5%81%E4%B8%8E%E5%B1%A5%E7%BA%A6/">第七章：物流与履约</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC4%E7%AB%A0-%E7%AC%AC%E4%B8%89%E7%AB%A0%E8%B4%AD%E7%89%A9%E8%BD%A6%E4%B8%8E%E7%BB%93%E7%AE%97/">第三章：购物车与结算</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC3%E7%AB%A0-%E7%AC%AC%E4%BA%8C%E7%AB%A0%E5%95%86%E5%93%81%E4%B8%8E-sku-%E4%BD%93%E7%B3%BB/">第二章：商品与 SKU 体系</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC6%E7%AB%A0-%E7%AC%AC%E4%BA%94%E7%AB%A0%E6%94%AF%E4%BB%98%E7%B3%BB%E7%BB%9F%E4%B8%8E%E5%AF%B9%E8%B4%A6/">第五章：支付系统与对账</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC9%E7%AB%A0-%E7%AC%AC%E5%85%AB%E7%AB%A0%E5%94%AE%E5%90%8E%E4%B8%8E%E9%80%86%E5%90%91%E6%B5%81%E7%A8%8B/">第八章：售后与逆向流程</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC7%E7%AB%A0-%E7%AC%AC%E5%85%AD%E7%AB%A0%E5%BA%93%E5%AD%98%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1/">第六章：库存系统设计</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC12%E7%AB%A0-%E7%AC%AC%E5%8D%81%E4%B8%80%E7%AB%A0%E5%88%86%E5%BA%93%E5%88%86%E8%A1%A8%E4%B8%8E%E9%AB%98%E5%B9%B6%E5%8F%91/">第十一章：分库分表与高并发</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC13%E7%AB%A0-%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%E5%AF%B9%E8%B4%A6%E4%B8%8E%E8%B5%84%E9%87%91%E6%B8%85%E7%BB%93%E7%AE%97/">第十二章：对账与资金清结算</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC11%E7%AB%A0-%E7%AC%AC%E5%8D%81%E7%AB%A0%E8%AE%A2%E5%8D%95%E7%8A%B6%E6%80%81%E6%9C%BA%E8%AE%BE%E8%AE%A1/">第十章：订单状态机设计</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC5%E7%AB%A0-%E7%AC%AC%E5%9B%9B%E7%AB%A0%E8%AE%A2%E5%8D%95%E5%88%9B%E5%BB%BA%E4%B8%8E%E5%B9%82%E7%AD%89/">第四章：订单创建与幂等</a>
+        </li>
+	    
+    </ul>
+</div>
+
+</aside></article>
+
+    </main>
+    <footer class="bg-white bottom-0 w-100 pa3" role="contentinfo">
+  <div class="flex justify-between">
+  <a class="f4 fw4 hover-white white-70 dn dib-ns pv2 ph3 no-underline" href="http://localhost:1313/" >
+    &copy;  程序员技术博客 2026 
+  </a>
+    <div><div class="ananke-socials"></div>
+</div>
+  </div>
+</footer>
+
+  </body>
+</html>

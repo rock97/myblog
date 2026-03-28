@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>幂等性 on 程序员技术博客</title>
+    <link>http://localhost:1313/tags/%E5%B9%82%E7%AD%89%E6%80%A7/</link>
+    <description>Recent content in 幂等性 on 程序员技术博客</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Sat, 28 Mar 2026 08:37:53 +0800</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/%E5%B9%82%E7%AD%89%E6%80%A7/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>第四章：订单创建与幂等</title>
+      <link>http://localhost:1313/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC5%E7%AB%A0-%E7%AC%AC%E5%9B%9B%E7%AB%A0%E8%AE%A2%E5%8D%95%E5%88%9B%E5%BB%BA%E4%B8%8E%E5%B9%82%E7%AD%89/</link>
+      <pubDate>Sat, 28 Mar 2026 08:37:53 +0800</pubDate>
+      <guid>http://localhost:1313/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC5%E7%AB%A0-%E7%AC%AC%E5%9B%9B%E7%AB%A0%E8%AE%A2%E5%8D%95%E5%88%9B%E5%BB%BA%E4%B8%8E%E5%B9%82%E7%AD%89/</guid>
+      <description>&lt;!-- 章节内容保持原始 HTML 结构以保留样式 --&gt;&#xA;&lt;h1 id=&#34;第四章-订单创建与幂等&#34;&gt;第四章：订单创建与幂等&lt;/h1&gt;&#xA;&lt;hr&gt;&#xA;&lt;h2 id=&#34;4-1-订单创建的业务复杂性&#34;&gt;4.1 订单创建的业务复杂性&lt;/h2&gt;&#xA;&lt;p&gt;用户点击&#34;提交订单&#34;的那一刻，系统需要在极短时间内完成一系列操作：校验商品、扣减库存、核销优惠、生成订单记录、清理购物车……这一系列操作涉及多个微服务，任何一步失败都可能导致数据不一致。&lt;/p&gt;&#xA;&lt;p&gt;从系统设计角度，订单创建面临三大核心挑战：&lt;/p&gt;&#xA;&lt;p&gt;1. &lt;strong&gt;幂等性&lt;/strong&gt;：网络抖动可能导致重复请求，必须保证只创建一笔订单&lt;/p&gt;&#xA;&lt;p&gt;2. &lt;strong&gt;分布式事务&lt;/strong&gt;：多个微服务的操作需要保持一致性&lt;/p&gt;&#xA;&lt;p&gt;3. &lt;strong&gt;性能&lt;/strong&gt;：大促期间秒级数万笔订单创建，每笔都要在 500ms 内完成&lt;/p&gt;&#xA;&lt;hr&gt;&#xA;&lt;h2 id=&#34;4-2-订单创建的完整流程&#34;&gt;4.2 订单创建的完整流程&lt;/h2&gt;&#xA;&lt;pre&gt;&lt;code class=&#34;language-&#34;&gt;用户提交订单请求&#xA;      ↓&#xA;[前置校验层]&#xA;  1. 参数合法性校验（地址、SKU ID、数量格式）&#xA;  2. 用户状态校验（账号是否正常、是否被风控拦截）&#xA;  3. 幂等校验（clientToken 是否已存在）&#xA;      ↓&#xA;[业务校验层]&#xA;  4. SKU 状态校验（是否上架、是否有货）&#xA;  5. 购买限制校验（限购规则、黑名单）&#xA;  6. 优惠券有效性校验&#xA;      ↓&#xA;[资源占用层]（需要保证原子性）&#xA;  7. 库存预占（锁定库存）&#xA;  8. 优惠券核销（标记为已使用）&#xA;      ↓&#xA;[创建层]&#xA;  9. 生成订单号（雪花算法）&#xA;  10. 计算最终金额（二次校验与结算页一致）&#xA;  11. 写入订单主表、子表、快照表&#xA;  12. 发布&#34;订单已创建&#34;事件（MQ）&#xA;      ↓&#xA;[后置处理层]（异步）&#xA;  13. 清理购物车中已下单的商品&#xA;  14. 更新用户购买统计&#xA;  15. 触发推荐系统更新&#xA;      ↓&#xA;返回订单号，跳转支付页&lt;/code&gt;&lt;/pre&gt;&#xA;&lt;h3 id=&#34;4-2-1-为什么资源占用要在订单写入之前&#34;&gt;4.2.1 为什么资源占用要在订单写入之前&lt;/h3&gt;&#xA;&lt;p&gt;直觉上可能觉得应该&#34;先创建订单，再扣库存&#34;。但这样有问题：&lt;/p&gt;&#xA;&lt;p&gt;1. 创建订单成功，但扣库存失败 → 订单无效，需要补偿撤销订单&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

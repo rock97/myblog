@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>状态机 on 程序员技术博客</title>
+    <link>http://localhost:1313/tags/%E7%8A%B6%E6%80%81%E6%9C%BA/</link>
+    <description>Recent content in 状态机 on 程序员技术博客</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Sat, 28 Mar 2026 08:37:53 +0800</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/%E7%8A%B6%E6%80%81%E6%9C%BA/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>第十章：订单状态机设计</title>
+      <link>http://localhost:1313/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC11%E7%AB%A0-%E7%AC%AC%E5%8D%81%E7%AB%A0%E8%AE%A2%E5%8D%95%E7%8A%B6%E6%80%81%E6%9C%BA%E8%AE%BE%E8%AE%A1/</link>
+      <pubDate>Sat, 28 Mar 2026 08:37:53 +0800</pubDate>
+      <guid>http://localhost:1313/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC11%E7%AB%A0-%E7%AC%AC%E5%8D%81%E7%AB%A0%E8%AE%A2%E5%8D%95%E7%8A%B6%E6%80%81%E6%9C%BA%E8%AE%BE%E8%AE%A1/</guid>
+      <description>&lt;!-- 章节内容保持原始 HTML 结构以保留样式 --&gt;&#xA;&lt;h1 id=&#34;第十章-订单状态机设计&#34;&gt;第十章：订单状态机设计&lt;/h1&gt;&#xA;&lt;hr&gt;&#xA;&lt;h2 id=&#34;10-1-为什么需要状态机&#34;&gt;10.1 为什么需要状态机&lt;/h2&gt;&#xA;&lt;p&gt;电商系统中，订单和售后单都有复杂的状态流转。以订单为例，从创建到完结，可能经历十几个状态，每个状态之间的转换都有业务规则约束。&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;不使用状态机的代码（反例）&lt;/strong&gt;：&lt;/p&gt;&#xA;&lt;pre&gt;&lt;code class=&#34;language-java&#34;&gt;public void handlePaySuccess(String orderId) {&#xA;    OrderMain order = orderMapper.selectByOrderId(orderId);&#xA;    if (order.getStatus() == 1) { // 待支付&#xA;        order.setStatus(2); // 改为已支付&#xA;        orderMapper.update(order);&#xA;        // 触发发货...&#xA;    } else if (order.getStatus() == 5) { // 已取消&#xA;        // 支付成功但订单已取消，需要退款&#xA;        refundService.refund(orderId);&#xA;    } else {&#xA;        log.warn(&#34;订单状态异常: orderId={}, status={}&#34;, orderId, order.getStatus());&#xA;    }&#xA;}&lt;/code&gt;&lt;/pre&gt;&#xA;&lt;p&gt;随着业务复杂度增加，这样的 if-else 代码会变得越来越难以维护：&lt;/p&gt;&#xA;&lt;li style=&#34;margin-left:0px&#34;&gt;状态转换逻辑分散在多处，修改一个状态可能需要改动十几个地方&lt;/li&gt;&#xA;&lt;li style=&#34;margin-left:0px&#34;&gt;缺少全局视角，难以看出所有状态和转换关系&lt;/li&gt;&#xA;&lt;li style=&#34;margin-left:0px&#34;&gt;没有约束机制，非法的状态转换（如从&#34;已完成&#34;直接变&#34;待支付&#34;）可能被执行&lt;/li&gt;&#xA;&lt;p&gt;&lt;strong&gt;使用状态机的好处&lt;/strong&gt;：&lt;/p&gt;&#xA;&lt;p&gt;1. &lt;strong&gt;集中管理&lt;/strong&gt;：所有状态和转换关系在一处定义，清晰可见&lt;/p&gt;&#xA;&lt;p&gt;2. &lt;strong&gt;约束执行&lt;/strong&gt;：只有合法的状态转换才被允许，非法转换抛异常&lt;/p&gt;&#xA;&lt;p&gt;3. &lt;strong&gt;易扩展&lt;/strong&gt;：新增状态或转换只需在状态机配置中添加，不影响其他代码&lt;/p&gt;&#xA;&lt;p&gt;4. &lt;strong&gt;可视化&lt;/strong&gt;：状态机定义可以直接生成状态图，方便沟通&lt;/p&gt;&#xA;&lt;hr&gt;&#xA;&lt;h2 id=&#34;10-2-有限状态机基础&#34;&gt;10.2 有限状态机基础&lt;/h2&gt;&#xA;&lt;h3 id=&#34;10-2-1-核心概念&#34;&gt;10.2.1 核心概念&lt;/h3&gt;&#xA;&lt;p&gt;&lt;strong&gt;有限状态机（FSM，Finite State Machine）&lt;/strong&gt; 由以下元素组成：&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

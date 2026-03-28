@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>库存系统 on 程序员技术博客</title>
+    <link>http://localhost:1313/tags/%E5%BA%93%E5%AD%98%E7%B3%BB%E7%BB%9F/</link>
+    <description>Recent content in 库存系统 on 程序员技术博客</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Sat, 28 Mar 2026 08:37:53 +0800</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/%E5%BA%93%E5%AD%98%E7%B3%BB%E7%BB%9F/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>第六章：库存系统设计</title>
+      <link>http://localhost:1313/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC7%E7%AB%A0-%E7%AC%AC%E5%85%AD%E7%AB%A0%E5%BA%93%E5%AD%98%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1/</link>
+      <pubDate>Sat, 28 Mar 2026 08:37:53 +0800</pubDate>
+      <guid>http://localhost:1313/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC7%E7%AB%A0-%E7%AC%AC%E5%85%AD%E7%AB%A0%E5%BA%93%E5%AD%98%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1/</guid>
+      <description>&lt;!-- 章节内容保持原始 HTML 结构以保留样式 --&gt;&#xA;&lt;h1 id=&#34;第六章-库存系统设计&#34;&gt;第六章：库存系统设计&lt;/h1&gt;&#xA;&lt;hr&gt;&#xA;&lt;h2 id=&#34;6-1-库存系统的核心矛盾&#34;&gt;6.1 库存系统的核心矛盾&lt;/h2&gt;&#xA;&lt;p&gt;库存系统面临一个根本矛盾：&lt;strong&gt;准确性 vs 性能&lt;/strong&gt;。&lt;/p&gt;&#xA;&lt;li style=&#34;margin-left:0px&#34;&gt;&lt;strong&gt;准确性&lt;/strong&gt;要求：库存数字必须精确，不能超卖（卖出去的商品实际没货），不能少卖（有货却显示无货）&lt;/li&gt;&#xA;&lt;li style=&#34;margin-left:0px&#34;&gt;&lt;strong&gt;性能要求&lt;/strong&gt;：库存查询是电商最高频的操作之一（每次商品详情页加载都要查库存），大促期间每秒数十万次读取，数千次扣减&lt;/li&gt;&#xA;&lt;p&gt;这两个目标天然冲突：越精确的库存，并发控制的开销越大，性能越差。&lt;/p&gt;&#xA;&lt;p&gt;业界的解法不是找到两者的完美平衡点，而是&lt;strong&gt;分层设计&lt;/strong&gt;：用不同精度的库存数据应对不同场景的需求。&lt;/p&gt;&#xA;&lt;hr&gt;&#xA;&lt;h2 id=&#34;6-2-库存的分层模型&#34;&gt;6.2 库存的分层模型&lt;/h2&gt;&#xA;&lt;h3 id=&#34;6-2-1-三层库存&#34;&gt;6.2.1 三层库存&lt;/h3&gt;&#xA;&lt;pre&gt;&lt;code class=&#34;language-&#34;&gt;┌──────────────────────────────────────────────────┐&#xA;│             展示库存（Display Stock）              │&#xA;│  来源：缓存，5-30秒延迟，用于商品列表/详情页展示     │&#xA;│  特点：高性能，允许轻微不准确（&#34;仅剩XX件&#34;）          │&#xA;└──────────────────────────────────────────────────┘&#xA;                        ↑ 定期同步&#xA;┌──────────────────────────────────────────────────┐&#xA;│            可售库存（Available Stock）             │&#xA;│  来源：Redis，实时，用于下单时扣减                   │&#xA;│  特点：原子操作，高并发，是下单的第一道防线           │&#xA;└──────────────────────────────────────────────────┘&#xA;                        ↑ 异步同步&#xA;┌──────────────────────────────────────────────────┐&#xA;│             实物库存（Physical Stock）             │&#xA;│  来源：MySQL，最终权威，用于对账和补货决策            │&#xA;│  特点：强一致，与仓储系统对齐                        │&#xA;└──────────────────────────────────────────────────┘&lt;/code&gt;&lt;/pre&gt;&#xA;&lt;h3 id=&#34;6-2-2-库存的细分状态&#34;&gt;6.2.2 库存的细分状态&lt;/h3&gt;&#xA;&lt;pre&gt;&lt;code class=&#34;language-&#34;&gt;总库存 = 在途库存 + 仓库库存&#xA;&#xA;仓库库存 = 可售库存 + 锁定库存 + 损耗库存&#xA;&#xA;可售库存：用户可以下单购买的数量&#xA;锁定库存：用户已下单但未支付，被预占的数量&#xA;损耗库存：破损、质检不通过等无法销售的数量&#xA;在途库存：已从供应商发货、尚未入库的数量&lt;/code&gt;&lt;/pre&gt;&#xA;&lt;p&gt;状态流转：&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

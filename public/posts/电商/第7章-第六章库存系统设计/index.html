@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    
+    <title>第六章：库存系统设计 | 程序员技术博客</title>
+    <meta name="viewport" content="width=device-width,minimum-scale=1">
+    <meta name="description" content="第六章：库存系统设计 - 电商订单系统核心技术详解">
+    <meta name="generator" content="Hugo 0.159.1">
+    
+    
+    
+      <meta name="robots" content="noindex, nofollow">
+    
+    <meta name="author" content="zhihuali">
+    
+
+    
+<link rel="stylesheet" href="/ananke/css/main.min.css" >
+
+
+
+
+    
+
+
+    
+      
+
+    
+
+    
+
+    
+      <link rel="canonical" href="http://localhost:1313/posts/%E7%94%B5%E5%95%86/%E7%AC%AC7%E7%AB%A0-%E7%AC%AC%E5%85%AD%E7%AB%A0%E5%BA%93%E5%AD%98%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1/">
+    
+
+    
+    
+    <meta property="og:url" content="http://localhost:1313/posts/%E7%94%B5%E5%95%86/%E7%AC%AC7%E7%AB%A0-%E7%AC%AC%E5%85%AD%E7%AB%A0%E5%BA%93%E5%AD%98%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1/">
+  <meta property="og:site_name" content="程序员技术博客">
+  <meta property="og:title" content="第六章：库存系统设计">
+  <meta property="og:description" content="第六章：库存系统设计 - 电商订单系统核心技术详解">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-03-28T08:37:53+08:00">
+    <meta property="article:modified_time" content="2026-03-28T08:37:53+08:00">
+    <meta property="article:tag" content="电商">
+    <meta property="article:tag" content="库存系统">
+
+  <meta itemprop="name" content="第六章：库存系统设计">
+  <meta itemprop="description" content="第六章：库存系统设计 - 电商订单系统核心技术详解">
+  <meta itemprop="datePublished" content="2026-03-28T08:37:53+08:00">
+  <meta itemprop="dateModified" content="2026-03-28T08:37:53+08:00">
+  <meta itemprop="wordCount" content="1228">
+  <meta itemprop="keywords" content="电商,库存系统">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="第六章：库存系统设计">
+  <meta name="twitter:description" content="第六章：库存系统设计 - 电商订单系统核心技术详解">
+
+	
+<link rel="stylesheet" href="/css/custom-dark.css">
+
+  </head><body class="ma0 avenir bg-white development is-page is-page page-第7章-第六章库存系统设计">
+    
+  
+
+  <header>
+    <div class="bg-white">
+      <nav class="pv3 ph3 ph4-ns" role="navigation">
+  <div class="flex-l center items-center justify-between">
+    <a href="/" class="f3 fw2 hover-white white-90 dib no-underline">
+      
+        程序员技术博客
+      
+    </a>
+    <div class="flex-l items-center">
+      
+
+      
+        <ul class="pl0 mr3">
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/" title="首页 页">
+              首页
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/categories/%E7%94%B5%E5%95%86/" title="电商技术 页">
+              电商技术
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/categories/%E4%BE%9B%E5%BA%94%E9%93%BE/" title="供应链 页">
+              供应链
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/categories/%E6%9E%B6%E6%9E%84/" title="架构设计 页">
+              架构设计
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/posts/" title="技术文章 页">
+              技术文章
+            </a>
+          </li>
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/about/" title="关于 页">
+              关于
+            </a>
+          </li>
+          
+        </ul>
+      
+      <div class="ananke-socials"></div>
+
+    </div>
+  </div>
+</nav>
+
+    </div>
+  </header>
+
+
+
+    <main class="pb7" role="main">
+      
+  
+  <article class="flex-l mw8 center ph3 flex-wrap justify-between">
+    <header class="mt4 w-100">
+      <aside class="instapaper_ignoref b helvetica tracked ttu">
+        Posts
+      </aside><div id="sharing" class="mt3 ananke-socials"></div>
+<h1 class="f1 athelas mt3 mb1">第六章：库存系统设计</h1>
+      
+      <p class="tracked">
+        <strong>
+        zhihuali</strong>
+      </p>
+      
+      
+      <time class="f6 mv4 dib tracked" datetime="2026-03-28T08:37:53&#43;08:00">三月 28, 2026</time>
+      
+
+      
+    </header>
+
+    
+    <link rel="stylesheet" href="/css/ebook-style.css">
+
+    <div class="nested-copy-line-height lh-copy serif f4 nested-links mid-gray w-two-thirds-l">
+      
+      <!-- 章节内容保持原始 HTML 结构以保留样式 -->
+<h1 id="第六章-库存系统设计">第六章：库存系统设计</h1>
+<hr>
+<h2 id="6-1-库存系统的核心矛盾">6.1 库存系统的核心矛盾</h2>
+<p>库存系统面临一个根本矛盾：<strong>准确性 vs 性能</strong>。</p>
+<li style="margin-left:0px"><strong>准确性</strong>要求：库存数字必须精确，不能超卖（卖出去的商品实际没货），不能少卖（有货却显示无货）</li>
+<li style="margin-left:0px"><strong>性能要求</strong>：库存查询是电商最高频的操作之一（每次商品详情页加载都要查库存），大促期间每秒数十万次读取，数千次扣减</li>
+<p>这两个目标天然冲突：越精确的库存，并发控制的开销越大，性能越差。</p>
+<p>业界的解法不是找到两者的完美平衡点，而是<strong>分层设计</strong>：用不同精度的库存数据应对不同场景的需求。</p>
+<hr>
+<h2 id="6-2-库存的分层模型">6.2 库存的分层模型</h2>
+<h3 id="6-2-1-三层库存">6.2.1 三层库存</h3>
+<pre><code class="language-">┌──────────────────────────────────────────────────┐
+│             展示库存（Display Stock）              │
+│  来源：缓存，5-30秒延迟，用于商品列表/详情页展示     │
+│  特点：高性能，允许轻微不准确（"仅剩XX件"）          │
+└──────────────────────────────────────────────────┘
+                        ↑ 定期同步
+┌──────────────────────────────────────────────────┐
+│            可售库存（Available Stock）             │
+│  来源：Redis，实时，用于下单时扣减                   │
+│  特点：原子操作，高并发，是下单的第一道防线           │
+└──────────────────────────────────────────────────┘
+                        ↑ 异步同步
+┌──────────────────────────────────────────────────┐
+│             实物库存（Physical Stock）             │
+│  来源：MySQL，最终权威，用于对账和补货决策            │
+│  特点：强一致，与仓储系统对齐                        │
+└──────────────────────────────────────────────────┘</code></pre>
+<h3 id="6-2-2-库存的细分状态">6.2.2 库存的细分状态</h3>
+<pre><code class="language-">总库存 = 在途库存 + 仓库库存
+
+仓库库存 = 可售库存 + 锁定库存 + 损耗库存
+
+可售库存：用户可以下单购买的数量
+锁定库存：用户已下单但未支付，被预占的数量
+损耗库存：破损、质检不通过等无法销售的数量
+在途库存：已从供应商发货、尚未入库的数量</code></pre>
+<p>状态流转：</p>
+<pre><code class="language-">商家备货（入库） → 可售库存 +N
+
+用户下单 → 可售库存 -1，锁定库存 +1
+用户支付成功 → 锁定库存 -1（已售出，不再计入仓库库存）
+用户超时取消 → 锁定库存 -1，可售库存 +1
+
+退货完成（商品质检通过） → 可售库存 +1
+退货完成（商品损坏） → 损耗库存 +1</code></pre>
+<hr>
+<h2 id="6-3-库存数据模型">6.3 库存数据模型</h2>
+<pre><code class="language-sql">CREATE TABLE inventory (
+    id              BIGINT  NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    sku_id          BIGINT  NOT NULL UNIQUE COMMENT 'SKU ID',
+    warehouse_id    BIGINT  NOT NULL COMMENT '仓库ID',
+    total_stock     INT     NOT NULL DEFAULT 0 COMMENT '总库存',
+    available_stock INT     NOT NULL DEFAULT 0 COMMENT '可售库存',
+    locked_stock    INT     NOT NULL DEFAULT 0 COMMENT '锁定库存（已下单未支付）',
+    sold_stock      INT     NOT NULL DEFAULT 0 COMMENT '已售库存',
+    damaged_stock   INT     NOT NULL DEFAULT 0 COMMENT '损耗库存',
+    safety_stock    INT     NOT NULL DEFAULT 0 COMMENT '安全库存预警线',
+    version         INT     NOT NULL DEFAULT 0 COMMENT '乐观锁版本号',
+    updated_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_sku_id (sku_id),
+    INDEX idx_warehouse_id (warehouse_id),
+    -- 约束：各状态库存之和不超过总库存
+    CHECK (available_stock + locked_stock + damaged_stock <= total_stock)
+) COMMENT='库存表';</code></pre>
+<p>库存流水（用于追溯）：</p>
+<pre><code class="language-sql">CREATE TABLE inventory_log (
+    id              BIGINT      NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    sku_id          BIGINT      NOT NULL,
+    change_type     VARCHAR(32) NOT NULL COMMENT '变更类型：ORDER/CANCEL/REFUND/RESTOCK',
+    quantity_delta  INT         NOT NULL COMMENT '变更数量，负数为减少',
+    before_stock    INT         NOT NULL COMMENT '变更前可售库存',
+    after_stock     INT         NOT NULL COMMENT '变更后可售库存',
+    order_id        VARCHAR(32) COMMENT '关联订单号',
+    operator        VARCHAR(64) COMMENT '操作人/系统',
+    created_at      DATETIME    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_sku_id_created (sku_id, created_at)
+) COMMENT='库存流水表';</code></pre>
+<hr>
+<h2 id="6-4-库存扣减方案">6.4 库存扣减方案</h2>
+<h3 id="6-4-1-方案对比">6.4.1 方案对比</h3>
+<h4 id="方案A-数据库悲观锁">方案A：数据库悲观锁</h4>
+<pre><code class="language-sql">BEGIN;
+SELECT available_stock FROM inventory WHERE sku_id = ? FOR UPDATE;
+-- 判断库存是否充足
+UPDATE inventory SET available_stock = available_stock - 1,
+                     locked_stock = locked_stock + 1
+WHERE sku_id = ?;
+COMMIT;</code></pre>
+<li style="margin-left:0px"><strong>优点</strong>：强一致，实现简单</li>
+<li style="margin-left:0px"><strong>缺点</strong>：<code>FOR UPDATE</code> 加行锁，高并发下锁等待严重，QPS 上限约 1000</li>
+<li style="margin-left:0px"><strong>适用</strong>：低并发场景，或对一致性要求极高的金融场景</li>
+<h4 id="方案B-数据库乐观锁">方案B：数据库乐观锁</h4>
+<pre><code class="language-sql">-- 不加锁，读取版本号
+SELECT available_stock, version FROM inventory WHERE sku_id = ?;
+
+-- 更新时校验版本号，失败则重试
+UPDATE inventory
+SET available_stock = available_stock - 1,
+    locked_stock = locked_stock + 1,
+    version = version + 1
+WHERE sku_id = ? AND version = ? AND available_stock >= 1;
+
+-- affected rows = 0 表示并发冲突，需要重试</code></pre>
+<li style="margin-left:0px"><strong>优点</strong>：无锁，并发性好于悲观锁</li>
+<li style="margin-left:0px"><strong>缺点</strong>：高并发时重试次数多，"羊群效应"（大量请求同时重试）</li>
+<li style="margin-left:0px"><strong>适用</strong>：并发中等，单 SKU 并发 < 500/s</li>
+<h4 id="方案C-Redis-原子扣减-推荐">方案C：Redis 原子扣减（推荐）</h4>
+<pre><code class="language-lua">-- Lua 脚本，在 Redis 中原子执行
+local key = KEYS[1]
+local decrBy = tonumber(ARGV[1])
+local current = tonumber(redis.call('GET', key))
+
+if current == nil then
+    return -2  -- key 不存在，库存未预热
+end
+
+if current < decrBy then
+    return -1  -- 库存不足
+end
+
+return redis.call('DECRBY', key, decrBy)</code></pre>
+<pre><code class="language-java">public boolean deductStock(long skuId, int quantity) {
+    String key = "inventory:available:" + skuId;
+    Long result = redisScript.execute(
+        DEDUCT_STOCK_SCRIPT, Collections.singletonList(key),
+        String.valueOf(quantity)
+    );
+    if (result == null || result == -2) {
+        // Redis 中无数据，回落到数据库扣减
+        return deductFromDatabase(skuId, quantity);
+    }
+    if (result == -1) {
+        return false; // 库存不足
+    }
+    // Redis 扣减成功，异步同步到 MySQL
+    asyncSyncToDatabase(skuId, quantity);
+    return true;
+}</code></pre>
+<li style="margin-left:0px"><strong>优点</strong>：QPS 可达数万，延迟 < 1ms</li>
+<li style="margin-left:0px"><strong>缺点</strong>：需要库存预热，Redis 故障时需回落</li>
+<li style="margin-left:0px"><strong>适用</strong>：大促高并发场景，绝大多数电商平台的选择</li>
+<h4 id="方案D-分段库存">方案D：分段库存</h4>
+<p>将一个 SKU 的库存拆分成多个段，每个请求随机选择一个段扣减，降低单个 key 的竞争：</p>
+<pre><code class="language-">SKU_001 库存 1000 件
+  ├── 段1：250 件  (key: inventory:001:seg1)
+  ├── 段2：250 件  (key: inventory:001:seg2)
+  ├── 段3：250 件  (key: inventory:001:seg3)
+  └── 段4：250 件  (key: inventory:001:seg4)
+
+下单时随机选择一个段扣减，若某段库存不足则换下一段</code></pre>
+<li style="margin-left:0px"><strong>优点</strong>：进一步降低热点 key 竞争，QPS 可提升 N 倍（N = 分段数）</li>
+<li style="margin-left:0px"><strong>缺点</strong>：实现复杂，库存统计需要汇总各段</li>
+<li style="margin-left:0px"><strong>适用</strong>：超热点商品（如顶流明星周边、限量款球鞋）</li>
+<hr>
+<h2 id="6-5-超卖防控体系">6.5 超卖防控体系</h2>
+<p>超卖（Oversell）是库存系统最严重的故障，会导致商家无法发货，需要人工处理赔偿，损害用户体验和平台信誉。</p>
+<h3 id="6-5-1-多层防线">6.5.1 多层防线</h3>
+<pre><code class="language-">第一道：前端展示层
+  - 库存 <= 0 时，"立即购买"按钮置灰
+  - 库存紧张时显示"仅剩X件"，制造紧迫感
+
+第二道：加购层
+  - 加购时校验库存（允许轻微延迟，可以用缓存数据）
+  - 购物车中的商品库存不足时，在结算页提示
+
+第三道：结算层
+  - 结算页实时查询库存状态
+  - 库存不足时，自动调整数量或提示用户
+
+第四道：下单层（核心防线）
+  - Redis 原子扣减，扣减失败则拒绝下单
+  - 数据库再次校验（防止 Redis 数据不准确）
+
+第五道：对账层（兜底）
+  - 定时检查：已售数量 + 锁定数量 <= 总库存
+  - 发现超卖时触发告警，人工介入</code></pre>
+<h3 id="6-5-2-虚拟库存">6.5.2 虚拟库存</h3>
+<p>大促活动中，商家可能不想一次性放出所有库存（避免恶意囤货或影响价格），会使用<strong>虚拟库存</strong>：</p>
+<pre><code class="language-">实际库存：10000 件
+虚拟库存（可售库存）：500 件
+
+用户只能看到并购买 500 件的额度
+当虚拟库存售完，运营人员手动补充</code></pre>
+<p>虚拟库存与实际库存的关系由运营配置，系统不感知"真实的仓库库存"。</p>
+<hr>
+<h2 id="6-6-多仓库管理">6.6 多仓库管理</h2>
+<h3 id="6-6-1-为什么需要多仓库">6.6.1 为什么需要多仓库</h3>
+<p>大型电商平台在全国多个城市建有仓库（华北仓、华东仓、华南仓等）：</p>
+<li style="margin-left:0px"><strong>就近发货</strong>：用户在上海下单，从华东仓发货，减少物流时间</li>
+<li style="margin-left:0px"><strong>风险分散</strong>：单仓故障（火灾、积压）不影响全国发货</li>
+<li style="margin-left:0px"><strong>成本优化</strong>：根据运输成本选择最优发货仓</li>
+<h3 id="6-6-2-发货仓选择策略">6.6.2 发货仓选择策略</h3>
+<pre><code class="language-java">public Warehouse selectWarehouse(long skuId, int quantity, Address deliveryAddress) {
+    // 1. 获取有库存的仓库列表
+    List<WarehouseStock> candidates = inventoryMapper
+        .selectWarehousesWithStock(skuId, quantity);
+
+    // 2. 按发货优先级评分
+    return candidates.stream()
+        .max(Comparator.comparingDouble(ws ->
+            calcWarehouseScore(ws.getWarehouse(), deliveryAddress)))
+        .map(WarehouseStock::getWarehouse)
+        .orElseThrow(() -> new OutOfStockException("所有仓库库存不足"));
+}
+
+private double calcWarehouseScore(Warehouse warehouse, Address address) {
+    double distanceScore = 1.0 / calcDistance(warehouse, address); // 距离越近分越高
+    double stockScore = warehouse.getAvailableStock() / 1000.0;    // 库存充裕度
+    double priorityScore = warehouse.getPriority();                 // 仓库优先级配置
+    return distanceScore * 0.5 + stockScore * 0.3 + priorityScore * 0.2;
+}</code></pre>
+<h3 id="6-6-3-库存跨仓调拨">6.6.3 库存跨仓调拨</h3>
+<p>当某仓库库存不足时，可以从其他仓库调拨：</p>
+<pre><code class="language-">华东仓库存：0 件
+华北仓库存：100 件
+
+调拨请求：从华北调 50 件到华东
+  1. 华北仓：在途库存 +50，可售库存 -50
+  2. 物流运输（1-2天）
+  3. 华东仓入库：在途库存 -50，可售库存 +50</code></pre>
+<hr>
+<h2 id="6-7-库存预热">6.7 库存预热</h2>
+<h3 id="6-7-1-什么是库存预热">6.7.1 什么是库存预热</h3>
+<p>大促前，将热门商品的库存数据加载到 Redis，避免大量请求穿透到 MySQL。</p>
+<pre><code class="language-java">@Scheduled(cron = "0 0 23 * * ?") // 每天23点预热
+public void preheatInventory() {
+    // 获取明日促销商品列表
+    List<Long> hotSkuIds = promotionService.getTomorrowHotSkus();
+    for (Long skuId : hotSkuIds) {
+        Inventory inventory = inventoryMapper.selectBySkuId(skuId);
+        String key = "inventory:available:" + skuId;
+        redis.set(key, String.valueOf(inventory.getAvailableStock()));
+        redis.expire(key, 24, TimeUnit.HOURS);
+    }
+    log.info("库存预热完成，共预热 {} 个 SKU", hotSkuIds.size());
+}</code></pre>
+<h3 id="6-7-2-预热的时机选择">6.7.2 预热的时机选择</h3>
+<li style="margin-left:0px"><strong>活动开始前 1 小时</strong>：预热核心促销商品</li>
+<li style="margin-left:0px"><strong>活动开始前 5 分钟</strong>：再次刷新库存数据（与数据库同步最新值）</li>
+<li style="margin-left:0px"><strong>活动开始时</strong>：关闭 MySQL 直接访问通道，强制走 Redis</li>
+<hr>
+<h2 id="6-8-库存数据一致性">6.8 库存数据一致性</h2>
+<h3 id="6-8-1-Redis-与-MySQL-的同步">6.8.1 Redis 与 MySQL 的同步</h3>
+<p>Redis 扣减成功后，需要异步更新 MySQL：</p>
+<pre><code class="language-java">// MQ 消费者：处理库存变更消息
+@RocketMQMessageListener(topic = "inventory.change", consumerGroup = "inventory-sync")
+public class InventorySyncConsumer implements RocketMQListener<InventoryChangeEvent> {
+    @Override
+    public void onMessage(InventoryChangeEvent event) {
+        // 用 MySQL 乐观锁更新，防止乱序
+        int rows = inventoryMapper.updateWithVersion(
+            event.getSkuId(),
+            event.getDelta(),
+            event.getExpectedVersion()
+        );
+        if (rows == 0) {
+            log.warn("库存同步版本冲突，重新计算: skuId={}", event.getSkuId());
+            // 重新从 Redis 读取最新值，覆盖 MySQL
+            Long redisStock = redis.get("inventory:available:" + event.getSkuId(), Long.class);
+            inventoryMapper.forceUpdate(event.getSkuId(), redisStock);
+        }
+    }
+}</code></pre>
+<h3 id="6-8-2-库存对账">6.8.2 库存对账</h3>
+<p>定时对比 Redis 与 MySQL 的库存差异：</p>
+<pre><code class="language-java">@Scheduled(cron = "0 */10 * * * ?") // 每10分钟一次
+public void reconcileInventory() {
+    List<Long> hotSkuIds = getHotSkuIds();
+    for (Long skuId : hotSkuIds) {
+        Long redisStock = redis.get("inventory:available:" + skuId, Long.class);
+        Inventory dbInventory = inventoryMapper.selectBySkuId(skuId);
+
+        if (redisStock == null) continue;
+        long diff = Math.abs(redisStock - dbInventory.getAvailableStock());
+
+        if (diff > RECONCILE_THRESHOLD) {
+            log.error("库存差异过大！skuId={}, redis={}, db={}",
+                skuId, redisStock, dbInventory.getAvailableStock());
+            alertService.sendAlert("库存差异告警", skuId, redisStock, dbInventory.getAvailableStock());
+        }
+    }
+}</code></pre>
+<h3 id="6-8-3-库存兜底校验">6.8.3 库存兜底校验</h3>
+<p>即使 Redis 扣减成功，最终在数据库层也做一次校验（异步），确保总体不超卖：</p>
+<pre><code class="language-java">@Async
+public void validateInventoryAsync(long skuId) {
+    Inventory inventory = inventoryMapper.selectBySkuId(skuId);
+    if (inventory.getAvailableStock() < 0) {
+        // 出现负库存，说明系统有 Bug
+        log.error("库存出现负数！skuId={}, stock={}", skuId, inventory.getAvailableStock());
+        alertService.sendCriticalAlert("库存超卖！", skuId);
+        // 立即下架商品，防止继续超卖
+        skuService.offSale(skuId, "系统自动下架：库存超卖");
+    }
+}</code></pre>
+<hr>
+<h2 id="6-9-特殊场景处理">6.9 特殊场景处理</h2>
+<h3 id="6-9-1-虚拟商品库存">6.9.1 虚拟商品库存</h3>
+<p>虚拟商品（视频会员、游戏充值、电子书）不需要物理库存管理：</p>
+<li style="margin-left:0px">不需要扣减库存</li>
+<li style="margin-left:0px">但需要限制超卖（如限量版数字藏品）</li>
+<pre><code class="language-java">public boolean deductStock(long skuId, int quantity, ProductType type) {
+    if (type == ProductType.VIRTUAL_UNLIMITED) {
+        return true; // 无限制，直接成功
+    }
+    if (type == ProductType.VIRTUAL_LIMITED) {
+        return deductFromRedis(skuId, quantity); // 使用 Redis 限量
+    }
+    return deductPhysicalStock(skuId, quantity); // 实物商品走标准流程
+}</code></pre>
+<h3 id="6-9-2-组合商品库存">6.9.2 组合商品库存</h3>
+<p>组合商品（套装）由多个子商品组成，库存取决于所有子商品的最小可售数量：</p>
+<pre><code class="language-">套装A = 手机 + 手机壳 + 贴膜
+手机库存：10 件
+手机壳库存：5 件
+贴膜库存：20 件
+
+套装A 可售数量 = min(10, 5, 20) = 5 件</code></pre>
+<p>下单时需要同时扣减所有子商品的库存：</p>
+<pre><code class="language-java">@Transactional
+public boolean deductBundleStock(long bundleSkuId, int quantity) {
+    List<BundleComponent> components = bundleMapper.getComponents(bundleSkuId);
+    for (BundleComponent comp : components) {
+        boolean success = deductStock(comp.getSkuId(), comp.getQuantity() * quantity);
+        if (!success) {
+            throw new OutOfStockException("套装组件库存不足: " + comp.getSkuId());
+            // 事务回滚，已扣减的库存自动恢复
+        }
+    }
+    return true;
+}</code></pre>
+<h3 id="6-9-3-预售库存">6.9.3 预售库存</h3>
+<p>预售商品在<strong>正式发货前</strong>就开始销售，库存管理方式不同：</p>
+<pre><code class="language-">预售阶段（现在）：
+  - 接受用户下单和付款
+  - 记录预售订单数量
+  - 不扣减实物库存（商品还未生产/到货）
+
+到货阶段（未来）：
+  - 商家入库，更新实物库存
+  - 校验预售订单数量 <= 实物库存
+  - 开始发货</code></pre>
+<hr>
+<h2 id="6-10-大厂方案对比">6.10 大厂方案对比</h2>
+<h3 id="6-10-1-阿里-库存中心的演进">6.10.1 阿里：库存中心的演进</h3>
+<p>阿里早期库存数据分散在各业务系统中，库存数据孤岛严重。2015年后，阿里建立了<strong>统一库存中心</strong>：</p>
+<p>1. <strong>库存池化</strong>：同一商品在多个业务线（淘宝、天猫、国际）共享同一库存池</p>
+<p>2. <strong>库存分配</strong>：运营可以配置不同业务线的库存配额</p>
+<p>3. <strong>实时库存</strong>：通过流式计算，实现库存变更的毫秒级同步</p>
+<p>双十一技术挑战：峰值瞬间数十万次库存扣减/秒，阿里的解法是将库存扣减分散到各大区的独立 Redis 集群，最终汇总。</p>
+<h3 id="6-10-2-京东-仓库驱动的库存">6.10.2 京东：仓库驱动的库存</h3>
+<p>京东的库存与仓储系统（WMS）深度集成，库存不只是一个数字，而是精确到<strong>货架位置</strong>的实物管理：</p>
+<pre><code class="language-">SKU_001:
+  华东仓-A区-3排-5架-2层: 50 件
+  华东仓-B区-1排-2架-4层: 30 件
+  华北仓-C区-7排-1架-1层: 100 件</code></pre>
+<p>下单时，系统不只是扣减数字，还会<strong>预分配货架位置</strong>，生成拣货指令。这使得京东可以实现极精准的"X小时达"承诺。</p>
+<h3 id="6-10-3-拼多多-简单但有效">6.10.3 拼多多：简单但有效</h3>
+<p>拼多多早期的库存方案非常简单：</p>
+<p>1. 库存数据存 MySQL</p>
+<p>2. 下单时用行锁 <code>UPDATE ... WHERE stock > 0</code></p>
+<p>3. 靠分库分表分散压力</p>
+<p>这个方案在千万级 SKU、百万级并发下是否够用？拼多多的回答是：<strong>绝大多数 SKU 的下单并发并不高</strong>，只有少数爆款 SKU 才需要特殊处理。对这些爆款单独优化，而不是对所有 SKU 都用复杂方案。</p>
+<h3 id="6-10-4-字节-抖音-直播脉冲流量下的库存">6.10.4 字节/抖音：直播脉冲流量下的库存</h3>
+<p>直播带货的特点是<strong>极短时间内的超高并发</strong>（主播说"开抢"的瞬间）：</p>
+<p>字节的解法：</p>
+<p>1. <strong>预热扩容</strong>：直播开始前 30 分钟，自动扩容库存服务实例</p>
+<p>2. <strong>流量预测</strong>：根据主播历史数据和当前在线人数，预测本次直播的下单峰值</p>
+<p>3. <strong>令牌桶限流</strong>：每秒最多放行 N 个下单请求，超出的排队或拒绝</p>
+<hr>
+<h2 id="6-11-踩坑经验">6.11 踩坑经验</h2>
+<h3 id="6-11-1-退款后库存补回的时机">6.11.1 退款后库存补回的时机</h3>
+<p><strong>问题</strong>：用户申请退款后，库存什么时候归还？</p>
+<li style="margin-left:0px"><strong>立即归还</strong>：用户申请退款后立即归还，但退款流程可能失败（商家拒绝），商品实际没退回来</li>
+<li style="margin-left:0px"><strong>收货后归还</strong>：等商家收到退货商品后再归还，但这可能要等一周</li>
+<p><strong>推荐方案</strong>：</p>
+<li style="margin-left:0px">仅退款（不退货）：退款成功后立即归还库存</li>
+<li style="margin-left:0px">退货退款：商家确认收货后归还库存（如商品损坏则不归还）</li>
+<li style="margin-left:0px">特殊场景：大促期间热门商品，可以先归还展示库存（让其他人购买），等物理归还后再正式记账</li>
+<h3 id="6-11-2-库存预热失败导致超卖">6.11.2 库存预热失败导致超卖</h3>
+<p><strong>场景</strong>：大促开始前，库存预热任务因为 Redis 内存不足而失败。系统检测到 Redis 无数据，回落到数据库查询，大量请求打垮数据库，同时因为没有 Redis 的原子保护，发生超卖。</p>
+<p><strong>解决方案</strong>：</p>
+<p>1. 预热失败时发送告警，阻止活动开始</p>
+<p>2. 库存 Redis 使用独立集群，与其他业务隔离，避免内存被挤占</p>
+<p>3. 预热时先检查 Redis 可用内存，不足时拒绝写入并告警</p>
+<h3 id="6-11-3-库存数字溢出">6.11.3 库存数字溢出</h3>
+<p><strong>场景</strong>：某商家将库存设置为 <code>Integer.MAX_VALUE</code>（约 21 亿），系统计算"剩余库存"时溢出。</p>
+<pre><code class="language-java">// 错误
+int remaining = totalStock - soldStock; // 溢出！</code></pre>
+<p><strong>解决方案</strong>：</p>
+<p>1. 在商家后台限制库存上限（如 999999）</p>
+<p>2. 使用 <code>long</code> 而非 <code>int</code> 存储库存</p>
+<p>3. 库存计算加 <code>Math.max(0, remaining)</code> 防止负数展示</p>
+<h3 id="6-11-4-热点-SKU-的-Redis-瓶颈">6.11.4 热点 SKU 的 Redis 瓶颈</h3>
+<p><strong>场景</strong>：某明星联名款限量发售，10 万人同时下单，全部打在同一个 Redis Key 上，Redis 单线程处理不过来。</p>
+<p><strong>解决方案</strong>：</p>
+<p>1. 将该 SKU 的库存拆分为多个分段 key（段数 = 预期并发数 / Redis 单key处理能力）</p>
+<p>2. 前端做 CDN 队列，按顺序放入，而不是所有人同时打</p>
+<p>3. 秒杀独立集群，与普通商品隔离</p>
+<hr>
+<h2 id="章节小结">章节小结</h2>
+<p>本章系统讲解了库存系统的设计：</p>
+<li style="margin-left:0px"><strong>分层模型</strong>：展示库存（缓存，允许延迟）→ 可售库存（Redis，实时扣减）→ 实物库存（MySQL，最终权威）</li>
+<li style="margin-left:0px"><strong>扣减方案</strong>：Redis Lua 脚本原子扣减是大促标准方案，MySQL 乐观锁做兜底</li>
+<li style="margin-left:0px"><strong>超卖防控</strong>：五层防线，从前端到数据库层层把关</li>
+<li style="margin-left:0px"><strong>多仓管理</strong>：就近发货、仓库评分、跨仓调拨</li>
+<li style="margin-left:0px"><strong>一致性</strong>：Redis 与 MySQL 异步同步，定时对账，发现差异告警</li>
+<p>核心原则：<strong>Redis 是性能第一道防线，MySQL 是正确性最后保障，两者不一致时以 MySQL 为准修正 Redis。</strong></p>
+<p><strong>下一章</strong>：物流与履约——商家点击"发货"后，商品如何一步步到达买家手中？</p>
+<hr>
+<p><em>第六章完</em></p>
+<hr>
+<ul class="pa0">
+  
+   <li class="list di">
+     <a href="/tags/%E7%94%B5%E5%95%86/" class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">电商</a>
+   </li>
+  
+   <li class="list di">
+     <a href="/tags/%E5%BA%93%E5%AD%98%E7%B3%BB%E7%BB%9F/" class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">库存系统</a>
+   </li>
+  
+</ul>
+
+
+      
+    </div><aside class="w-30-l mt6-l"><div class="bg-light-gray pa3 nested-list-reset nested-copy-line-height nested-links">
+    <p class="f5 b mb3">这个posts中有</p>
+      <nav id="TableOfContents"></nav>
+  </div>
+
+
+
+
+  <div class="bg-light-gray pa3 nested-list-reset nested-copy-line-height nested-links">
+    <p class="f5 b mb3">相关內容</p>
+    <ul class="pa0 list">
+	   
+	     <li  class="mb2">
+          <a href="/posts/%E7%94%B5%E5%95%86/%E7%AC%AC1%E7%AB%A0-%E7%94%B5%E5%95%86%E8%AE%A2%E5%8D%95%E7%B3%BB%E7%BB%9F/">电商订单系统</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/%E7%94%B5%E5%95%86/%E7%AC%AC2%E7%AB%A0-%E7%AC%AC%E4%B8%80%E7%AB%A0%E7%94%B5%E5%95%86%E8%AE%A2%E5%8D%95%E7%B3%BB%E7%BB%9F%E6%A6%82%E8%AE%BA/">第一章：电商订单系统概论</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/%E7%94%B5%E5%95%86/%E7%AC%AC8%E7%AB%A0-%E7%AC%AC%E4%B8%83%E7%AB%A0%E7%89%A9%E6%B5%81%E4%B8%8E%E5%B1%A5%E7%BA%A6/">第七章：物流与履约</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/%E7%94%B5%E5%95%86/%E7%AC%AC4%E7%AB%A0-%E7%AC%AC%E4%B8%89%E7%AB%A0%E8%B4%AD%E7%89%A9%E8%BD%A6%E4%B8%8E%E7%BB%93%E7%AE%97/">第三章：购物车与结算</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/%E7%94%B5%E5%95%86/%E7%AC%AC10%E7%AB%A0-%E7%AC%AC%E4%B9%9D%E7%AB%A0%E4%BF%83%E9%94%80%E4%B8%8E%E8%90%A5%E9%94%80%E7%B3%BB%E7%BB%9F/">第九章：促销与营销系统</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/%E7%94%B5%E5%95%86/%E7%AC%AC3%E7%AB%A0-%E7%AC%AC%E4%BA%8C%E7%AB%A0%E5%95%86%E5%93%81%E4%B8%8E-sku-%E4%BD%93%E7%B3%BB/">第二章：商品与 SKU 体系</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/%E7%94%B5%E5%95%86/%E7%AC%AC6%E7%AB%A0-%E7%AC%AC%E4%BA%94%E7%AB%A0%E6%94%AF%E4%BB%98%E7%B3%BB%E7%BB%9F%E4%B8%8E%E5%AF%B9%E8%B4%A6/">第五章：支付系统与对账</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/%E7%94%B5%E5%95%86/%E7%AC%AC9%E7%AB%A0-%E7%AC%AC%E5%85%AB%E7%AB%A0%E5%94%AE%E5%90%8E%E4%B8%8E%E9%80%86%E5%90%91%E6%B5%81%E7%A8%8B/">第八章：售后与逆向流程</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/%E7%94%B5%E5%95%86/%E7%AC%AC12%E7%AB%A0-%E7%AC%AC%E5%8D%81%E4%B8%80%E7%AB%A0%E5%88%86%E5%BA%93%E5%88%86%E8%A1%A8%E4%B8%8E%E9%AB%98%E5%B9%B6%E5%8F%91/">第十一章：分库分表与高并发</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/%E7%94%B5%E5%95%86/%E7%AC%AC13%E7%AB%A0-%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%E5%AF%B9%E8%B4%A6%E4%B8%8E%E8%B5%84%E9%87%91%E6%B8%85%E7%BB%93%E7%AE%97/">第十二章：对账与资金清结算</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/%E7%94%B5%E5%95%86/%E7%AC%AC11%E7%AB%A0-%E7%AC%AC%E5%8D%81%E7%AB%A0%E8%AE%A2%E5%8D%95%E7%8A%B6%E6%80%81%E6%9C%BA%E8%AE%BE%E8%AE%A1/">第十章：订单状态机设计</a>
+        </li>
+	    
+	     <li  class="mb2">
+          <a href="/posts/%E7%94%B5%E5%95%86/%E7%AC%AC5%E7%AB%A0-%E7%AC%AC%E5%9B%9B%E7%AB%A0%E8%AE%A2%E5%8D%95%E5%88%9B%E5%BB%BA%E4%B8%8E%E5%B9%82%E7%AD%89/">第四章：订单创建与幂等</a>
+        </li>
+	    
+    </ul>
+</div>
+
+</aside></article>
+
+    </main>
+    <footer class="bg-white bottom-0 w-100 pa3" role="contentinfo">
+  <div class="flex justify-between">
+  <a class="f4 fw4 hover-white white-70 dn dib-ns pv2 ph3 no-underline" href="http://localhost:1313/" >
+    &copy;  程序员技术博客 2026 
+  </a>
+    <div><div class="ananke-socials"></div>
+</div>
+  </div>
+</footer>
+
+  </body>
+</html>

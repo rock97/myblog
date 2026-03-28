@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>支付系统 on 程序员技术博客</title>
+    <link>http://localhost:1313/tags/%E6%94%AF%E4%BB%98%E7%B3%BB%E7%BB%9F/</link>
+    <description>Recent content in 支付系统 on 程序员技术博客</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Sat, 28 Mar 2026 08:37:53 +0800</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/%E6%94%AF%E4%BB%98%E7%B3%BB%E7%BB%9F/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>第五章：支付系统与对账</title>
+      <link>http://localhost:1313/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC6%E7%AB%A0-%E7%AC%AC%E4%BA%94%E7%AB%A0%E6%94%AF%E4%BB%98%E7%B3%BB%E7%BB%9F%E4%B8%8E%E5%AF%B9%E8%B4%A6/</link>
+      <pubDate>Sat, 28 Mar 2026 08:37:53 +0800</pubDate>
+      <guid>http://localhost:1313/posts/01-%E7%94%B5%E5%95%86%E6%A0%B8%E5%BF%83%E7%B3%BB%E7%BB%9F/%E7%AC%AC6%E7%AB%A0-%E7%AC%AC%E4%BA%94%E7%AB%A0%E6%94%AF%E4%BB%98%E7%B3%BB%E7%BB%9F%E4%B8%8E%E5%AF%B9%E8%B4%A6/</guid>
+      <description>&lt;!-- 章节内容保持原始 HTML 结构以保留样式 --&gt;&#xA;&lt;h1 id=&#34;第五章-支付系统与对账&#34;&gt;第五章：支付系统与对账&lt;/h1&gt;&#xA;&lt;hr&gt;&#xA;&lt;h2 id=&#34;5-1-支付系统的定位&#34;&gt;5.1 支付系统的定位&lt;/h2&gt;&#xA;&lt;p&gt;支付是电商交易链路中&lt;strong&gt;风险最高、容错最低&lt;/strong&gt;的环节。一分钱多退或少退，都是真实的资损。支付系统的核心指标不是性能，而是&lt;strong&gt;正确性&lt;/strong&gt;。&lt;/p&gt;&#xA;&lt;p&gt;从业务角度，支付系统需要解决三个问题：&lt;/p&gt;&#xA;&lt;p&gt;1. &lt;strong&gt;收钱&lt;/strong&gt;：用户选择支付方式，完成付款&lt;/p&gt;&#xA;&lt;p&gt;2. &lt;strong&gt;退钱&lt;/strong&gt;：售后退款，把钱原路退回&lt;/p&gt;&#xA;&lt;p&gt;3. &lt;strong&gt;对账&lt;/strong&gt;：确保平台账本与银行/第三方支付账本完全一致&lt;/p&gt;&#xA;&lt;p&gt;对程序员来说，支付系统最大的复杂性来自&lt;strong&gt;外部依赖&lt;/strong&gt;：必须对接支付宝、微信支付、Apple Pay、银行卡等各种支付渠道，每个渠道都有自己的协议、签名规则、回调格式，且随时可能升级接口。&lt;/p&gt;&#xA;&lt;hr&gt;&#xA;&lt;h2 id=&#34;5-2-支付系统架构&#34;&gt;5.2 支付系统架构&lt;/h2&gt;&#xA;&lt;h3 id=&#34;5-2-1-整体分层&#34;&gt;5.2.1 整体分层&lt;/h3&gt;&#xA;&lt;pre&gt;&lt;code class=&#34;language-&#34;&gt;┌────────────────────────────────────┐&#xA;│           业务层（订单服务）          │&#xA;│  发起支付请求 / 接收支付结果          │&#xA;└─────────────────┬──────────────────┘&#xA;                  │&#xA;┌─────────────────▼──────────────────┐&#xA;│           收银台（Cashier）           │&#xA;│  聚合展示所有可用支付方式              │&#xA;│  计算实付金额（含优惠抵扣）            │&#xA;└─────────────────┬──────────────────┘&#xA;                  │&#xA;┌─────────────────▼──────────────────┐&#xA;│         支付核心（Payment Core）      │&#xA;│  支付单管理 / 幂等控制 / 状态流转      │&#xA;│  支付路由 / 渠道选择                  │&#xA;└──────┬──────────┬──────────┬───────┘&#xA;       │          │          │&#xA;┌──────▼──┐  ┌───▼───┐  ┌───▼──────┐&#xA;│ 支付宝   │  │微信支付│  │银行卡支付 │&#xA;│ Adapter │  │Adapter│  │ Adapter  │&#xA;└──────────┘  └───────┘  └──────────┘&lt;/code&gt;&lt;/pre&gt;&#xA;&lt;h3 id=&#34;5-2-2-核心概念&#34;&gt;5.2.2 核心概念&lt;/h3&gt;&#xA;&lt;p&gt;&lt;strong&gt;支付单（PaymentOrder）&lt;/strong&gt;：每次发起支付时创建，与业务订单 1:N 关联（一笔业务订单可能多次发起支付，如首次支付失败后重试）。&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>
